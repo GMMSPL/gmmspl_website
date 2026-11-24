@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #090D16;
+  --color-carbon: #111827;
+  --color-cyan-tech: #00D2FF;
+  --color-signal-orange: #FF6B00;
+}
+
+html {
+  scroll-behavior: smooth;
+}
