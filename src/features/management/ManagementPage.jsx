@@ -1296,7 +1296,7 @@ const MANAGEMENT_TEAM = [
     from: "left",
     experience: "20+ Yrs Exp",
     qualification: "B.E. Mechanical · Mumbai University",
-    linkedinUrl: "https://www.linkedin.com/",
+    linkedinUrl: "https://www.linkedin.com/in/manish-bhargava-b92755b?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     summary:
       "Heading the company as founder and director is Mr. Manish Bhargava, who takes it upon himself to provide overall strategic direction, infuse high performance standards, and spearhead the operational success of GMMSPL.",
     details:
@@ -1313,7 +1313,7 @@ const MANAGEMENT_TEAM = [
     from: "bottom",
     experience: "25+ Yrs Exp",
     qualification: "Qualified Engineer · OEM & SME",
-    linkedinUrl: "https://www.linkedin.com/",
+    linkedinUrl: "https://www.linkedin.com/in/girishpkulkarni?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     summary:
       "Bringing to the forefront a 25-year experience spanning the OEM and SME segments, Girish Kulkarni has held key positions across different industry verticals, right from Automotive and Industrial Machinery to Tier 1 and 2 suppliers and heavy engineering.",
     details:
@@ -1330,7 +1330,7 @@ const MANAGEMENT_TEAM = [
     from: "bottom",
     experience: "Software SBU Lead",
     qualification: "B.E. Mechanical · Pune University",
-    linkedinUrl: "https://www.linkedin.com/",
+    linkedinUrl: "https://www.linkedin.com/in/akshay-rathod-bab652b1?utm_source=share_via&utm_content=profile&utm_medium=member_android ",
     summary:
       "A Mechanical Engineer from Pune University, Akshay combines strong technical know-how with sharp commercial insight. Starting as a Creo trainer and Application Engineer, he took on the techno-commercial role at GMMSPL and steadily built a high-performing software division.",
     details:
@@ -1347,7 +1347,7 @@ const MANAGEMENT_TEAM = [
     from: "right",
     experience: "Since 2018 at GMMSPL",
     qualification: "Mechanical Engineer · Technical Lead",
-    linkedinUrl: "https://www.linkedin.com/",
+    linkedinUrl: "https://www.linkedin.com/in/kamlesh-kailas-joshi-a35a78113?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     summary:
       "A Mechanical Engineer by qualification, Kamlesh began his journey with GMMSPL in 2018 as an Application Support Engineer. Over the years, he has consistently demonstrated deep technical strength and a strong work ethic, steadily growing into the role of Manager – Technical.",
     details:

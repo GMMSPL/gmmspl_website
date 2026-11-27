@@ -13,13 +13,43 @@ import {
   Phone,
   ArrowUpRight,
   ArrowUp,
-  Share2,
   PlayCircle,
   Globe,
 } from "lucide-react";
 
 /* -------------------------------------------------------------------------- */
-/*  DATA (unchanged)                                                          */
+/*  CUSTOM ICONS                                                              */
+/* -------------------------------------------------------------------------- */
+function LinkedinIcon({ className = "h-4 w-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+    </svg>
+  );
+}
+
+/* NEW: Instagram icon (lucide-react removed brand icons, so we draw our own) */
+function InstagramIcon({ className = "h-4 w-4" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  DATA                                                                      */
 /* -------------------------------------------------------------------------- */
 const FOOTER_COLUMNS = [
   {
@@ -28,8 +58,9 @@ const FOOTER_COLUMNS = [
       { label: "Home", to: "/" },
       { label: "Management", to: "/about/management" },
       { label: "Milestone Journey", to: "/about/milestones" },
-      { label: "E-Governance & Smart Cities", to: "/#gov-egovernance" },
-      { label: "Careers", to: "/#careers" },
+      { label: "Gallery", to: "/about/gallery" },
+      // { label: "E-Governance & Smart Cities", to: "/#gov-egovernance" },
+      { label: "Careers", to: "/careers" },
     ],
   },
   {
@@ -37,25 +68,48 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "PTC (Creo, Windchill, Mathcad)", to: "/products/ptc" },
       { label: "Cimatron (Mold, Die & CAM)", to: "/products/cimatron" },
-      { label: "Altair & MESYS", to: "/#products-altair" },
       { label: "BricsCad", to: "/products/BricsCad" },
+      { label: "MESYS", to: "/products/Mesys" },
+      { label: "Altair ", to: "/products/altair" },
     ],
   },
   {
     heading: "Services",
     links: [
-      { label: "PTC Digital Thread (SLM/ALM/PLM)", to: "/#services-digital-thread" },
+      { label: "PTC Digital Thread (SLM/ALM/PLM)", to: "/service/PtcDigitalThread" },
       { label: "CAD Customization & APIs", to: "/#services-cad-customization" },
       { label: "Talent Acquisition & Training", to: "/service/TalentAcquisition" },
-      { label: "Augmented Reality (AR)", to: "/#services-ar" },
+      // { label: "Augmented Reality (AR)", to: "/#services-ar" },
     ],
   },
 ];
 
+/* All hover classes are full strings so Tailwind can detect them */
 const SOCIALS = [
-  { label: "Official Website", href: "https://gmmspl.com/", icon: Globe, hover: "hover:border-[#00D2FF]/60 hover:text-[#00D2FF] hover:shadow-[0_0_18px_rgba(0,210,255,0.35)]" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: Share2, hover: "hover:border-[#00D2FF]/60 hover:text-[#00D2FF] hover:shadow-[0_0_18px_rgba(0,210,255,0.35)]" },
-  { label: "YouTube", href: "https://www.youtube.com/", icon: PlayCircle, hover: "hover:border-[#FF6B00]/60 hover:text-[#FF6B00] hover:shadow-[0_0_18px_rgba(255,107,0,0.35)]" },
+  {
+    label: "Official Website",
+    href: "https://gmmspl.com/",
+    icon: Globe,
+    hover: "hover:border-[#00D2FF]/60 hover:text-[#00D2FF] hover:shadow-[0_0_22px_rgba(0,210,255,0.4)]",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/gm-manufacturing-services-pvt.-ltd./",
+    icon: LinkedinIcon,
+    hover: "hover:border-[#0A66C2]/70 hover:text-[#4DA3FF] hover:shadow-[0_0_22px_rgba(10,102,194,0.5)]",
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@GMMSPLDesignEngineeringHub",
+    icon: PlayCircle,
+    hover: "hover:border-[#FF0000]/60 hover:text-[#FF4D4D] hover:shadow-[0_0_22px_rgba(255,0,0,0.4)]",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/gmmspl_industrial_training",
+    icon: InstagramIcon,
+    hover: "hover:border-[#E1306C]/70 hover:text-[#FF5C93] hover:shadow-[0_0_22px_rgba(225,48,108,0.45)]",
+  },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -328,14 +382,20 @@ export default function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="relative flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row"
+          className="relative flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row"
         >
-          <div>
-            © Copyright {currentYear} <span className="font-semibold text-slate-300">GMMSPL</span>. All rights
-            reserved.
+          <div className="flex flex-col gap-1 text-center sm:text-left">
+            <div>
+              © Copyright {currentYear}{" "}
+              <span className="text-[15px] font-semibold text-slate-300">GMMSPL</span>. All rights reserved.
+            </div>
+            <div className="font-mono text-[15px] text-slate-500">
+              Design &amp; Developed in-house at GMMSPL
+            </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* Social icons – bigger (h-12 w-12 buttons, h-6 w-6 icons) */}
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             {SOCIALS.map((s, i) => {
               const Icon = s.icon;
               return (
@@ -345,15 +405,16 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={s.label}
+                  title={s.label}
                   initial={{ opacity: 0, scale: 0.6 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.3 + i * 0.1 }}
-                  whileHover={reduce ? undefined : { y: -4, rotate: 4 }}
+                  whileHover={reduce ? undefined : { y: -5, rotate: 4, scale: 1.08 }}
                   whileTap={{ scale: 0.92 }}
-                  className={`flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#111827]/70 text-slate-400 transition-all ${s.hover}`}
+                  className={`flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#111827]/70 text-slate-400 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF] sm:h-14 sm:w-14 ${s.hover}`}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
                 </motion.a>
               );
             })}

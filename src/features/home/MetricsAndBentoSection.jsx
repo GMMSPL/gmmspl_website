@@ -663,13 +663,13 @@ const ROUTES = {
   cimatronCam: "/products/cimatron#cimatron-cam",
   cimatronElectrode: "/products/cimatron#cimatron-electrode",
 
-  altair: "/#products-altair",
+  altair: "/products/altair",
   bricsys: "/products/BricsCad",
-  mesys: "/#products-mesys",
-  grabert: "/#products-grabert",
+  mesys: "/products/Mesys",
+  grabert: "/#products/grabert",
 
   cadCustomization: "/#services-cad-customization",
-  talent: "/#services-talent",
+  talent: "/service/TalentAcquisition",
 };
 
 /** real pages (client-side navigation) vs. home-page anchors (browser handles) */

@@ -567,32 +567,59 @@ const SLIDE_THEMES = {
       "conic-gradient(from 0deg, transparent 0deg, #10B981 70deg, transparent 140deg, #FF6B00 230deg, transparent 300deg)",
     progress: "bg-gradient-to-r from-emerald-400 to-teal-300",
   },
+  // cimatron: {
+  //   glow: "bg-[#E31E24]/15",
+  //   eyebrow: "text-[#FF4D52]",
+  //   badge: "border-[#E31E24]/45 bg-[#E31E24]/15 text-red-300",
+  //   lockupBox:
+  //     "border-[#E31E24]/40 bg-[#180A0C]/90 shadow-[0_0_24px_rgba(227,30,36,0.14)] hover:shadow-[0_0_34px_rgba(227,30,36,0.32)]",
+  //   subLockupBox: "border-[#E31E24]/25 bg-[#140B0D]/80 hover:border-[#E31E24]/55",
+  //   check: "text-[#FF4D52]",
+  //   secondaryBtn:
+  //     "hover:border-[#E31E24]/65 hover:bg-[#E31E24]/10 hover:text-red-300",
+  //   dotGradient: "from-[#FF4D52] to-[#FF6B00]",
+  //   navBtn:
+  //     "hover:border-[#E31E24]/65 hover:bg-[#E31E24]/10 hover:text-red-300",
+  //   card: "border-[#E31E24]/40 bg-gradient-to-b from-[#1D0D10] to-[#0B0E17] hover:border-[#E31E24]/75",
+  //   cardGlow: "bg-[#E31E24]/15 group-hover:bg-[#E31E24]/25",
+  //   cardTag: "text-[#FF4D52]",
+  //   cardIcon: "border-[#E31E24]/45 bg-[#E31E24]/15 text-[#FF4D52]",
+  //   barGradient: "from-[#E31E24] via-[#FF4D52] to-[#FF6B00]",
+  //   statHover: "group-hover:border-[#E31E24]/35 hover:bg-[#E31E24]/10",
+  //   titleGrad: "from-[#FF6B6F] via-[#FF4D52] to-[#FF8A3D]",
+  //   stroke: "#FF4D52",
+  //   spot: "rgba(227,30,36,0.16)",
+  //   conic:
+  //     "conic-gradient(from 0deg, transparent 0deg, #E31E24 70deg, transparent 140deg, #FF6B00 230deg, transparent 300deg)",
+  //   progress: "bg-gradient-to-r from-[#FF4D52] to-[#FF6B00]",
+  // },
+
   cimatron: {
-    glow: "bg-[#E31E24]/15",
-    eyebrow: "text-[#FF4D52]",
-    badge: "border-[#E31E24]/45 bg-[#E31E24]/15 text-red-300",
-    lockupBox:
-      "border-[#E31E24]/40 bg-[#180A0C]/90 shadow-[0_0_24px_rgba(227,30,36,0.14)] hover:shadow-[0_0_34px_rgba(227,30,36,0.32)]",
-    subLockupBox: "border-[#E31E24]/25 bg-[#140B0D]/80 hover:border-[#E31E24]/55",
-    check: "text-[#FF4D52]",
-    secondaryBtn:
-      "hover:border-[#E31E24]/65 hover:bg-[#E31E24]/10 hover:text-red-300",
-    dotGradient: "from-[#FF4D52] to-[#FF6B00]",
-    navBtn:
-      "hover:border-[#E31E24]/65 hover:bg-[#E31E24]/10 hover:text-red-300",
-    card: "border-[#E31E24]/40 bg-gradient-to-b from-[#1D0D10] to-[#0B0E17] hover:border-[#E31E24]/75",
-    cardGlow: "bg-[#E31E24]/15 group-hover:bg-[#E31E24]/25",
-    cardTag: "text-[#FF4D52]",
-    cardIcon: "border-[#E31E24]/45 bg-[#E31E24]/15 text-[#FF4D52]",
-    barGradient: "from-[#E31E24] via-[#FF4D52] to-[#FF6B00]",
-    statHover: "group-hover:border-[#E31E24]/35 hover:bg-[#E31E24]/10",
-    titleGrad: "from-[#FF6B6F] via-[#FF4D52] to-[#FF8A3D]",
-    stroke: "#FF4D52",
-    spot: "rgba(227,30,36,0.16)",
-    conic:
-      "conic-gradient(from 0deg, transparent 0deg, #E31E24 70deg, transparent 140deg, #FF6B00 230deg, transparent 300deg)",
-    progress: "bg-gradient-to-r from-[#FF4D52] to-[#FF6B00]",
-  },
+  glow: "bg-[#ED8B00]/15",
+  eyebrow: "text-[#ED8B00]",
+  badge: "border-[#ED8B00]/45 bg-[#ED8B00]/15 text-amber-300",
+  lockupBox:
+    "border-[#ED8B00]/40 bg-[#1A1105]/90 shadow-[0_0_24px_rgba(237,139,0,0.14)] hover:shadow-[0_0_34px_rgba(237,139,0,0.32)]",
+  subLockupBox: "border-[#ED8B00]/25 bg-[#150E06]/80 hover:border-[#ED8B00]/55",
+  check: "text-[#ED8B00]",
+  secondaryBtn:
+    "hover:border-[#ED8B00]/65 hover:bg-[#ED8B00]/10 hover:text-amber-300",
+  dotGradient: "from-[#ED8B00] to-[#FF9A2E]",
+  navBtn:
+    "hover:border-[#ED8B00]/65 hover:bg-[#ED8B00]/10 hover:text-amber-300",
+  card: "border-[#ED8B00]/40 bg-gradient-to-b from-[#1E1306] to-[#0B0E17] hover:border-[#ED8B00]/75",
+  cardGlow: "bg-[#ED8B00]/15 group-hover:bg-[#ED8B00]/25",
+  cardTag: "text-[#ED8B00]",
+  cardIcon: "border-[#ED8B00]/45 bg-[#ED8B00]/15 text-[#ED8B00]",
+  barGradient: "from-[#ED8B00] via-[#F59E0B] to-[#FFAD42]",
+  statHover: "group-hover:border-[#ED8B00]/35 hover:bg-[#ED8B00]/10",
+  titleGrad: "from-[#FBBF24] via-[#ED8B00] to-[#FF9A2E]",
+  stroke: "#ED8B00",
+  spot: "rgba(237,139,0,0.16)",
+  conic:
+    "conic-gradient(from 0deg, transparent 0deg, #ED8B00 70deg, transparent 140deg, #FF9A2E 230deg, transparent 300deg)",
+  progress: "bg-gradient-to-r from-[#ED8B00] to-[#FF9A2E]",
+},
   cyan: {
     glow: "bg-[#00D2FF]/15",
     eyebrow: "text-[#00D2FF]",

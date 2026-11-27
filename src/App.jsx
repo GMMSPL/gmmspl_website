@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
+import TechnicalSupport from "./components/layout/TechnicalSupport"; // ← add this
 import AppRoutes from "./routes/AppRoutes";
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
         <AppRoutes />
       </main>
       <Footer />
+      <TechnicalSupport/>
     </div>
   );
 }
