@@ -500,42 +500,55 @@
 //     </section>
 //   );
 // }
-
-
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   motion,
   AnimatePresence,
+  useMotionTemplate,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   useTransform,
-  useMotionTemplate,
-  useReducedMotion,
 } from "framer-motion";
 import {
-  ArrowUpRight,
-  Cpu,
   Layers,
+  Cpu,
   Workflow,
+  CheckCircle2,
+  ArrowUpRight,
+  Play,
+  Pause,
   ChevronLeft,
   ChevronRight,
-  CheckCircle2,
   Sparkles,
-  Pause,
-  Play,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
 import ptcLogo from "@/assets/logo/ptc/ptc.png";
 import creoLogo from "@/assets/logo/ptc/creo.png";
 import windchillLogo from "@/assets/logo/ptc/windchill.png";
-
-import cimatronFullLogo from "@/assets/logo/common/Cimatron_Logo.png";
 import cimatronIcon from "@/assets/logo/common/cimatron icon without name.png";
+import cimatronFullLogo from "@/assets/logo/common/Cimatron_Logo.png";
 
-const SLIDE_MS = 6500;
+/* -------------------------------------------------------------------------- */
+/*  SETTINGS                                                                  */
+/* -------------------------------------------------------------------------- */
+const SLIDE_MS = 6500; // time each slide stays on screen
+
+/** real pages (client-side navigation) vs. in-page / home anchors */
+const isRoute = (href = "") => href.startsWith("/") && !href.startsWith("/#");
+
+/** smooth-scroll to an in-page section; the target uses scroll-mt-* to clear the sticky navbar */
+const scrollToAnchor = (e, href, reduce) => {
+  if (!href.startsWith("#")) return;
+  const el = document.getElementById(href.slice(1));
+  if (!el) return; // let the browser handle it if the section is not on this page
+  e.preventDefault();
+  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+};
 
 /* -------------------------------------------------------------------------- */
 /*  THEMES                                                                    */
@@ -544,82 +557,55 @@ const SLIDE_THEMES = {
   ptc: {
     glow: "bg-emerald-500/15",
     eyebrow: "text-emerald-400",
-    badge: "border-emerald-400/40 bg-emerald-500/15 text-emerald-300",
+    badge: "border-emerald-400/45 bg-emerald-500/15 text-emerald-300",
     lockupBox:
-      "border-emerald-500/35 bg-[#0C1816]/90 shadow-[0_0_24px_rgba(16,185,129,0.12)] hover:shadow-[0_0_34px_rgba(16,185,129,0.3)]",
-    subLockupBox: "border-emerald-500/20 bg-[#0B1318]/80 hover:border-emerald-400/50",
+      "border-emerald-500/40 bg-[#0C1816]/90 shadow-[0_0_24px_rgba(16,185,129,0.14)] hover:shadow-[0_0_34px_rgba(16,185,129,0.32)]",
+    subLockupBox: "border-emerald-500/25 bg-[#0A1412]/80 hover:border-emerald-400/55",
     check: "text-emerald-400",
     secondaryBtn:
-      "hover:border-emerald-400/60 hover:bg-emerald-500/10 hover:text-emerald-300",
+      "hover:border-emerald-400/65 hover:bg-emerald-500/10 hover:text-emerald-300",
     dotGradient: "from-emerald-400 to-teal-300",
     navBtn:
-      "hover:border-emerald-400/60 hover:bg-emerald-500/10 hover:text-emerald-300",
-    card: "border-emerald-500/40 bg-gradient-to-b from-[#0E1C1A] to-[#091116] hover:border-emerald-400/75",
+      "hover:border-emerald-400/65 hover:bg-emerald-500/10 hover:text-emerald-300",
+    card: "border-emerald-500/40 bg-gradient-to-b from-[#0F1F1C] to-[#0B0E17] hover:border-emerald-400/75",
     cardGlow: "bg-emerald-500/15 group-hover:bg-emerald-500/25",
     cardTag: "text-emerald-400",
-    cardIcon: "border-emerald-400/40 bg-emerald-500/15 text-emerald-400",
+    cardIcon: "border-emerald-500/45 bg-emerald-500/15 text-emerald-400",
     barGradient: "from-emerald-400 via-green-400 to-teal-300",
-    statHover: "group-hover:border-emerald-400/30 hover:bg-emerald-500/10",
+    statHover: "group-hover:border-emerald-400/35 hover:bg-emerald-500/10",
     titleGrad: "from-emerald-300 via-green-300 to-teal-200",
-    stroke: "#34D399",
+    stroke: "#10B981",
     spot: "rgba(16,185,129,0.16)",
     conic:
-      "conic-gradient(from 0deg, transparent 0deg, #10B981 70deg, transparent 140deg, #FF6B00 230deg, transparent 300deg)",
+      "conic-gradient(from 0deg, transparent 0deg, #10B981 70deg, transparent 140deg, #2DD4BF 230deg, transparent 300deg)",
     progress: "bg-gradient-to-r from-emerald-400 to-teal-300",
   },
-  // cimatron: {
-  //   glow: "bg-[#E31E24]/15",
-  //   eyebrow: "text-[#FF4D52]",
-  //   badge: "border-[#E31E24]/45 bg-[#E31E24]/15 text-red-300",
-  //   lockupBox:
-  //     "border-[#E31E24]/40 bg-[#180A0C]/90 shadow-[0_0_24px_rgba(227,30,36,0.14)] hover:shadow-[0_0_34px_rgba(227,30,36,0.32)]",
-  //   subLockupBox: "border-[#E31E24]/25 bg-[#140B0D]/80 hover:border-[#E31E24]/55",
-  //   check: "text-[#FF4D52]",
-  //   secondaryBtn:
-  //     "hover:border-[#E31E24]/65 hover:bg-[#E31E24]/10 hover:text-red-300",
-  //   dotGradient: "from-[#FF4D52] to-[#FF6B00]",
-  //   navBtn:
-  //     "hover:border-[#E31E24]/65 hover:bg-[#E31E24]/10 hover:text-red-300",
-  //   card: "border-[#E31E24]/40 bg-gradient-to-b from-[#1D0D10] to-[#0B0E17] hover:border-[#E31E24]/75",
-  //   cardGlow: "bg-[#E31E24]/15 group-hover:bg-[#E31E24]/25",
-  //   cardTag: "text-[#FF4D52]",
-  //   cardIcon: "border-[#E31E24]/45 bg-[#E31E24]/15 text-[#FF4D52]",
-  //   barGradient: "from-[#E31E24] via-[#FF4D52] to-[#FF6B00]",
-  //   statHover: "group-hover:border-[#E31E24]/35 hover:bg-[#E31E24]/10",
-  //   titleGrad: "from-[#FF6B6F] via-[#FF4D52] to-[#FF8A3D]",
-  //   stroke: "#FF4D52",
-  //   spot: "rgba(227,30,36,0.16)",
-  //   conic:
-  //     "conic-gradient(from 0deg, transparent 0deg, #E31E24 70deg, transparent 140deg, #FF6B00 230deg, transparent 300deg)",
-  //   progress: "bg-gradient-to-r from-[#FF4D52] to-[#FF6B00]",
-  // },
-
   cimatron: {
-  glow: "bg-[#ED8B00]/15",
-  eyebrow: "text-[#ED8B00]",
-  badge: "border-[#ED8B00]/45 bg-[#ED8B00]/15 text-amber-300",
-  lockupBox:
-    "border-[#ED8B00]/40 bg-[#1A1105]/90 shadow-[0_0_24px_rgba(237,139,0,0.14)] hover:shadow-[0_0_34px_rgba(237,139,0,0.32)]",
-  subLockupBox: "border-[#ED8B00]/25 bg-[#150E06]/80 hover:border-[#ED8B00]/55",
-  check: "text-[#ED8B00]",
-  secondaryBtn:
-    "hover:border-[#ED8B00]/65 hover:bg-[#ED8B00]/10 hover:text-amber-300",
-  dotGradient: "from-[#ED8B00] to-[#FF9A2E]",
-  navBtn:
-    "hover:border-[#ED8B00]/65 hover:bg-[#ED8B00]/10 hover:text-amber-300",
-  card: "border-[#ED8B00]/40 bg-gradient-to-b from-[#1E1306] to-[#0B0E17] hover:border-[#ED8B00]/75",
-  cardGlow: "bg-[#ED8B00]/15 group-hover:bg-[#ED8B00]/25",
-  cardTag: "text-[#ED8B00]",
-  cardIcon: "border-[#ED8B00]/45 bg-[#ED8B00]/15 text-[#ED8B00]",
-  barGradient: "from-[#ED8B00] via-[#F59E0B] to-[#FFAD42]",
-  statHover: "group-hover:border-[#ED8B00]/35 hover:bg-[#ED8B00]/10",
-  titleGrad: "from-[#FBBF24] via-[#ED8B00] to-[#FF9A2E]",
-  stroke: "#ED8B00",
-  spot: "rgba(237,139,0,0.16)",
-  conic:
-    "conic-gradient(from 0deg, transparent 0deg, #ED8B00 70deg, transparent 140deg, #FF9A2E 230deg, transparent 300deg)",
-  progress: "bg-gradient-to-r from-[#ED8B00] to-[#FF9A2E]",
-},
+    glow: "bg-[#ED8B00]/15",
+    eyebrow: "text-[#ED8B00]",
+    badge: "border-[#ED8B00]/45 bg-[#ED8B00]/15 text-amber-300",
+    lockupBox:
+      "border-[#ED8B00]/40 bg-[#1A1105]/90 shadow-[0_0_24px_rgba(237,139,0,0.14)] hover:shadow-[0_0_34px_rgba(237,139,0,0.32)]",
+    subLockupBox: "border-[#ED8B00]/25 bg-[#150E06]/80 hover:border-[#ED8B00]/55",
+    check: "text-[#ED8B00]",
+    secondaryBtn:
+      "hover:border-[#ED8B00]/65 hover:bg-[#ED8B00]/10 hover:text-amber-300",
+    dotGradient: "from-[#ED8B00] to-[#FF9A2E]",
+    navBtn:
+      "hover:border-[#ED8B00]/65 hover:bg-[#ED8B00]/10 hover:text-amber-300",
+    card: "border-[#ED8B00]/40 bg-gradient-to-b from-[#1E1306] to-[#0B0E17] hover:border-[#ED8B00]/75",
+    cardGlow: "bg-[#ED8B00]/15 group-hover:bg-[#ED8B00]/25",
+    cardTag: "text-[#ED8B00]",
+    cardIcon: "border-[#ED8B00]/45 bg-[#ED8B00]/15 text-[#ED8B00]",
+    barGradient: "from-[#ED8B00] via-[#F59E0B] to-[#FFAD42]",
+    statHover: "group-hover:border-[#ED8B00]/35 hover:bg-[#ED8B00]/10",
+    titleGrad: "from-[#FBBF24] via-[#ED8B00] to-[#FF9A2E]",
+    stroke: "#ED8B00",
+    spot: "rgba(237,139,0,0.16)",
+    conic:
+      "conic-gradient(from 0deg, transparent 0deg, #ED8B00 70deg, transparent 140deg, #FF9A2E 230deg, transparent 300deg)",
+    progress: "bg-gradient-to-r from-[#ED8B00] to-[#FF9A2E]",
+  },
   cyan: {
     glow: "bg-[#00D2FF]/15",
     eyebrow: "text-[#00D2FF]",
@@ -649,7 +635,7 @@ const SLIDE_THEMES = {
 };
 
 /* -------------------------------------------------------------------------- */
-/*  SLIDES (content unchanged)                                                */
+/*  SLIDES                                                                    */
 /* -------------------------------------------------------------------------- */
 const HERO_SLIDES = [
   {
@@ -728,34 +714,34 @@ const HERO_SLIDES = [
   {
     id: "cad-automation",
     theme: "cyan",
-    eyebrow: "// CUSTOM API PLUGINS & ENGINEERING AUTOMATION",
-    badge: "CAD Customization",
-    title: "Automate Repetitive CAD Tasks & Drive Assemblies by Rules",
+    eyebrow: "// CAD AUTOMATION & COMMAND CUSTOMIZATION",
+    badge: "CAD Automation",
+    title: "Eliminate Repetition. Automate CAD Models & Drawings",
     subtitle:
-      "Turn hours of manual parameter entry, model regeneration, and BOM extraction into single-click engineering automation across PTC Creo and Cimatron.",
-    primaryCta: "Discuss Automation",
-    secondaryCta: "See How We Deliver",
-    secondaryHref: "#how-we-work",
+      "Rule-driven models, drawings and one-click custom commands across all the CAD software we offer, with our deepest expertise in PTC Creo and Cimatron.",
+    primaryCta: "Request a Free Demo",
+    secondaryCta: "Explore Automation",
+    secondaryHref: "/service/EngineeringAutomationPage",
     icon: Workflow,
     heroLogo: ptcLogo,
     heroLogoAlt: "PTC Logo",
     subLogos: [{ src: cimatronFullLogo, alt: "Cimatron Logo" }],
-    metricLabel: "Repetitive Manual Effort",
-    metricValue: "-70% Time",
-    metricFill: 70,
+    metricLabel: "Time Saved in 3D Model Generation",
+    metricValue: "Up to 90%",
+    metricFill: 90,
     highlights: [
-      "Rule-driven parameter updates & instant model regeneration",
-      "Automated BOM, mass & dimension extraction tools",
-      "Custom desktop & enterprise engineering integrations",
+      "Auto-generate 3D models, assemblies & drawings per customer order",
+      "Custom commands such as drawing setup, tubing, point extraction and bus bar",
+      "Automation for every CAD platform we offer, mainly PTC Creo & Cimatron",
     ],
-    visualTag: "PTC + CIMATRON // API AUTOMATION",
-    visualTitle: "Parametric Driver & Batch Engine",
+    visualTag: "CREO + CIMATRON // CAD AUTOMATION",
+    visualTitle: "Rule-Driven Models & One-Click Commands",
     visualDesc:
-      "Standardize engineering rules across custom configurations while eliminating human transcription and regeneration errors.",
+      "Capture engineering know-how as reusable logic so every variant is generated, not re-designed.",
     stats: [
-      { label: "Platforms", value: "PTC & Cimatron" },
-      { label: "Parameter Sync", value: "Automated" },
-      { label: "Integration", value: "Custom APIs" },
+      { label: "Main Platforms", value: "Creo · Cimatron" },
+      { label: "Drawings", value: "Up to 70% faster" },
+      { label: "Productivity", value: "2x – 5x" },
     ],
   },
 ];
@@ -1115,7 +1101,11 @@ export default function HeroSection() {
                     size="lg"
                     className="group relative overflow-hidden rounded-xl border border-[#FF6B00]/50 bg-[#FF6B00] px-6 font-semibold text-white shadow-[0_0_24px_rgba(255,107,0,0.35)] transition-all duration-300 hover:border-orange-300 hover:bg-[#E05E00] hover:shadow-[0_0_36px_rgba(255,107,0,0.6)]"
                   >
-                    <a href="#contact" className="flex items-center gap-2">
+                    <a
+                      href="#contact"
+                      onClick={(e) => scrollToAnchor(e, "#contact", reduce)}
+                      className="flex items-center gap-2"
+                    >
                       {/* shine sweep */}
                       <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/4 -skew-x-12 bg-white/25 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
                       <span className="relative">{slide.primaryCta}</span>
@@ -1123,13 +1113,20 @@ export default function HeroSection() {
                     </a>
                   </Button>
 
+                  {/* secondary: real page → router Link (no reload), anchor → normal <a> */}
                   <Button
                     asChild
                     size="lg"
                     variant="outline"
                     className={`rounded-xl border-white/15 bg-white/[0.04] px-6 font-semibold text-white backdrop-blur-sm transition-all ${t.secondaryBtn}`}
                   >
-                    <a href={slide.secondaryHref}>{slide.secondaryCta}</a>
+                    {isRoute(slide.secondaryHref) ? (
+                      <Link to={slide.secondaryHref}>{slide.secondaryCta}</Link>
+                    ) : (
+                      <a href={slide.secondaryHref} onClick={(e) => scrollToAnchor(e, slide.secondaryHref, reduce)}>
+                        {slide.secondaryCta}
+                      </a>
+                    )}
                   </Button>
                 </motion.div>
               </motion.div>
@@ -1333,7 +1330,6 @@ export default function HeroSection() {
     </section>
   );
 }
-
 
 // second 2
 

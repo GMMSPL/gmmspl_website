@@ -21,68 +21,196 @@ import {
 } from "lucide-react";
 
 /* -------------------------------------------------------------------------- */
-/*  DEMO DATA – 58 Unsplash images                                            */
-/*  Replace the `ids` with your own photos (or full URLs) later.              */
+/*  LOCAL OFFICE IMAGES                                                       */
+/* -------------------------------------------------------------------------- */
+import office1 from "@/assets/img/office/office1.jpeg";
+import office2 from "@/assets/img/office/office2.jpeg";
+import office3 from "@/assets/img/office/office3.jpeg";
+import office4 from "@/assets/img/office/office4.jpeg";
+import office5 from "@/assets/img/office/office5.png";
+import office6 from "@/assets/img/office/office6.png";
+import office7 from "@/assets/img/office/office7.png";
+import finswell from "@/assets/img/office/finswell.png";
+
+/* -------------------------------------------------------------------------- */
+/*  LOCAL EVENT IMAGES                                                        */
+/* -------------------------------------------------------------------------- */
+import e1 from "@/assets/img/events/e1.jpg";
+import e2 from "@/assets/img/events/e2.jpg";
+import e3 from "@/assets/img/events/e3.jpg";
+import e4 from "@/assets/img/events/e4.jpg";
+import e5 from "@/assets/img/events/e5.jpg";
+import e6 from "@/assets/img/events/e6.jpg";
+import e7 from "@/assets/img/events/e7.jpg";
+import e8 from "@/assets/img/events/e8.jpg";
+import e9 from "@/assets/img/events/e9.jpg";
+import e10 from "@/assets/img/events/e10.jpg";
+import e11 from "@/assets/img/events/e11.jpg";
+import e12 from "@/assets/img/events/e12.jpg";
+import e13 from "@/assets/img/events/e13.jpg";
+import e14 from "@/assets/img/events/e14.jpg";
+import e15 from "@/assets/img/events/e15.jpg";
+import e16 from "@/assets/img/events/e16.jpg";
+import e17 from "@/assets/img/events/e17.jpg";
+import e18 from "@/assets/img/events/e18.jpg";
+import e19 from "@/assets/img/events/e19.jpg";
+import e20 from "@/assets/img/events/e20.jpg";
+import e21 from "@/assets/img/events/e21.jpg";
+import e22 from "@/assets/img/events/e22.jpg";
+import e23 from "@/assets/img/events/e23.jpg";
+import e24 from "@/assets/img/events/e24.jpg";
+import e25 from "@/assets/img/events/e25.jpg";
+import e27 from "@/assets/img/events/e27.jpg";
+import e28 from "@/assets/img/events/e28.jpg";
+import e29 from "@/assets/img/events/e29.jpg";
+import e30 from "@/assets/img/events/e30.jpg";
+
+/* -------------------------------------------------------------------------- */
+/*  LOCAL TEAM IMAGES                                                         */
+/* -------------------------------------------------------------------------- */
+import team01 from "@/assets/img/team/team01.jpg";
+import team02 from "@/assets/img/team/team02.jpg";
+import team03 from "@/assets/img/team/team03.jpg";
+import team04 from "@/assets/img/team/team04.jpg";
+import team05 from "@/assets/img/team/team05.jpg";
+import team06 from "@/assets/img/team/team06.jpg";
+import team07 from "@/assets/img/team/team07.jpg";
+import team08 from "@/assets/img/team/team08.jpg";
+import team09 from "@/assets/img/team/team09.jpg";
+import team10 from "@/assets/img/team/team10.jpg";
+import team11 from "@/assets/img/team/team11.jpg";
+import team12 from "@/assets/img/team/team12.jpg";
+import team13 from "@/assets/img/team/team13.jpg";
+import team14 from "@/assets/img/team/team14.jpg";
+import team15 from "@/assets/img/team/team15.jpg";
+import team16 from "@/assets/img/team/team16.jpg";
+import team17 from "@/assets/img/team/team17.jpg";
+import team18 from "@/assets/img/team/team18.jpg";
+import team19 from "@/assets/img/team/team19.jpg";
+import team20 from "@/assets/img/team/team20.jpg";
+import team21 from "@/assets/img/team/team21.jpg";
+import team22 from "@/assets/img/team/team22.jpg";
+import team23 from "@/assets/img/team/team23.jpg";
+import team24 from "@/assets/img/team/team24.jpg";
+import team25 from "@/assets/img/team/team25.jpg";
+import team26 from "@/assets/img/team/team26.jpg";
+
+/* -------------------------------------------------------------------------- */
+/*  DEMO DATA                                                                 */
 /* -------------------------------------------------------------------------- */
 const unsplash = (id, w = 800) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
 
 const CATEGORY_DATA = [
-  {
-    id: "engineering",
-    label: "Engineering",
-    accent: "#10B981",
-    ids: [
-      "1581092160562-40aa08e78837", "1581092918056-0c4c3acd3789", "1565043589221-1a6fd9ae45c7",
-      "1513828583688-c52646db42da", "1504917595217-d4dc5ebe6122", "1581094794329-c8112a89af12",
-      "1537462715879-360eeb61a0ad", "1581092335397-9583eb92d232", "1485827404703-89b55fcc595e",
-      "1535378917042-10a22c95931a", "1581091226825-a6a2a5aee158", "1518770660439-4636190af475",
-    ],
-  },
-  {
-    id: "technology",
-    label: "Technology",
-    accent: "#00D2FF",
-    ids: [
-      "1531297484001-80022131f5a1", "1486312338219-ce68d2c6f44d", "1460925895917-afdab827c52f",
-      "1551288049-bebda4e38f71", "1517694712202-14dd9538aa97", "1498050108023-c5249f4df085",
-      "1461749280684-dccba630e2f6", "1555066931-4365d14bab8c", "1550751827-4bd374c3f58b",
-      "1526374965328-7f61d4dc18c5", "1558494949-ef010cbdcc31", "1451187580459-43490279c0fa",
-    ],
-  },
-  {
-    id: "team",
-    label: "Team",
-    accent: "#FF6B00",
-    ids: [
-      "1522071820081-009f0129c71c", "1519389950473-47ba0277781c", "1553877522-43269d4ea984",
-      "1542744173-8e7e53415bb0", "1556761175-5973dc0f32e7", "1573164713714-d95e436ab8d6",
-      "1521737604893-d14cc237f11d", "1600880292203-757bb62b4baf", "1600880292089-90a7e086ee0c",
-      "1552664730-d307ca884978", "1559136555-9303baea8ebd", "1531482615713-2afd69097998",
-    ],
-  },
-  {
+  // {
+  //   id: "engineering",
+  //   label: "Engineering",
+  //   accent: "#10B981",
+  //   ids: [
+  //     "1581092160562-40aa08e78837", "1581092918056-0c4c3acd3789", "1565043589221-1a6fd9ae45c7",
+  //     "1513828583688-c52646db42da", "1504917595217-d4dc5ebe6122", "1581094794329-c8112a89af12",
+  //     "1537462715879-360eeb61a0ad", "1581092335397-9583eb92d232", "1485827404703-89b55fcc595e",
+  //     "1535378917042-10a22c95931a", "1581091226825-a6a2a5aee158", "1518770660439-4636190af475",
+  //   ],
+  // },
+  // {
+  //   id: "technology",
+  //   label: "Technology",
+  //   accent: "#00D2FF",
+  //   ids: [
+  //     "1531297484001-80022131f5a1", "1486312338219-ce68d2c6f44d", "1460925895917-afdab827c52f",
+  //     "1551288049-bebda4e38f71", "1517694712202-14dd9538aa97", "1498050108023-c5249f4df085",
+  //     "1461749280684-dccba630e2f6", "1555066931-4365d14bab8c", "1550751827-4bd374c3f58b",
+  //     "1526374965328-7f61d4dc18c5", "1558494949-ef010cbdcc31", "1451187580459-43490279c0fa",
+  //   ],
+  // },
+    {
     id: "office",
     label: "Office",
     accent: "#38BDF8",
-    ids: [
-      "1504384308090-c894fdcc538d", "1497366216548-37526070297c", "1497366811353-6870744d04b2",
-      "1497215728101-856f4ea42174", "1524758631624-e2822e304c36", "1431540015161-0bf868a2d407",
-      "1568992687947-868a62a9f521", "1454165804606-c3d57bc86b40", "1556155092-490a1ba16284",
-      "1516321318423-f06f85e504b3", "1488590528505-98d2b5aba04b", "1556761175-b413da4baf72",
+    localImages: [
+      { src: finswell, title: "Finswell" },
+      { src: office5, title: "Office · 01" },
+      { src: office6, title: "Office · 02" },
+      { src: office7, title: "Office · 03" },
+      { src: office4, title: "Office · 04" },
+      { src: office1, title: "Office · 05" },
+      { src: office2, title: "Office · 06" },
+      { src: office3, title: "Office · 07" },
     ],
   },
-  {
+    {
+
+    id: "team",
+    label: "Team",
+    accent: "#FF6B00",
+    localImages: [
+      { src: team11, title: "Team · 01" },
+      { src: team02, title: "Team · 02" },
+      { src: team03, title: "Team · 03" },
+      { src: team04, title: "Team · 04" },
+      { src: team05, title: "Team · 05" },
+      { src: team06, title: "Team · 06" },
+      { src: team07, title: "Team · 07" },
+      { src: team08, title: "Team · 08" },
+      { src: team09, title: "Team · 09" },
+      { src: team10, title: "Team · 10" },
+      { src: team12, title: "Team · 12" },
+      { src: team13, title: "Team · 13" },
+      { src: team14, title: "Team · 14" },
+      { src: team15, title: "Team · 15" },
+      { src: team16, title: "Team · 16" },
+      { src: team17, title: "Team · 17" },
+      { src: team18, title: "Team · 18" },
+      { src: team19, title: "Team · 19" },
+      { src: team20, title: "Team · 20" },
+      { src: team21, title: "Team · 21" },
+      { src: team22, title: "Team · 22" },
+      { src: team23, title: "Team · 23" },
+      { src: team24, title: "Team · 24" },
+      { src: team25, title: "Team · 25" },
+      { src: team26, title: "Team · 26" },
+    ],
+  },
+   {
     id: "events",
     label: "Events",
     accent: "#E31E24",
-    ids: [
-      "1517048676732-d65bc937f952", "1540575467063-178a50c2df87", "1505373877841-8d25f7d46678",
-      "1475721027785-f74eccf877e2", "1511578314322-379afb476865", "1492684223066-81342ee5ff30",
-      "1523240795612-9a054b0db644", "1522202176988-66273c2fd55f", "1450101499163-c8848c66ca85",
-      "1560250097-0b93528c311a",
+    localImages: [
+      { src: e1, title: "Event · 01" },
+      { src: e2, title: "Event · 02" },
+      { src: e3, title: "Event · 03" },
+      { src: e4, title: "Event · 04" },
+      { src: e5, title: "Event · 05" },
+      { src: e6, title: "Event · 06" },
+      { src: e7, title: "Event · 07" },
+      { src: e8, title: "Event · 08" },
+      { src: e9, title: "Event · 09" },
+      { src: e10, title: "Event · 10" },
+      { src: e11, title: "Event · 11" },
+      { src: e12, title: "Event · 12" },
+      { src: e13, title: "Event · 13" },
+      { src: e14, title: "Event · 14" },
+      { src: e15, title: "Event · 15" },
+      { src: e16, title: "Event · 16" },
+      { src: e17, title: "Event · 17" },
+      { src: e18, title: "Event · 18" },
+      { src: e19, title: "Event · 19" },
+      { src: e20, title: "Event · 20" },
+      { src: e21, title: "Event · 21" },
+      { src: e22, title: "Event · 22" },
+      { src: e23, title: "Event · 23" },
+      { src: e24, title: "Event · 24" },
+      { src: e25, title: "Event · 25" },
+      { src: e27, title: "Event · 26" },
+      { src: e28, title: "Event · 27" },
+      { src: e29, title: "Event · 28" },
+      { src: e30, title: "Event · 29" },
     ],
   },
+
+
+ 
 ];
 
 // Different shapes make the grid feel like a real masonry wall
@@ -96,16 +224,30 @@ const SHAPES = [
   "aspect-[5/4]",
 ];
 
-const ALL_IMAGES = CATEGORY_DATA.flatMap((c) =>
-  c.ids.map((id, i) => ({
+const ALL_IMAGES = CATEGORY_DATA.flatMap((c) => {
+  // Local images (Office / Team / Events)
+  if (c.localImages) {
+    return c.localImages.map((item, i) => ({
+      key: `${c.id}-local-${i}`,
+      id: `local-${c.id}-${i}`,
+      src: item.src,
+      category: c.id,
+      categoryLabel: c.label,
+      accent: c.accent,
+      title: item.title || `${c.label} · ${String(i + 1).padStart(2, "0")}`,
+    }));
+  }
+
+  // Unsplash images (Engineering & Technology)
+  return c.ids.map((id, i) => ({
     key: `${c.id}-${id}`,
     id,
     category: c.id,
     categoryLabel: c.label,
     accent: c.accent,
     title: `${c.label} · ${String(i + 1).padStart(2, "0")}`,
-  }))
-).map((img, i) => ({ ...img, shape: SHAPES[(i * 3) % SHAPES.length] }));
+  }));
+}).map((img, i) => ({ ...img, shape: SHAPES[(i * 3) % SHAPES.length] }));
 
 const FILTERS = [
   { id: "all", label: "All", accent: "#00D2FF" },
@@ -115,13 +257,17 @@ const FILTERS = [
 const PAGE_SIZE = 16;
 
 /* -------------------------------------------------------------------------- */
-/*  SAFE IMAGE (falls back to a placeholder if an Unsplash id fails)          */
+/*  SAFE IMAGE (supports both local + Unsplash)                               */
 /* -------------------------------------------------------------------------- */
 function Img({ image, w = 800, className = "", ...rest }) {
   const [failed, setFailed] = useState(false);
-  const src = failed
+
+  const src = image.src
+    ? image.src
+    : failed
     ? `https://picsum.photos/seed/${image.id}/${w}/${Math.round(w * 0.75)}`
     : unsplash(image.id, w);
+
   return (
     <img
       src={src}

@@ -606,7 +606,6 @@
 //   );
 // }
 
-
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -644,8 +643,8 @@ import cimatronIcon from "@/assets/logo/common/cimatron icon without name.png";
 import cimatronFullLogo from "@/assets/logo/common/Cimatron_Logo.png";
 import altairLogo from "@/assets/logo/common/Altair.png";
 import bricsCadIcon from "@/assets/logo/common/Brics Cad icon without name.png";
-import aresIcon from "@/assets/logo/common/ares icon.png";
-import graebertLogo from "@/assets/logo/common/Graebert_logo .png";
+// import aresIcon from "@/assets/logo/common/ares icon.png";
+// import graebertLogo from "@/assets/logo/common/Graebert_logo .png";
 
 /* -------------------------------------------------------------------------- */
 /*  ROUTES – kept identical to the Navbar so every link goes to the same place */
@@ -666,9 +665,10 @@ const ROUTES = {
   altair: "/products/altair",
   bricsys: "/products/BricsCad",
   mesys: "/products/Mesys",
-  grabert: "/#products/grabert",
+  // grabert: "/#products/grabert",
 
-  cadCustomization: "/#services-cad-customization",
+  // must match the <Route path> of the Engineering Automation page
+  cadCustomization: "/service/EngineeringAutomationPage",
   talent: "/service/TalentAcquisition",
 };
 
@@ -817,19 +817,19 @@ const CIMATRON_PORTFOLIO = [
 
 const COMMON_PARTNER_SHOWCASE = [
   { id: "ptc-icon-card", label: "PTC", sublabel: "Digital Thread & CAD", iconOnly: ptcIcon, href: ROUTES.ptc, theme: "ptc", from: "left" },
-  { id: "cimatron-logo-card", label: "Cimatron", sublabel: "Mold · Die · CAM Logo", logoWithName: cimatronFullLogo, href: ROUTES.cimatron, theme: "cimatron", from: "bottom" },
-  { id: "altair-logo-card", label: "Altair", sublabel: "CAE & Simulation Logo", logoWithName: altairLogo, href: ROUTES.altair, theme: "altair", from: "bottom" },
-  { id: "bricscad-icon-card", label: "BricsCAD", sublabel: "DWG CAD Icon", iconOnly: bricsCadIcon, href: ROUTES.bricsys, theme: "cyan", from: "bottom" },
-  { id: "graebert-logo-card", label: "Graebert", sublabel: "CAD Suite Logo", logoWithName: graebertLogo, href: ROUTES.grabert, theme: "altair", from: "right" },
-  { id: "ares-icon-card", label: "ARES", sublabel: "Drafting Icon", iconOnly: aresIcon, href: ROUTES.grabert, theme: "cyan", from: "right" },
+  { id: "cimatron-logo-card", label: "Cimatron", sublabel: "Mold · Die · CAM", logoWithName: cimatronFullLogo, href: ROUTES.cimatron, theme: "cimatron", from: "bottom" },
+  { id: "altair-logo-card", label: "Altair", sublabel: "CAE & Simulation", logoWithName: altairLogo, href: ROUTES.altair, theme: "altair", from: "bottom" },
+  { id: "bricscad-icon-card", label: "BricsCAD", sublabel: "DWG CAD Platform", iconOnly: bricsCadIcon, href: ROUTES.bricsys, theme: "cyan", from: "bottom" },
+  // { id: "graebert-logo-card", label: "Graebert", sublabel: "CAD Suite Logo", logoWithName: graebertLogo, href: ROUTES.grabert, theme: "altair", from: "right" },
+  // { id: "ares-icon-card", label: "ARES", sublabel: "Drafting Icon", iconOnly: aresIcon, href: ROUTES.grabert, theme: "cyan", from: "right" },
 ];
 
-/* the four CAE / DWG products shown inside the "Altair, Bricsys, MESYS & Grabert" card */
+/* the CAE / DWG products shown inside the "Altair, Bricsys, MESYS" card */
 const CAE_PARTNER_LINKS = [
   { name: "Altair", logo: altairLogo, href: ROUTES.altair, kind: "logo" },
   { name: "BricsCAD", logo: bricsCadIcon, href: ROUTES.bricsys, kind: "icon" },
   { name: "MESYS", href: ROUTES.mesys, kind: "text" }, // no logo file yet → gauge icon
-  { name: "Grabert", logo: graebertLogo, href: ROUTES.grabert, kind: "logo" },
+  // { name: "Grabert", logo: graebertLogo, href: ROUTES.grabert, kind: "logo" },
 ];
 
 const BENTO_ITEMS = [
@@ -850,11 +850,11 @@ const BENTO_ITEMS = [
     href: ROUTES.cimatron, icon: Layers, headerLogoWithName: cimatronFullLogo, headerLogoAlt: "Cimatron Logo",
   },
   {
-    id: "cad-customization", span: "md:col-span-4", from: "left", theme: "cyan", tag: "// AUTOMATION",
-    title: "CAD Customization & APIs",
+    id: "cad-customization", span: "md:col-span-4", from: "left", theme: "cyan", tag: "// CAD AUTOMATION",
+    title: "CAD Automation & Customization",
     description:
-      "Automated parameter drivers, custom macros, and BOM/model automation tailored to your design standards across PTC and Cimatron.",
-    pills: ["Parameter Drivers", "Custom APIs"],
+      "We automate models, drawings and repetitive tasks across all the CAD software we offer, with our deepest expertise in PTC Creo and Cimatron.",
+    pills: ["PTC Creo", "Cimatron", "All CAD Software"],
     href: ROUTES.cadCustomization, icon: Code2,
     headerLogos: [
       { src: ptcLogo, alt: "PTC Logo", name: "PTC" },
@@ -864,14 +864,15 @@ const BENTO_ITEMS = [
   {
     /* multi-product card: every logo and every badge is its own link */
     id: "cae-cad-partners", span: "md:col-span-4", from: "bottom", theme: "altair", tag: "// CAE & DWG CAD",
-    title: "Altair, Bricsys, MESYS & Grabert",
+    title: "Altair, Bricsys, MESYS",
+    // title: "Altair, Bricsys, MESYS & Grabert",
     description:
       "Multiphysics simulation, machine element calculations, and DWG/3D design tools for diverse engineering teams.",
     pills: [
       { label: "Altair", href: ROUTES.altair },
       { label: "BricsCAD", href: ROUTES.bricsys },
       { label: "MESYS", href: ROUTES.mesys },
-      { label: "Grabert", href: ROUTES.grabert },
+      // { label: "Grabert", href: ROUTES.grabert },
     ],
     href: ROUTES.altair, icon: Activity,
     partnerLinks: CAE_PARTNER_LINKS,
@@ -981,7 +982,7 @@ function PartnerTile({ partner, idx, reduce }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45, delay: idx * 0.06, ease: "easeOut" }}
       whileHover={reduce ? undefined : { y: -6, scale: 1.03 }}
-      className={`group relative flex flex-col items-center justify-between overflow-hidden rounded-xl border px-3 py-4 text-center transition-all duration-300 ${ct.border}`}
+      className={`group relative flex min-h-[150px] flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border px-4 py-5 text-center transition-all duration-300 ${ct.border}`}
     >
       <SpotLayer background={background} />
       <span className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${ct.topBar}`} />
@@ -989,28 +990,30 @@ function PartnerTile({ partner, idx, reduce }) {
       <motion.div
         animate={reduce ? undefined : { y: [0, -4, 0] }}
         transition={{ duration: 3.6 + (idx % 3) * 0.5, repeat: Infinity, ease: "easeInOut", delay: idx * 0.25 }}
-        className="relative flex h-12 w-full items-center justify-center"
+        className="relative flex h-14 w-full items-center justify-center"
       >
         {partner.logoWithName ? (
           <BrandLogo
             src={partner.logoWithName}
             alt={`${partner.label} logo`}
             fallbackText={partner.label}
-            className="h-9 w-auto max-w-[130px] transition-transform duration-300 group-hover:scale-110"
+            className="h-auto max-h-10 w-auto max-w-[150px] object-contain transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
-          <BrandLogo
-            src={partner.iconOnly}
-            alt={`${partner.label} icon`}
-            fallbackText={partner.label}
-            className="h-9 w-9 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-125"
-          />
+          <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/10 transition-transform duration-300 group-hover:rotate-3 group-hover:scale-110">
+            <BrandLogo
+              src={partner.iconOnly}
+              alt={`${partner.label} icon`}
+              fallbackText={partner.label}
+              className="h-full w-full object-cover"
+            />
+          </span>
         )}
       </motion.div>
 
-      <div className="relative mt-2.5">
-        <div className={`font-display text-xs font-bold text-white transition-colors ${ct.titleHover}`}>{partner.label}</div>
-        <div className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-400">{partner.sublabel}</div>
+      <div className="relative">
+        <div className={`font-display text-sm font-bold text-white transition-colors ${ct.titleHover}`}>{partner.label}</div>
+        <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-slate-400">{partner.sublabel}</div>
       </div>
     </motion.a>
   );
@@ -1054,7 +1057,7 @@ function PortfolioTile({ item, idx, themeKey, reduce }) {
             src={item.src}
             alt={`${item.name} logo`}
             fallbackText={item.name}
-            className="h-12 w-auto max-w-[210px] transition-transform duration-300 group-hover:scale-110 sm:h-14 sm:max-w-[230px]"
+            className="h-auto max-h-12 w-auto max-w-[190px] object-contain transition-transform duration-300 group-hover:scale-105"
           />
         </div>
       )}
@@ -1071,7 +1074,7 @@ function PortfolioTile({ item, idx, themeKey, reduce }) {
   );
 }
 
-function PortfolioStrip({id, themeKey, headerIcon, headerFallback, label, ctaLabel, ctaHref, items, fromX, reduce }) {
+function PortfolioStrip({ id, themeKey, headerIcon, headerFallback, label, ctaLabel, ctaHref, items, fromX, reduce }) {
   const pt = PORTFOLIO_THEMES[themeKey];
   return (
     <motion.div
@@ -1080,7 +1083,7 @@ function PortfolioStrip({id, themeKey, headerIcon, headerFallback, label, ctaLab
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
-      className={`relative mt-8 overflow-hidden rounded-2xl border bg-[#090D16]/90 p-5 sm:p-6 ${pt.wrap}`}
+      className={`relative mt-8 scroll-mt-32 overflow-hidden rounded-2xl border bg-[#090D16]/90 p-5 sm:p-6 ${pt.wrap}`}
     >
       <div className={`pointer-events-none absolute -top-24 right-1/4 h-56 w-56 rounded-full blur-3xl ${pt.orb}`} />
 
@@ -1306,6 +1309,8 @@ const HEADING = "Platforms, Automation & Services Built for Scale".split(" ");
 export default function MetricsAndBentoSection() {
   const reduce = useReducedMotion();
   const sectionRef = useRef(null);
+  const headingRef = useRef(null);
+  const headingIn = useInView(headingRef, { once: true, amount: 0.3 });
 
   // gentle parallax for background orbs
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
@@ -1393,10 +1398,12 @@ export default function MetricsAndBentoSection() {
                 // ENGINEERING &amp; CAD PARTNER SUITE
               </span>
             </div>
-            <span className="font-mono text-[11px] text-slate-400">Icons &amp; Brand Marks</span>
+            <span className="font-mono text-[11px] text-slate-400">
+              {COMMON_PARTNER_SHOWCASE.length} partner platforms
+            </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {COMMON_PARTNER_SHOWCASE.map((partner, idx) => (
               <PartnerTile key={partner.id} partner={partner} idx={idx} reduce={reduce} />
             ))}
@@ -1443,13 +1450,12 @@ export default function MetricsAndBentoSection() {
             >
               // EXTENDED ARM IN ENGINEERING
             </motion.span>
-            <h2 className="mt-3 flex flex-wrap gap-x-[0.3em] font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl">
+            <h2 ref={headingRef} className="mt-3 flex flex-wrap gap-x-[0.3em] font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl">
               {HEADING.map((w, i) => (
                 <span key={i} className="inline-block overflow-hidden pb-1">
                   <motion.span
                     initial={{ y: reduce ? 0 : "110%" }}
-                    whileInView={{ y: 0 }}
-                    viewport={{ once: true, amount: 0.8 }}
+                    animate={{ y: headingIn || reduce ? 0 : "110%" }}
                     transition={{ duration: 0.55, delay: 0.05 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                     className={`inline-block ${
                       i >= HEADING.length - 3

@@ -77,7 +77,7 @@ const FOOTER_COLUMNS = [
     heading: "Services",
     links: [
       { label: "PTC Digital Thread (SLM/ALM/PLM)", to: "/service/PtcDigitalThread" },
-      { label: "CAD Customization & APIs", to: "/#services-cad-customization" },
+      { label: "CAD Customization & APIs", to: "/service/EngineeringAutomationPage" },
       { label: "Talent Acquisition & Training", to: "/service/TalentAcquisition" },
       // { label: "Augmented Reality (AR)", to: "/#services-ar" },
     ],
@@ -286,7 +286,7 @@ export default function Footer() {
                   />
                 )}
                 <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-[#00D2FF]/40 bg-gradient-to-br from-[#0E2233] to-[#0A0F1B] font-display text-2xl font-extrabold tracking-tighter text-[#00D2FF] shadow-[0_0_24px_rgba(0,210,255,0.2)] transition-shadow duration-300 group-hover:shadow-[0_0_34px_rgba(0,210,255,0.5)]">
-                  GM
+                  GMM
                   {!reduce && (
                     <motion.span
                       aria-hidden="true"
@@ -319,11 +319,11 @@ export default function Footer() {
                 <span>GM Manufacturing Services Pvt. Ltd., Viman Nagar, Pune, Maharashtra, India</span>
               </div>
               <a
-                href="mailto:info@gmmspl.com"
+                href="mailto: support@gmmspl.com"
                 className="group flex items-center gap-2.5 transition-colors hover:text-[#00D2FF]"
               >
                 <Mail className="h-4 w-4 shrink-0 text-[#00D2FF] transition-transform duration-200 group-hover:scale-125 group-hover:-rotate-6" />
-                <span>info@gmmspl.com</span>
+                <span>support@gmmspl.com</span>
               </a>
               <Link
                 to="/#contact"

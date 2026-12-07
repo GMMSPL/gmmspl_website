@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   motion,
+  useInView,
   useMotionValue,
   useMotionTemplate,
   useReducedMotion,
@@ -195,6 +196,10 @@ export default function TestimonialsAndFooter() {
   const reduce = useReducedMotion();
   const sectionRef = useRef(null);
 
+  // heading words start clipped, so trigger on the <h2> itself (a clipped child never "enters view")
+  const headingRef = useRef(null);
+  const headingIn = useInView(headingRef, { once: true, amount: 0.3 });
+
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
   const orbY = useTransform(scrollYProgress, [0, 1], [-70, 110]);
   const orbY2 = useTransform(scrollYProgress, [0, 1], [90, -90]);
@@ -244,13 +249,15 @@ export default function TestimonialsAndFooter() {
             >
               // CLIENT OUTCOMES
             </motion.span>
-            <h2 className="mt-2 flex flex-wrap gap-x-[0.3em] font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2
+              ref={headingRef}
+              className="mt-2 flex flex-wrap gap-x-[0.3em] font-display text-3xl font-bold tracking-tight text-white sm:text-4xl"
+            >
               {HEADING.map((w, i) => (
                 <span key={i} className="inline-block overflow-hidden pb-1">
                   <motion.span
                     initial={{ y: reduce ? 0 : "110%" }}
-                    whileInView={{ y: 0 }}
-                    viewport={{ once: true, amount: 0.8 }}
+                    animate={{ y: headingIn || reduce ? 0 : "110%" }}
                     transition={{ duration: 0.55, delay: 0.05 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
                     className={`inline-block ${
                       i >= HEADING.length - 2
@@ -283,7 +290,7 @@ export default function TestimonialsAndFooter() {
           ))}
         </div>
 
-        {/* bottom CTA banner */}
+        {/* bottom CTA banner – "Book Technical Demo" scrolls here; scroll-mt keeps it clear of the sticky navbar */}
         <motion.div
           id="contact"
           onMouseMove={onCtaMove}
@@ -291,7 +298,7 @@ export default function TestimonialsAndFooter() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="group relative mt-16 overflow-hidden rounded-2xl p-[1.5px]"
+          className="group relative mt-16 scroll-mt-32 overflow-hidden rounded-2xl p-[1.5px]"
         >
           {/* animated gradient border */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">

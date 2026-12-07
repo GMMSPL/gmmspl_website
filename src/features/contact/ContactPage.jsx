@@ -607,7 +607,7 @@ export default function ContactPage() {
                   <Sparkles className="h-3.5 w-3.5 text-[#FF6B00]" />
                   CAD · CAM · PLM · Automation
                 </span>
-                <span>Pune &amp; Mumbai</span>
+                <span>Pune</span>
               </div>
             </motion.div>
 

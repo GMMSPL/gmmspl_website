@@ -142,22 +142,22 @@ const THEME_STYLES = {
     mobileBox: "border-[#1E78C8]/35 bg-blue-950/20",
     bar: "bg-[#4EA8FF]",
   },
-  grabert: {
-    text: "text-[#38BDF8]",
-    hoverText: "group-hover:text-[#38BDF8]",
-    linkText: "text-[#38BDF8] hover:text-sky-300",
-    activeTab:
-      "border-[#0099DA]/75 bg-gradient-to-r from-[#0099DA]/20 to-transparent text-white shadow-[0_0_22px_rgba(0,153,218,0.18)]",
-    logoBoxActive: "border-[#0099DA]/60 bg-[#08151F]",
-    logoBoxIdle: "border-white/10 bg-[#090D16] group-hover:border-[#0099DA]/45",
-    iconBoxActive: "border-[#0099DA]/60 bg-[#0099DA]/20 text-[#38BDF8]",
-    iconBoxSub: "text-[#38BDF8] group-hover:border-[#0099DA]/55",
-    badge: "border-[#0099DA]/50 bg-[#0099DA]/15 text-sky-300",
-    subCard:
-      "border-[#0099DA]/25 bg-[#0A141E]/80 hover:border-[#0099DA]/70 hover:bg-[#0099DA]/[0.08] hover:shadow-[0_0_24px_rgba(0,153,218,0.16)]",
-    mobileBox: "border-[#0099DA]/35 bg-sky-950/20",
-    bar: "bg-[#38BDF8]",
-  },
+  // grabert: {
+  //   text: "text-[#38BDF8]",
+  //   hoverText: "group-hover:text-[#38BDF8]",
+  //   linkText: "text-[#38BDF8] hover:text-sky-300",
+  //   activeTab:
+  //     "border-[#0099DA]/75 bg-gradient-to-r from-[#0099DA]/20 to-transparent text-white shadow-[0_0_22px_rgba(0,153,218,0.18)]",
+  //   logoBoxActive: "border-[#0099DA]/60 bg-[#08151F]",
+  //   logoBoxIdle: "border-white/10 bg-[#090D16] group-hover:border-[#0099DA]/45",
+  //   iconBoxActive: "border-[#0099DA]/60 bg-[#0099DA]/20 text-[#38BDF8]",
+  //   iconBoxSub: "text-[#38BDF8] group-hover:border-[#0099DA]/55",
+  //   badge: "border-[#0099DA]/50 bg-[#0099DA]/15 text-sky-300",
+  //   subCard:
+  //     "border-[#0099DA]/25 bg-[#0A141E]/80 hover:border-[#0099DA]/70 hover:bg-[#0099DA]/[0.08] hover:shadow-[0_0_24px_rgba(0,153,218,0.16)]",
+  //   mobileBox: "border-[#0099DA]/35 bg-sky-950/20",
+  //   bar: "bg-[#38BDF8]",
+  // },
   cyan: {
     text: "text-[#00D2FF]",
     hoverText: "group-hover:text-[#00D2FF]",
@@ -257,13 +257,13 @@ const PRODUCTS_MENU = [
       { title: "Shaft & Bearing Analysis", description: "Precision rolling bearing, shaft, and gear system calculations.", href: "/products/Mesys", icon: Gauge },
     ],
   },
-  {
-    id: "grabert", title: "Grabert", tagline: "Specialized Industrial & Engineering Utilities", href: "/#products-grabert",
-    theme: "grabert", icon: ShieldCheck, logo: graebertLogo,
-    subItems: [
-      { title: "Grabert Engineering Tools", description: "Dedicated software solutions for specialized design workflows.", href: "/#products-grabert", iconOnly: aresIcon },
-    ],
-  },
+  // {
+  //   id: "grabert", title: "Grabert", tagline: "Specialized Industrial & Engineering Utilities", href: "/#products-grabert",
+  //   theme: "grabert", icon: ShieldCheck, logo: graebertLogo,
+  //   subItems: [
+  //     { title: "Grabert Engineering Tools", description: "Dedicated software solutions for specialized design workflows.", href: "/#products-grabert", iconOnly: aresIcon },
+  //   ],
+  // },
 ];
 
 const SERVICES_MENU = [
@@ -311,10 +311,10 @@ const SERVICES_MENU = [
     ],
   },
   {
-    id: "cad-customization", title: "CAD Customization", tagline: "Automated Parameter Drivers, API Plugins & Macros", href: "/#services-cad-customization",
+    id: "cad-customization", title: "CAD Customization", tagline: "Automated Parameter Drivers, API Plugins & Macros", href: "/service/EngineeringAutomationPage",
     theme: "cimatron", icon: Code2, badge: "Custom Dev",
     subItems: [
-      { title: "Creo & Cimatron API Automation", description: "Custom VB.NET, C#, and toolkit apps to cut design time by 70%.", href: "/#services-cad-customization", icon: Code2 },
+      { title: "Creo & Cimatron API Automation", description: "Custom VB.NET, C#, and toolkit apps to cut design time by 70%.", href: "/service/EngineeringAutomationPage", icon: Code2 },
     ],
   },
   // {
@@ -416,7 +416,7 @@ function BrandMark({ scrolled, reduce }) {
                 className={`font-display font-extrabold tracking-tighter text-[#00D2FF] transition-all duration-300 ${scrolled ? "text-xl" : "text-2xl"
                   }`}
               >
-                GM
+                GMM
               </span>
               {!reduce && (
                 <motion.span
