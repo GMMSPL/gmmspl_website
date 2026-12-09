@@ -910,7 +910,7 @@ export default function ManagementPage() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <PageHeader reduce={reduce} />
-        <ParallaxBanner reduce={reduce} />
+        {/* <ParallaxBanner reduce={reduce} /> */}
         <StatsStrip />
 
         {/* Vision & Mission */}

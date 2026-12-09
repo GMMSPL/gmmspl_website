@@ -1,2478 +1,3299 @@
-// import React, { useState, useEffect } from "react";
-// import { motion, AnimatePresence } from "framer-motion";
-// import {
-//   ArrowUpRight,
-//   Cpu,
-//   Layers,
-//   Workflow,
-//   ChevronLeft,
-//   ChevronRight,
-//   CheckCircle2,
-//   Sparkles,
-// } from "lucide-react";
-// import { Button } from "@/components/ui/button";
+// import React, { useEffect, useState } from "react";
+// import { Link } from "react-router-dom";
+// import { motion, AnimatePresence, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+// import { ArrowUpRight, Building2, CheckCircle2, ChevronLeft, ChevronRight, Cpu, Layers, Pause, Play, Sparkles, Users, Workflow } from "lucide-react";
 // import { Badge } from "@/components/ui/badge";
 // import { BrandLogo } from "@/components/ui/BrandLogo";
 
 // import ptcLogo from "@/assets/logo/ptc/ptc.png";
 // import creoLogo from "@/assets/logo/ptc/creo.png";
 // import windchillLogo from "@/assets/logo/ptc/windchill.png";
+// import codebeamerLogo from "@/assets/logo/ptc/codebeamer.png";
+// import cimatronLogo from "@/assets/logo/common/Cimatron_Logo.png";
 
-// import cimatronFullLogo from "@/assets/logo/common/Cimatron_Logo.png";
-// import cimatronIcon from "@/assets/logo/common/cimatron icon without name.png";
+// const SLIDE_SECONDS = 7;
 
-// const SLIDE_THEMES = {
-//   ptc: {
-//     glow: "bg-emerald-500/15",
-//     eyebrow: "text-emerald-400",
-//     badge: "border-emerald-400/40 bg-emerald-500/15 text-emerald-300",
-//     lockupBox:
-//       "border-emerald-500/35 bg-[#0C1816]/90 shadow-[0_0_24px_rgba(16,185,129,0.12)]",
-//     subLockupBox: "border-emerald-500/20 bg-[#0B1318]/80",
-//     check: "text-emerald-400",
-//     secondaryBtn:
-//       "hover:border-emerald-400/60 hover:bg-emerald-500/10 hover:text-emerald-300",
-//     dotGradient: "from-emerald-400 to-teal-300",
-//     navBtn:
-//       "hover:border-emerald-400/60 hover:bg-emerald-500/10 hover:text-emerald-300",
-//     card: "border-emerald-500/40 bg-gradient-to-b from-[#0E1C1A] to-[#091116] hover:border-emerald-400/75",
-//     cardGlow: "bg-emerald-500/15 group-hover:bg-emerald-500/25",
-//     cardTag: "text-emerald-400",
-//     cardIcon: "border-emerald-400/40 bg-emerald-500/15 text-emerald-400",
-//     barGradient: "from-emerald-400 via-green-400 to-teal-300",
-//     statHover: "group-hover:border-emerald-400/30",
-//   },
-//   cimatron: {
-//     glow: "bg-[#E31E24]/15",
-//     eyebrow: "text-[#FF4D52]",
-//     badge: "border-[#E31E24]/45 bg-[#E31E24]/15 text-red-300",
-//     lockupBox:
-//       "border-[#E31E24]/40 bg-[#180A0C]/90 shadow-[0_0_24px_rgba(227,30,36,0.14)]",
-//     subLockupBox: "border-[#E31E24]/25 bg-[#140B0D]/80",
-//     check: "text-[#FF4D52]",
-//     secondaryBtn:
-//       "hover:border-[#E31E24]/65 hover:bg-[#E31E24]/10 hover:text-red-300",
-//     dotGradient: "from-[#FF4D52] to-[#FF6B00]",
-//     navBtn:
-//       "hover:border-[#E31E24]/65 hover:bg-[#E31E24]/10 hover:text-red-300",
-//     card: "border-[#E31E24]/40 bg-gradient-to-b from-[#1D0D10] to-[#0B0E17] hover:border-[#E31E24]/75",
-//     cardGlow: "bg-[#E31E24]/15 group-hover:bg-[#E31E24]/25",
-//     cardTag: "text-[#FF4D52]",
-//     cardIcon: "border-[#E31E24]/45 bg-[#E31E24]/15 text-[#FF4D52]",
-//     barGradient: "from-[#E31E24] via-[#FF4D52] to-[#FF6B00]",
-//     statHover: "group-hover:border-[#E31E24]/35",
-//   },
-//   cyan: {
-//     glow: "bg-[#00D2FF]/15",
-//     eyebrow: "text-[#00D2FF]",
-//     badge: "border-[#00D2FF]/35 bg-[#00D2FF]/10 text-[#00D2FF]",
-//     lockupBox:
-//       "border-[#00D2FF]/35 bg-[#0B1424]/90 shadow-[0_0_24px_rgba(0,210,255,0.12)]",
-//     subLockupBox: "border-white/10 bg-[#0B1318]/80",
-//     check: "text-[#00D2FF]",
-//     secondaryBtn:
-//       "hover:border-[#00D2FF]/60 hover:bg-[#00D2FF]/10 hover:text-[#00D2FF]",
-//     dotGradient: "from-[#00D2FF] to-[#FF6B00]",
-//     navBtn:
-//       "hover:border-[#00D2FF]/60 hover:bg-[#00D2FF]/10 hover:text-[#00D2FF]",
-//     card: "border-[#00D2FF]/35 bg-gradient-to-b from-[#111A2E] to-[#0B101D] hover:border-[#00D2FF]/70",
-//     cardGlow: "bg-[#00D2FF]/15 group-hover:bg-[#00D2FF]/25",
-//     cardTag: "text-[#00D2FF]",
-//     cardIcon: "border-[#00D2FF]/40 bg-[#00D2FF]/15 text-[#00D2FF]",
-//     barGradient: "from-[#00D2FF] via-cyan-300 to-[#FF6B00]",
-//     statHover: "group-hover:border-[#00D2FF]/25",
-//   },
-// };
-
-// const HERO_SLIDES = [
+// const SLIDES = [
 //   {
-//     id: "cad-plm",
-//     theme: "ptc",
-//     eyebrow: "// TOP-DOWN DESIGN & DIGITAL THREAD",
-//     badge: "PTC Ecosystem",
-//     title: "Engineer Complex Products Faster with Precision CAD & PLM",
-//     subtitle:
-//       "Consultative top-down design, concurrent engineering, and lifecycle governance powered by PTC Creo, Windchill, Mathcad, Arbortext, and Vuforia.",
-//     primaryCta: "Book Technical Demo",
-//     secondaryCta: "Explore PTC Suite",
-//     secondaryHref: "#solutions-bento",
-//     icon: Layers,
-//     heroLogo: ptcLogo,
-//     heroLogoAlt: "PTC Logo",
-//     subLogos: [
-//       { src: creoLogo, alt: "PTC Creo logo" },
-//       { src: windchillLogo, alt: "PTC Windchill logo" },
-//     ],
-//     metricLabel: "Design Cycle Acceleration",
-//     metricValue: "Up to 45%",
-//     highlights: [
-//       "Top-down assembly & concurrent engineering workflows",
-//       "Single-source BOM & revision control across teams",
-//       "Technical documentation & AR shop-floor guidance",
-//     ],
-//     visualTag: "CREO + WINDCHILL // DIGITAL THREAD",
-//     visualTitle: "Top-Down Assembly & BOM Sync",
-//     visualDesc:
-//       "Synchronize master skeleton models, engineering calculations, and controlled revisions without manual file handoffs.",
-//     stats: [
-//       { label: "Workflow Mode", value: "Top-Down" },
-//       { label: "BOM Traceability", value: "End-to-End" },
-//       { label: "Deployment", value: "On-Prem / Cloud" },
-//     ],
+//     tab: "GMMSPL", color: "#00D2FF", tag: "ISO certified · Since 2016",
+//     title: "Your extended engineering arm for design, tooling and talent",
+//     text: "We help Indian manufacturers design better products, build better tools and deploy the right talent.",
+//     points: ["Product design: CAD, PLM and design automation", "Tool room: molds, dies, electrodes and NC programming", "Talent: recruitment, staffing and training"],
+//     cta: "Talk to our team", link: ["Explore our solutions", "#solutions-bento"],
+//     metric: ["1200+", "customers served"],
+//     stats: [["350+", "Live installations"], ["10+", "Years in operation"], ["5", "States: MH, GJ, MP, KA, AP"]],
 //   },
 //   {
-//     id: "tooling-cam",
-//     theme: "cimatron",
-//     eyebrow: "// MOLD, PRESS TOOL & CNC MACHINING",
-//     badge: "Cimatron Tooling & CAM",
-//     title: "From Part Geometry to Production Tooling Without Bottlenecks",
-//     subtitle:
-//       "Purpose-built Cimatron workflows for mold design, progressive/transfer press tools, electrodes, and multi-axis CAM machining.",
-//     primaryCta: "Request Tooling Audit",
-//     secondaryCta: "View Cimatron CAM & Mold",
-//     secondaryHref: "#solutions-bento",
-//     icon: Cpu,
-//     heroLogo: cimatronFullLogo,
-//     heroLogoAlt: "Cimatron Logo",
-//     iconSymbol: {
-//       src: cimatronIcon,
-//       alt: "Cimatron icon",
-//       label: "Mold · Press Tool · CAM",
-//     },
-//     metricLabel: "Tooling Readiness",
-//     metricValue: "2.5x–5-Axis",
-//     highlights: [
-//       "Automated parting lines, cooling layouts & mold bases",
-//       "Strip layout, die design & EDM electrode automation",
-//       "Collision-checked toolpaths for high-speed machining",
-//     ],
-//     visualTag: "CIMATRON // MOLD, DIE & CAM",
-//     visualTitle: "Tooling & Machining Pipeline",
-//     visualDesc:
-//       "Bridge design-to-manufacturing gaps with dedicated mold, press tool, electrode, and high-speed NC programming.",
-//     stats: [
-//       { label: "Tooling Scope", value: "Mold & Die" },
-//       { label: "Electrode Flow", value: "Automated" },
-//       { label: "Machining", value: "2.5x to 5x" },
-//     ],
+//     tab: "PTC", color: "#40AA1D", tag: "PTC digital thread",
+//     title: "Connect product, software and service in one thread",
+//     text: "CAD, PLM, ALM and SLM with PTC Creo, Windchill, Mathcad, Arbortext and Codebeamer.",
+//     logos: [["PTC", ptcLogo], ["Creo", creoLogo], ["Windchill", windchillLogo], ["Codebeamer", codebeamerLogo]],
+//     points: ["One source of truth for every design and BOM", "Requirements to release, fully traceable", "Field teams see the latest product data"],
+//     cta: "Book a technical demo", link: ["Explore PTC suite", "#ptc-portfolio"],
+//     metric: ["Up to 30%", "faster product launches"],
+//     stats: [["PLM", "Product lifecycle"], ["ALM", "Software lifecycle"], ["SLM", "Service lifecycle"]],
 //   },
 //   {
-//     id: "cad-automation",
-//     theme: "cyan",
-//     eyebrow: "// CUSTOM API PLUGINS & ENGINEERING AUTOMATION",
-//     badge: "CAD Customization",
-//     title: "Automate Repetitive CAD Tasks & Drive Assemblies by Rules",
-//     subtitle:
-//       "Turn hours of manual parameter entry, model regeneration, and BOM extraction into single-click engineering automation across PTC Creo and Cimatron.",
-//     primaryCta: "Discuss Automation",
-//     secondaryCta: "See How We Deliver",
-//     secondaryHref: "#how-we-work",
-//     icon: Workflow,
-//     heroLogo: ptcLogo,
-//     heroLogoAlt: "PTC Logo",
-//     subLogos: [
-//     //   { src: creoLogo, alt: "PTC Creo logo" },
-//       { src: cimatronFullLogo, alt: "Cimatron Logo" },
-//     ],
-//     // iconSymbol: {
-//     //   src: cimatronIcon,
-//     //   alt: "Cimatron icon",
-//     //   label: "PTC & Cimatron APIs",
-//     // },
-//     metricLabel: "Repetitive Manual Effort",
-//     metricValue: "-70% Time",
-//     highlights: [
-//       "Rule-driven parameter updates & instant model regeneration",
-//       "Automated BOM, mass & dimension extraction tools",
-//       "Custom desktop & enterprise engineering integrations",
-//     ],
-//     visualTag: "PTC + CIMATRON // API AUTOMATION",
-//     visualTitle: "Parametric Driver & Batch Engine",
-//     visualDesc:
-//       "Standardize engineering rules across custom configurations while eliminating human transcription and regeneration errors.",
-//     stats: [
-//       { label: "Platforms", value: "PTC & Cimatron" },
-//       { label: "Parameter Sync", value: "Automated" },
-//       { label: "Integration", value: "Custom APIs" },
-//     ],
+//     tab: "Cimatron", color: "#ED8B00", tag: "Tool room transformation",
+//     title: "From design to first-time-right tooling",
+//     text: "Unified Cimatron workflows for molds, press tools, electrodes and NC programming.",
+//     logos: [["Cimatron", cimatronLogo]],
+//     points: ["Auto core, cavity, sliders and cooling", "Forming CAE, springback compensation and strip layout", "Collision checks before steel is cut"],
+//     cta: "Request a tooling audit", link: ["View Cimatron", "#cimatron-portfolio"],
+//     metric: ["Up to 50%", "faster mold design"],
+//     stats: [["Up to 60%", "Faster die design"], ["Up to 80%", "Less electrode design time"], ["2.5–5", "Axis machining"]],
+//   },
+//   {
+//     tab: "Automation", color: "#00D2FF", tag: "CAD automation and customization",
+//     title: "Turn hours of design work into minutes",
+//     text: "Automation for all CAD applications, built for your parts, drawings and standards.",
+//     points: ["Custom drafting, modelling, BOM and symbol templates", "Repetitive design tasks scripted", "Role-based training on your live projects"],
+//     cta: "Request a free demo", link: ["Explore automation", "/service/EngineeringAutomationPage"],
+//     metric: ["Up to 70%", "less design and drafting time"],
+//     stats: [["Up to 40%", "Faster design cycles"], ["Up to 50%", "More RFPs handled"], ["5", "Step delivery method"]],
+//   },
+//   {
+//     tab: "Talent", color: "#FF6B00", tag: "Talent and capability building",
+//     title: "The right engineers, productive from day one",
+//     text: "Engineers trained on your tools, ready for contract, project or full-time roles.",
+//     points: ["Recruitment and staffing", "Expert-led CAD, CAM, CAE and PLM training", "Job-ready engineering graduates"],
+//     cta: "Discuss your hiring", link: ["Explore talent services", "/service/TalentAcquisition"],
+//     metric: ["300+", "engineers placed last year"],
+//     stats: [["100+", "Freshers trained last year"], ["Day 1", "Productivity on your tools"], ["4", "Talent services"]],
 //   },
 // ];
 
+// /* card details, in the same order as SLIDES: [icon, drawing, bar %, heading, description] */
+// const CARDS = [
+//   [Building2, 0, 100, "We engineer outcomes, not just software", "We study your products and process first, then engineer the solution around them."],
+//   [Layers, 0, 30, "Nothing re-keyed between teams", "PLM creates, ALM connects and SLM learns."],
+//   [Cpu, 1, 50, "Quote to NC on one platform", "One data model across design, electrode and machining."],
+//   [Workflow, 2, 70, "Our 5-step method", "Study, standardise, automate, enable and sustain."],
+//   [Users, 2, 100, "Scale your team up or down", "Recruitment, staffing, training and fresher placement."],
+// ];
+
+// /* gradient partners for each accent colour */
+// const BLEND = { "#00D2FF": "#FF6B00", "#40AA1D": "#2DD4BF", "#ED8B00": "#FF9A2E", "#FF6B00": "#FBBF24" };
+
+// function Blueprint({ type, color, reduce }) {
+//   const draw = (delay) => ({
+//     initial: { pathLength: reduce ? 1 : 0, opacity: 0.2 },
+//     animate: { pathLength: 1, opacity: 0.85 },
+//     transition: { duration: 1.3, delay, ease: "easeInOut" },
+//   });
+//   return (
+//     <svg viewBox="0 0 320 110" className="h-24 w-full rounded-lg border border-white/[0.06] bg-[#05080F]" aria-hidden="true">
+//       {[20, 55, 90].map((y) => (
+//         <line key={y} x1="0" x2="320" y1={y} y2={y} stroke="rgba(255,255,255,0.05)" />
+//       ))}
+//       <g fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+//         {type === 0 && (
+//           <>
+//             <motion.rect x="30" y="28" width="70" height="54" rx="4" {...draw(0)} />
+//             <motion.rect x="125" y="18" width="70" height="74" rx="4" {...draw(0.2)} />
+//             <motion.rect x="220" y="34" width="70" height="42" rx="4" {...draw(0.4)} />
+//             <motion.path d="M100 55 H125 M195 55 H220" strokeDasharray="3 4" {...draw(0.7)} />
+//             <motion.path d="M60 28 V12 H160 V18" {...draw(0.9)} />
+//           </>
+//         )}
+//         {type === 1 && (
+//           <>
+//             <motion.path d="M20 82 H300" {...draw(0)} />
+//             <motion.path d="M40 82 V50 H120 V82" {...draw(0.2)} />
+//             <motion.path d="M60 50 V34 H100 V50" {...draw(0.4)} />
+//             <motion.circle cx="210" cy="52" r="26" {...draw(0.3)} />
+//             <motion.circle cx="210" cy="52" r="10" {...draw(0.6)} />
+//             <motion.path d="M150 30 C 175 10, 245 10, 270 30" strokeDasharray="3 4" {...draw(0.9)} />
+//           </>
+//         )}
+//         {type === 2 && (
+//           <>
+//             <motion.path d="M24 30 L44 42 L24 54" {...draw(0)} />
+//             <motion.path d="M54 56 H90" {...draw(0.2)} />
+//             <motion.path d="M24 78 H150" strokeDasharray="3 4" {...draw(0.3)} />
+//             <motion.circle cx="215" cy="55" r="22" {...draw(0.4)} />
+//             <motion.path d="M215 27 V19 M215 91 V83 M187 55 H179 M251 55 H243" {...draw(0.7)} />
+//             <motion.path d="M240 30 L296 30 M240 80 L296 80" strokeDasharray="3 4" {...draw(0.9)} />
+//           </>
+//         )}
+//       </g>
+//       {!reduce && (
+//         <motion.line y1="0" y2="110" stroke={color} opacity="0.6" initial={{ x1: 0, x2: 0 }} animate={{ x1: [0, 320], x2: [0, 320] }} transition={{ duration: 3.2, repeat: Infinity, ease: "linear" }} />
+//       )}
+//     </svg>
+//   );
+// }
+
+// const slideMotion = {
+//   enter: (d) => ({ opacity: 0, x: d * 40 }),
+//   center: { opacity: 1, x: 0 },
+//   exit: (d) => ({ opacity: 0, x: d * -40 }),
+// };
+// const cardMotion = {
+//   enter: (d) => ({ opacity: 0, x: d * 60, scale: 0.96, rotateY: d * 8 }),
+//   center: { opacity: 1, x: 0, scale: 1, rotateY: 0 },
+//   exit: (d) => ({ opacity: 0, x: d * -60, scale: 0.96, rotateY: d * -8 }),
+// };
+
+// const control = "flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.03] text-slate-200 transition hover:bg-white/10 active:scale-90";
+// const button = "inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all";
+
 // export default function HeroSection() {
-//   const [activeIndex, setActiveIndex] = useState(0);
-//   const [paused, setPaused] = useState(false);
+//   const reduce = useReducedMotion();
+//   const [index, setIndex] = useState(0);
+//   const [hovered, setHovered] = useState(false);
+//   const [stopped, setStopped] = useState(false);
+//   const [progress, setProgress] = useState(0);
+//   const rotateX = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
+//   const rotateY = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
+
+//   const slide = SLIDES[index];
+//   const [Icon, drawing, fill, cardTitle, cardText] = CARDS[index];
+//   const c = slide.color;
+//   const [linkLabel, href] = slide.link;
+//   const words = slide.title.split(" ");
+
+//   const [direction, setDirection] = useState(1);
+//   const mx = useSpring(0, { stiffness: 40, damping: 18 });
+//   const my = useSpring(0, { stiffness: 40, damping: 18 });
+//   const glowX2 = useTransform(mx, (v) => -v * 0.75);
+//   const glowY2 = useTransform(my, (v) => -v * 0.8);
+//   const cx = useMotionValue(-300);
+//   const cy = useMotionValue(-300);
+//   const spot = useMotionTemplate`radial-gradient(320px circle at ${cx}px ${cy}px, ${c}29, transparent 70%)`;
+
+//   const parallax = (e) => {
+//     if (reduce) return;
+//     const r = e.currentTarget.getBoundingClientRect();
+//     mx.set(((e.clientX - r.left) / r.width - 0.5) * 80);
+//     my.set(((e.clientY - r.top) / r.height - 0.5) * 60);
+//   };
+
+//   const go = (n) => {
+//     setDirection(n < index ? -1 : 1);
+//     setIndex((n + SLIDES.length) % SLIDES.length);
+//     setProgress(0);
+//   };
 
 //   useEffect(() => {
-//     if (paused) return;
-//     const timer = setInterval(() => {
-//       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-//     }, 6500);
+//     if (hovered || stopped || reduce) return;
+//     const timer = setInterval(() => setProgress((p) => Math.min(100, p + 5 / SLIDE_SECONDS)), 50);
 //     return () => clearInterval(timer);
-//   }, [paused]);
+//   }, [hovered, stopped, reduce, index]);
 
-//   const slide = HERO_SLIDES[activeIndex];
-//   const SlideIcon = slide.icon;
-//   const t = SLIDE_THEMES[slide.theme] || SLIDE_THEMES.cyan;
+//   useEffect(() => {
+//     if (progress >= 100) go(index + 1);
+//   }, [progress]);
 
-//   const handlePrev = () => {
-//     setActiveIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+//   const scrollTo = (e, target) => {
+//     const el = document.getElementById(target.slice(1));
+//     if (!el) return;
+//     e.preventDefault();
+//     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
 //   };
 
-//   const handleNext = () => {
-//     setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+//   const tilt = (e) => {
+//     const r = e.currentTarget.getBoundingClientRect();
+//     cx.set(e.clientX - r.left);
+//     cy.set(e.clientY - r.top);
+//     if (reduce) return;
+//     rotateY.set(((e.clientX - r.left) / r.width - 0.5) * 12);
+//     rotateX.set((0.5 - (e.clientY - r.top) / r.height) * 12);
 //   };
+
+//   const secondary = `${button} border border-white/15 bg-white/[0.04] hover:bg-white/10`;
 
 //   return (
 //     <section
-//       onMouseEnter={() => setPaused(true)}
-//       onMouseLeave={() => setPaused(false)}
-//       className="relative overflow-hidden border-b border-white/10 bg-[#090D16] pt-10 pb-16 text-slate-100 md:pt-14 md:pb-24"
+//       tabIndex={0}
+//       onMouseMove={parallax}
+//       aria-roledescription="carousel"
+//       aria-label="GMMSPL solutions"
+//       onMouseEnter={() => setHovered(true)}
+//       onMouseLeave={() => setHovered(false)}
+//       onKeyDown={(e) => {
+//         if (e.key === "ArrowRight") go(index + 1);
+//         if (e.key === "ArrowLeft") go(index - 1);
+//       }}
+//       className="relative overflow-hidden border-b border-white/10 bg-[#090D16] pb-16 pt-10 text-slate-100 outline-none md:pb-24 md:pt-14"
 //     >
-//       {/* Animated Swiss Engineering Grid + Moving Ambient Glows */}
+//       {/* grid, glows and particles */}
 //       <div className="pointer-events-none absolute inset-0 overflow-hidden">
 //         <motion.div
-//           animate={{ backgroundPosition: ["0px 0px", "64px 64px"] }}
+//           animate={reduce ? undefined : { backgroundPosition: ["0px 0px", "64px 64px"] }}
 //           transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
 //           className="h-full w-full opacity-[0.14]"
 //           style={{
-//             backgroundImage:
-//               "linear-gradient(to right, rgba(0, 210, 255, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 210, 255, 0.22) 1px, transparent 1px)",
+//             backgroundImage: "linear-gradient(to right, rgba(0,210,255,.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,210,255,.22) 1px, transparent 1px)",
 //             backgroundSize: "64px 64px",
+//             maskImage: "radial-gradient(ellipse at 40% 40%, black 25%, transparent 78%)",
+//             WebkitMaskImage: "radial-gradient(ellipse at 40% 40%, black 25%, transparent 78%)",
 //           }}
 //         />
-//         <motion.div
-//           animate={{ x: [0, 36, 0], y: [0, -24, 0], scale: [1, 1.08, 1] }}
-//           transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-//           className={`absolute -top-24 -left-24 h-96 w-96 rounded-full blur-3xl transition-colors duration-500 ${t.glow}`}
-//         />
-//         <motion.div
-//           animate={{ x: [0, -32, 0], y: [0, 28, 0], scale: [1, 1.1, 1] }}
-//           transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
-//           className="absolute right-0 bottom-0 h-96 w-96 rounded-full bg-[#FF6B00]/12 blur-3xl"
-//         />
+//         <motion.div style={{ x: mx, y: my }} className="absolute -left-24 -top-24">
+//           <motion.div animate={reduce ? undefined : { x: [0, 36, 0], y: [0, -24, 0], scale: [1, 1.08, 1] }} transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }} className="h-96 w-96 rounded-full blur-3xl transition-colors duration-700" style={{ background: `${c}26` }} />
+//         </motion.div>
+//         <motion.div style={{ x: glowX2, y: glowY2 }} className="absolute bottom-0 right-0">
+//           <motion.div animate={reduce ? undefined : { x: [0, -32, 0], y: [0, 28, 0], scale: [1, 1.1, 1] }} transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }} className="h-96 w-96 rounded-full bg-[#FF6B00]/10 blur-3xl" />
+//         </motion.div>
+//         {!reduce && [12, 28, 46, 63, 78, 91].map((left, i) => (
+//           <motion.span
+//             key={left}
+//             className="absolute -bottom-2 h-1 w-1 rounded-full bg-[#00D2FF]/60"
+//             style={{ left: `${left}%` }}
+//             animate={{ y: [0, -620], opacity: [0, 0.8, 0] }}
+//             transition={{ duration: 9 + (i % 3) * 3, repeat: Infinity, delay: i * 1.3 }}
+//           />
+//         ))}
 //       </div>
 
-//       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-//         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-//           {/* Left Column: Copy & CTAs */}
-//           <div className="lg:col-span-7">
-//             <AnimatePresence mode="wait">
-//               <motion.div
-//                 key={slide.id}
-//                 initial={{ opacity: 0, y: 14 }}
-//                 animate={{ opacity: 1, y: 0 }}
-//                 exit={{ opacity: 0, y: -14 }}
-//                 transition={{ duration: 0.3, ease: "easeOut" }}
-//               >
-//                 <div className="flex flex-wrap items-center gap-3">
-//                   <span
-//                     className={`font-mono text-xs uppercase tracking-[0.18em] ${t.eyebrow}`}
-//                   >
-//                     {slide.eyebrow}
-//                   </span>
-//                   <Badge variant="outline" className={`font-mono text-[11px] ${t.badge}`}>
-//                     {slide.badge}
-//                   </Badge>
-//                 </div>
+//       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+//         {/* left: copy */}
+//         <div className="lg:col-span-7">
+//           <AnimatePresence mode="wait" custom={direction}>
+//             <motion.div
+//               key={slide.tab}
+//               custom={direction}
+//               variants={slideMotion}
+//               initial="enter"
+//               animate="center"
+//               exit="exit"
+//               transition={{ duration: 0.35 }}
+//               onPanEnd={(_, info) => {
+//                 if (info.offset.x < -60) go(index + 1);
+//                 else if (info.offset.x > 60) go(index - 1);
+//               }}
+//               style={{ touchAction: "pan-y" }}
+//             >
+//               <div className="flex flex-wrap items-center gap-3">
+//                 <span className="font-mono text-xs uppercase tracking-[0.18em]" style={{ color: c }}>// {slide.tag}</span>
+//                 <Badge variant="outline" className="font-mono text-[11px]" style={{ color: c, borderColor: `${c}66`, background: `${c}1a` }}>{slide.tab}</Badge>
+//               </div>
 
-//                 {/* Brand Logo & Icon Lockup */}
-//                 {(slide.heroLogo || slide.iconSymbol || slide.subLogos) && (
-//                   <div className="mt-4 flex flex-wrap items-center gap-3">
-//                     {slide.heroLogo && (
-//                       <div
-//                         className={`inline-flex h-12 items-center rounded-xl border px-4 ${t.lockupBox}`}
-//                       >
-//                         <BrandLogo
-//                           src={slide.heroLogo}
-//                           alt={slide.heroLogoAlt || slide.badge}
-//                           fallbackText={slide.badge}
-//                           className="h-9 w-auto max-w-[165px]"
-//                         />
-//                       </div>
-//                     )}
-
-//                     {slide.subLogos &&
-//                       slide.subLogos.map((sub) => (
-//                         <div
-//                           key={sub.alt}
-//                           className={`inline-flex h-11 items-center rounded-xl border px-3.5 ${t.subLockupBox}`}
-//                         >
-//                           <BrandLogo
-//                             src={sub.src}
-//                             alt={sub.alt}
-//                             className="h-8 w-auto max-w-[150px]"
-//                           />
-//                         </div>
-//                       ))}
-
-//                     {slide.iconSymbol && (
-//                       <div
-//                         className={`inline-flex h-11 items-center gap-2.5 rounded-xl border px-3.5 ${t.subLockupBox}`}
-//                       >
-//                         <BrandLogo
-//                           src={slide.iconSymbol.src}
-//                           alt={slide.iconSymbol.alt}
-//                           className="h-7 w-7 shrink-0"
-//                         />
-//                         <span className="font-mono text-[11px] uppercase tracking-wider text-slate-200">
-//                           {slide.iconSymbol.label}
-//                         </span>
-//                       </div>
-//                     )}
-//                   </div>
-//                 )}
-
-//                 <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl xl:text-[56px]">
-//                   {slide.title}
-//                 </h1>
-
-//                 <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-//                   {slide.subtitle}
-//                 </p>
-
-//                 <ul className="mt-6 space-y-2.5">
-//                   {slide.highlights.map((point) => (
-//                     <li
-//                       key={point}
-//                       className="flex items-center gap-2.5 text-sm text-slate-300"
+//               {slide.logos && (
+//                 <div className="mt-4 flex flex-wrap gap-3">
+//                   {slide.logos.map(([name, src], i) => (
+//                     <motion.div
+//                       key={name}
+//                       initial={{ opacity: 0, y: 14 }}
+//                       animate={{ opacity: 1, y: 0 }}
+//                       transition={{ delay: 0.1 + i * 0.08 }}
+//                       whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
+//                       className="inline-flex h-12 items-center rounded-xl border bg-[#0B1318]/90 px-4"
+//                       style={{ borderColor: `${c}66` }}
 //                     >
-//                       <CheckCircle2 className={`h-4 w-4 shrink-0 ${t.check}`} />
-//                       <span>{point}</span>
-//                     </li>
+//                       <BrandLogo src={src} alt={`${name} logo`} fallbackText={name} className="h-8 w-auto max-w-[150px]" />
+//                     </motion.div>
 //                   ))}
-//                 </ul>
-
-//                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
-//                   <Button
-//                     asChild
-//                     size="lg"
-//                     className="group rounded-xl border border-[#FF6B00]/50 bg-[#FF6B00] px-6 font-semibold text-white shadow-[0_0_24px_rgba(255,107,0,0.35)] transition-all duration-300 hover:border-orange-300 hover:bg-[#E05E00] hover:shadow-[0_0_32px_rgba(255,107,0,0.55)]"
-//                   >
-//                     <a href="#contact" className="flex items-center gap-2">
-//                       <span>{slide.primaryCta}</span>
-//                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-//                     </a>
-//                   </Button>
-
-//                   <Button
-//                     asChild
-//                     size="lg"
-//                     variant="outline"
-//                     className={`rounded-xl border-white/15 bg-white/[0.04] px-6 font-semibold text-white backdrop-blur-sm transition-all ${t.secondaryBtn}`}
-//                   >
-//                     <a href={slide.secondaryHref}>{slide.secondaryCta}</a>
-//                   </Button>
 //                 </div>
-//               </motion.div>
-//             </AnimatePresence>
+//               )}
 
-//             {/* Carousel Controls & Slide Selector */}
-//             <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
-//               <div className="flex items-center gap-2">
-//                 {HERO_SLIDES.map((item, idx) => {
-//                   const isCurrent = idx === activeIndex;
-//                   const itemTheme = SLIDE_THEMES[item.theme] || SLIDE_THEMES.cyan;
-//                   return (
-//                     <button
-//                       key={item.id}
-//                       type="button"
-//                       onClick={() => setActiveIndex(idx)}
-//                       aria-label={`Show slide ${idx + 1}: ${item.badge}`}
-//                       className={`h-2.5 rounded-full transition-all duration-300 ${
-//                         isCurrent
-//                           ? `w-9 bg-gradient-to-r ${itemTheme.dotGradient}`
-//                           : "w-2.5 bg-white/20 hover:bg-white/40"
-//                       }`}
-//                     />
-//                   );
-//                 })}
-//               </div>
+//               <h1 className="mt-5 flex flex-wrap gap-x-[0.28em] font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl xl:text-[56px]">
+//                 {words.map((w, i) => (
+//                   <span key={i} className="inline-block overflow-hidden pb-1">
+//                     <motion.span
+//                       initial={{ y: reduce ? 0 : "110%" }}
+//                       animate={{ y: 0 }}
+//                       transition={{ duration: 0.55, delay: 0.1 + i * 0.045 }}
+//                       className={`inline-block ${i >= words.length - 3 ? "bg-clip-text text-transparent" : ""}`}
+//                       style={i >= words.length - 3 ? { backgroundImage: `linear-gradient(90deg, ${c}, ${BLEND[c]})` } : undefined}
+//                     >
+//                       {w}
+//                     </motion.span>
+//                   </span>
+//                 ))}
+//               </h1>
+//               <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">{slide.text}</p>
 
-//               <div className="flex items-center gap-2">
-//                 <span className="mr-2 font-mono text-xs text-slate-400">
-//                   0{activeIndex + 1} / 0{HERO_SLIDES.length}
-//                 </span>
-//                 <Button
-//                   type="button"
-//                   size="icon"
-//                   variant="outline"
-//                   onClick={handlePrev}
-//                   aria-label="Previous Slide"
-//                   className={`h-9 w-9 rounded-lg border-white/15 bg-white/[0.03] text-slate-200 ${t.navBtn}`}
-//                 >
-//                   <ChevronLeft className="h-4 w-4" />
-//                 </Button>
-//                 <Button
-//                   type="button"
-//                   size="icon"
-//                   variant="outline"
-//                   onClick={handleNext}
-//                   aria-label="Next Slide"
-//                   className={`h-9 w-9 rounded-lg border-white/15 bg-white/[0.03] text-slate-200 ${t.navBtn}`}
-//                 >
-//                   <ChevronRight className="h-4 w-4" />
-//                 </Button>
+//               <ul className="mt-6 space-y-2.5">
+//                 {slide.points.map((point, i) => (
+//                   <motion.li key={point} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.45 + i * 0.1 }} className="flex items-center gap-2.5 text-sm text-slate-300 hover:text-white">
+//                     <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: c }} />
+//                     {point}
+//                   </motion.li>
+//                 ))}
+//               </ul>
+
+//               <div className="mt-8 flex flex-wrap gap-3.5">
+//                 <a href="#contact" onClick={(e) => scrollTo(e, "#contact")} className={`group relative overflow-hidden ${button} bg-[#FF6B00] shadow-[0_0_24px_rgba(255,107,0,0.35)] hover:bg-[#E05E00] hover:shadow-[0_0_36px_rgba(255,107,0,0.6)]`}>
+//                   <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/4 -skew-x-12 bg-white/25 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+//                   {slide.cta} <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+//                 </a>
+//                 {href.startsWith("#") ? (
+//                   <a href={href} onClick={(e) => scrollTo(e, href)} className={secondary}>{linkLabel}</a>
+//                 ) : (
+//                   <Link to={href} className={secondary}>{linkLabel}</Link>
+//                 )}
 //               </div>
+//             </motion.div>
+//           </AnimatePresence>
+
+//           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+//             <div className="flex items-center gap-2">
+//               {SLIDES.map((s, i) => (
+//                 <button key={s.tab} type="button" onClick={() => go(i)} aria-label={`Show ${s.tab} slide`} aria-current={i === index} className={`h-2.5 overflow-hidden rounded-full bg-white/20 transition-all ${i === index ? "w-14" : "w-2.5 hover:bg-white/40"}`}>
+//                   {i === index && <span className="block h-full rounded-full" style={{ width: `${reduce ? 100 : progress}%`, background: c }} />}
+//                 </button>
+//               ))}
+//             </div>
+//             <div className="flex items-center gap-2">
+//               <span className="mr-2 font-mono text-xs text-slate-400">0{index + 1} / 0{SLIDES.length}</span>
+//               <button type="button" className={control} onClick={() => setStopped((v) => !v)} aria-label={stopped ? "Resume autoplay" : "Pause autoplay"}>
+//                 {stopped ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+//               </button>
+//               <button type="button" className={control} onClick={() => go(index - 1)} aria-label="Previous slide"><ChevronLeft className="h-4 w-4" /></button>
+//               <button type="button" className={control} onClick={() => go(index + 1)} aria-label="Next slide"><ChevronRight className="h-4 w-4" /></button>
 //             </div>
 //           </div>
+//         </div>
 
-//           {/* Right Column: Interactive Engineering Blueprint Card */}
-//           <div className="lg:col-span-5">
-//             <AnimatePresence mode="wait">
+//         {/* right: blueprint card */}
+//         <div className="lg:col-span-5" style={{ perspective: 1100 }}>
+//           <AnimatePresence mode="wait" custom={direction}>
+//           <motion.div key={index} custom={direction} variants={cardMotion} initial="enter" animate="center" exit="exit" transition={{ duration: 0.4 }}>
+//           <motion.div
+//             animate={reduce ? undefined : { y: [0, -6, 0] }}
+//             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+//             onMouseMove={tilt}
+//             onMouseLeave={() => { rotateX.set(0); rotateY.set(0); }}
+//             style={{ rotateX, rotateY }}
+//             className="group relative overflow-hidden rounded-2xl p-[1.5px]"
+//           >
+//             {!reduce && (
 //               <motion.div
-//                 key={slide.id}
-//                 initial={{ opacity: 0, scale: 0.97, y: 12 }}
-//                 animate={{ opacity: 1, scale: 1, y: 0 }}
-//                 exit={{ opacity: 0, scale: 0.97, y: -12 }}
-//                 transition={{ duration: 0.32, ease: "easeOut" }}
-//                 className={`group relative overflow-hidden rounded-2xl border p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] transition-all duration-300 sm:p-8 ${t.card}`}
-//               >
-//                 {/* Top Corner Accent Glow */}
-//                 <div
-//                   className={`pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full blur-2xl transition-all duration-500 ${t.cardGlow}`}
-//                 />
+//                 aria-hidden="true"
+//                 animate={{ rotate: 360 }}
+//                 transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+//                 className="pointer-events-none absolute -inset-[70%] opacity-40 group-hover:opacity-100"
+//                 style={{ backgroundImage: `conic-gradient(transparent 0deg, ${c} 70deg, transparent 140deg, ${BLEND[c]} 230deg, transparent 300deg)` }}
+//               />
+//             )}
+//             <div className="relative rounded-[15px] border bg-[#0D1220] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:p-8" style={{ borderColor: `${c}66` }}>
+//               <motion.div aria-hidden="true" style={{ background: spot }} className="pointer-events-none absolute inset-0 rounded-[15px] opacity-0 transition-opacity group-hover:opacity-100" />
+//               <div className="flex items-center justify-between border-b border-white/10 pb-4">
+//                 <span className="font-mono text-[11px] uppercase tracking-wider" style={{ color: c }}>GMMSPL // {slide.tab}</span>
+//                 <span className="flex h-10 w-10 items-center justify-center rounded-xl border" style={{ color: c, borderColor: `${c}73`, background: `${c}26` }}>
+//                   <Icon className="h-5 w-5" />
+//                 </span>
+//               </div>
 
-//                 <div className="relative flex items-center justify-between border-b border-white/10 pb-4">
-//                   <span
-//                     className={`font-mono text-[11px] uppercase tracking-wider ${t.cardTag}`}
-//                   >
-//                     {slide.visualTag}
-//                   </span>
-//                   <div
-//                     className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-110 ${t.cardIcon}`}
-//                   >
-//                     <SlideIcon className="h-5 w-5" />
-//                   </div>
-//                 </div>
-
-//                 {/* Animated CAD / Telemetry Schematic Stage */}
-//                 <div className="relative mt-6 overflow-hidden rounded-xl border border-white/10 bg-[#070B14] p-5">
-//                   <div className="flex items-center justify-between">
-//                     <span className="font-mono text-xs uppercase tracking-widest text-slate-400">
-//                       {slide.metricLabel}
-//                     </span>
+//               <div className="mt-6 rounded-xl border border-white/10 bg-[#070B14] p-5">
+//                 <Blueprint type={drawing} color={c} reduce={reduce} />
+//                 <div className="mt-4 flex items-center justify-between">
+//                   <span className="font-mono text-xs uppercase tracking-widest text-slate-400">{slide.metric[1]}</span>
+//                   <motion.span animate={reduce ? undefined : { rotate: [0, 18, -12, 0], scale: [1, 1.2, 1] }} transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 1.5 }}>
 //                     <Sparkles className="h-4 w-4 text-[#FF6B00]" />
-//                   </div>
-//                   <div className="mt-2 font-display text-4xl font-bold tracking-tight text-white">
-//                     {slide.metricValue}
-//                   </div>
-
-//                   {/* Animated Precision Scan Bar */}
-//                   <div className="relative mt-4 h-2 w-full overflow-hidden rounded-full bg-white/10">
-//                     <motion.div
-//                       key={slide.id + "-bar"}
-//                       initial={{ width: "20%" }}
-//                       animate={{ width: "88%" }}
-//                       transition={{ duration: 0.9, ease: "easeOut" }}
-//                       className={`h-full rounded-full bg-gradient-to-r ${t.barGradient}`}
-//                     />
-//                   </div>
-
-//                   <h2 className="mt-5 font-display text-lg font-bold text-white">
-//                     {slide.visualTitle}
-//                   </h2>
-//                   <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-//                     {slide.visualDesc}
-//                   </p>
+//                   </motion.span>
 //                 </div>
-
-//                 {/* Swiss Grid Spec Readouts */}
-//                 <div className="mt-5 grid grid-cols-3 gap-2.5">
-//                   {slide.stats.map((st) => (
-//                     <div
-//                       key={st.label}
-//                       className={`rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 transition-colors ${t.statHover}`}
-//                     >
-//                       <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-//                         {st.label}
-//                       </div>
-//                       <div className="mt-1 font-display text-xs font-semibold text-white sm:text-sm">
-//                         {st.value}
-//                       </div>
-//                     </div>
-//                   ))}
+//                 <div className="mt-2 font-display text-4xl font-bold text-white">{slide.metric[0]}</div>
+//                 <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
+//                   <motion.div key={index} initial={{ width: 0 }} animate={{ width: `${fill}%` }} transition={{ duration: 1.1 }} className="relative h-full overflow-hidden rounded-full" style={{ background: `linear-gradient(90deg, ${c}, ${BLEND[c]})` }}>
+//                     {!reduce && <motion.span animate={{ x: ["-100%", "400%"] }} transition={{ duration: 2, repeat: Infinity, delay: 1.2 }} className="absolute inset-y-0 w-1/4 bg-white/40 blur-[2px]" />}
+//                   </motion.div>
 //                 </div>
-//               </motion.div>
-//             </AnimatePresence>
-//           </div>
+//                 <h2 className="mt-5 font-display text-lg font-bold text-white">{cardTitle}</h2>
+//                 <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{cardText}</p>
+//               </div>
+
+//               <div className="mt-5 grid grid-cols-3 gap-2.5">
+//                 {slide.stats.map(([value, label], i) => (
+//                   <motion.div key={label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + i * 0.09 }} whileHover={reduce ? undefined : { y: -3 }} className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 transition-colors hover:bg-white/[0.06]">
+//                     <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">{label}</div>
+//                     <div className="mt-1 font-display text-xs font-semibold text-white sm:text-sm">{value}</div>
+//                   </motion.div>
+//                 ))}
+//               </div>
+//             </div>
+//           </motion.div>
+//           </motion.div>
+//           </AnimatePresence>
 //         </div>
 //       </div>
 //     </section>
 //   );
 // }
-import React, { useCallback, useEffect, useState } from "react";
+
+
+//demo 
+
+// import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+// import { Link } from "react-router-dom";
+// import { motion, AnimatePresence, animate, useMotionTemplate, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring, useTransform } from "framer-motion";
+// import { ArrowUpRight, Building2, CheckCircle2, ChevronLeft, ChevronRight, Cpu, Layers, Pause, Play, Sparkles, Users, Workflow } from "lucide-react";
+// import { Badge } from "@/components/ui/badge";
+// import { BrandLogo } from "@/components/ui/BrandLogo";
+
+// import ptcLogo from "@/assets/logo/ptc/ptc.png";
+// import creoLogo from "@/assets/logo/ptc/creo.png";
+// import windchillLogo from "@/assets/logo/ptc/windchill.png";
+// import codebeamerLogo from "@/assets/logo/ptc/codebeamer.png";
+// import cimatronLogo from "@/assets/logo/common/Cimatron_Logo.png";
+
+// const SLIDE_SECONDS = 7;
+// const CLOCK_SECONDS = 2; /* one working cycle of every machine */
+
+// const SLIDES = [
+//   {
+//     tab: "GMMSPL", color: "#00D2FF", tag: "ISO certified · Since 2016",
+//     title: "Your extended engineering arm for design, tooling and talent",
+//     text: "We help Indian manufacturers design better products, build better tools and deploy the right talent.",
+//     points: ["Product design: CAD, PLM and design automation", "Tool room: molds, dies, electrodes and NC programming", "Talent: recruitment, staffing and training"],
+//     cta: "Talk to our team", link: ["Explore our solutions", "#solutions-bento"],
+//     metric: ["1200+", "customers served"],
+//     stats: [["350+", "Live installations"], ["10+", "Years in operation"], ["5", "States: MH, GJ, MP, KA, AP"]],
+//   },
+//   {
+//     tab: "PTC", color: "#40AA1D", tag: "PTC digital thread",
+//     title: "Connect product, software and service in one thread",
+//     text: "CAD, PLM, ALM and SLM with PTC Creo, Windchill, Mathcad, Arbortext and Codebeamer.",
+//     logos: [["PTC", ptcLogo], ["Creo", creoLogo], ["Windchill", windchillLogo], ["Codebeamer", codebeamerLogo]],
+//     points: ["One source of truth for every design and BOM", "Requirements to release, fully traceable", "Field teams see the latest product data"],
+//     cta: "Book a technical demo", link: ["Explore PTC suite", "#ptc-portfolio"],
+//     metric: ["Up to 30%", "faster product launches"],
+//     stats: [["PLM", "Product lifecycle"], ["ALM", "Software lifecycle"], ["SLM", "Service lifecycle"]],
+//   },
+//   {
+//     tab: "Cimatron", color: "#ED8B00", tag: "Tool room transformation",
+//     title: "From design to first-time-right tooling",
+//     text: "Unified Cimatron workflows for molds, press tools, electrodes and NC programming.",
+//     logos: [["Cimatron", cimatronLogo]],
+//     points: ["Auto core, cavity, sliders and cooling", "Forming CAE, springback compensation and strip layout", "Collision checks before steel is cut"],
+//     cta: "Request a tooling audit", link: ["View Cimatron", "#cimatron-portfolio"],
+//     metric: ["Up to 50%", "faster mold design"],
+//     stats: [["Up to 60%", "Faster die design"], ["Up to 80%", "Less electrode design time"], ["2.5–5", "Axis machining"]],
+//   },
+//   {
+//     tab: "Automation", color: "#00D2FF", tag: "CAD automation and customization",
+//     title: "Turn hours of design work into minutes",
+//     text: "Automation for all CAD applications, built for your parts, drawings and standards.",
+//     points: ["Custom drafting, modelling, BOM and symbol templates", "Repetitive design tasks scripted", "Role-based training on your live projects"],
+//     cta: "Request a free demo", link: ["Explore automation", "/service/EngineeringAutomationPage"],
+//     metric: ["Up to 70%", "less design and drafting time"],
+//     stats: [["Up to 40%", "Faster design cycles"], ["Up to 50%", "More RFPs handled"], ["5", "Step delivery method"]],
+//   },
+//   {
+//     tab: "Talent", color: "#FF6B00", tag: "Talent and capability building",
+//     title: "The right engineers, productive from day one",
+//     text: "Engineers trained on your tools, ready for contract, project or full-time roles.",
+//     points: ["Recruitment and staffing", "Expert-led CAD, CAM, CAE and PLM training", "Job-ready engineering graduates"],
+//     cta: "Discuss your hiring", link: ["Explore talent services", "/service/TalentAcquisition"],
+//     metric: ["300+", "engineers placed last year"],
+//     stats: [["100+", "Freshers trained last year"], ["Day 1", "Productivity on your tools"], ["4", "Talent services"]],
+//   },
+// ];
+
+// /* card details, in the same order as SLIDES: [icon, (unused), bar %, heading, description] */
+// const CARDS = [
+//   [Building2, 0, 100, "We engineer outcomes, not just software", "We study your products and process first, then engineer the solution around them."],
+//   [Layers, 0, 30, "Nothing re-keyed between teams", "PLM creates, ALM connects and SLM learns."],
+//   [Cpu, 1, 50, "Quote to NC on one platform", "One data model across design, electrode and machining."],
+//   [Workflow, 2, 70, "Our 5-step method", "Study, standardise, automate, enable and sustain."],
+//   [Users, 2, 100, "Scale your team up or down", "Recruitment, staffing, training and fresher placement."],
+// ];
+
+// /* gradient partners for each accent colour */
+// const BLEND = { "#00D2FF": "#FF6B00", "#40AA1D": "#2DD4BF", "#ED8B00": "#FF9A2E", "#FF6B00": "#FBBF24" };
+
+// /* ------------------------------------------------------------------ */
+// /*  FIVE MACHINES, one per slide                                       */
+// /*    0 Drone · 1 Robot arm · 2 Engine piston · 3 Crane · 4 Turbine    */
+// /*                                                                     */
+// /*  Each machine has five parts, listed top-most first, base last.     */
+// /*  The base is built first and the top part lands last.               */
+// /*    at   = joint position when assembled (for the lock-in pulse)     */
+// /*    from = offset the part flies in from                             */
+// /* ------------------------------------------------------------------ */
+
+// const mix = (a, b, t) => {
+//   const p = (h, i) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+//   return "#" + [0, 1, 2].map((i) => Math.round(p(b, i) + (p(a, i) - p(b, i)) * t).toString(16).padStart(2, "0")).join("");
+// };
+// const bolts = (pts, color) => pts.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.2" fill={color} stroke="none" />);
+// const hatch = "url(#asm-hatch)";
+// const haz = "url(#asm-haz)";
+// const TAU = Math.PI * 2;
+// const DEG = 180 / Math.PI;
+// const rot = (d, x, y) => `rotate(${d.toFixed(2)} ${x} ${y})`;
+
+// /* A <g> whose transform follows the shared clock.
+//    ck.w   loops 0 → 1 every CLOCK_SECONDS
+//    ck.run eases 0 → 1 once the machine is built, so every motion starts from the assembled pose */
+// function Tf({ ck, fn, children }) {
+//   const ref = useRef(null);
+//   const v = useTransform([ck.w, ck.run], ([w, r]) => fn(w, r));
+//   useLayoutEffect(() => { if (ref.current) ref.current.setAttribute("transform", v.get()); }, [v]);
+//   useMotionValueEvent(v, "change", (val) => { if (ref.current) ref.current.setAttribute("transform", val); });
+//   return <g ref={ref}>{children}</g>;
+// }
+
+// /* working motions */
+// const robotAng = (w, r) => [14 * r * Math.sin(TAU * w), 20 * r * Math.sin(TAU * w + 1.2), 26 * r * Math.sin(TAU * w + 2.4)];
+// const robotPose = {
+//   upper: (w, r) => rot(robotAng(w, r)[0], 300, 500),
+//   fore: (w, r) => { const [a, b] = robotAng(w, r); return `${rot(a, 300, 500)} ${rot(b, 230, 290)}`; },
+//   wrist: (w, r) => { const [a, b, g] = robotAng(w, r); return `${rot(a, 300, 500)} ${rot(b, 230, 290)} ${rot(g, 400, 170)}`; },
+// };
+// const jaw = (dir) => (w, r) => `translate(${(dir * 7 * r * (0.5 + 0.5 * Math.sin(TAU * 2 * w))).toFixed(2)} 0)`;
+
+// const CR = 34, CL = 148; /* crank radius, rod length */
+// const engTh = (w, r) => TAU * 3 * w * r;
+// const enginePose = {
+//   crank: (w, r) => rot(engTh(w, r) * DEG, 300, 372),
+//   piston: (w, r) => { const th = engTh(w, r); return `translate(0 ${(182 - CR * Math.cos(th) - Math.sqrt(CL * CL - (CR * Math.sin(th)) ** 2)).toFixed(2)})`; },
+//   rod: (w, r) => {
+//     const th = engTh(w, r), sx = CR * Math.sin(th);
+//     return `translate(${sx.toFixed(2)} ${(CR - CR * Math.cos(th)).toFixed(2)}) ${rot(-Math.asin(sx / CL) * DEG, 300, 338)}`;
+//   },
+// };
+
+// const slewA = (w, r) => 0.7 * r * Math.sin(TAU * w);
+// const hoistY = (w, r) => 36 * r * Math.sin(TAU * 2 * w + 0.8);
+// const trolleyX = (w, r) => 60 * r * Math.sin(TAU * w + 1);
+// const cranePose = {
+//   slew: (w, r) => `translate(300 0) scale(${Math.cos(slewA(w, r)).toFixed(3)} 1) translate(-300 0)`,
+//   trolley: (w, r) => `translate(${((180 + trolleyX(w, r)) * Math.cos(slewA(w, r)) - 180).toFixed(2)} 0)`,
+//   cable: (w, r) => `translate(0 116) scale(1 ${((180 + hoistY(w, r)) / 180).toFixed(3)}) translate(0 -116)`,
+//   load: (w, r) => `translate(0 ${hoistY(w, r).toFixed(2)})`,
+// };
+
+// const turbinePose = (w, r) => rot(360 * w * r, 300, 190);
+
+// /* ---------- 0. DRONE ---------- */
+// const DRONE = {
+//   code: "DR-01", name: "Quadcopter", hover: 7, viewBox: "0 -20 600 420", ground: null,
+//   parts: [
+//     {
+//       at: [300, 130], from: [0, -230],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           {[112, 488].map((px) => (
+//             <Tf key={px} ck={ck} fn={(w, r) => `translate(${px} 124) scale(${Math.cos(TAU * 12 * w * r).toFixed(3)} 1) translate(${-px} -124)`}>
+//               <ellipse cx={px} cy="124" rx="86" ry="7" fill={f} />
+//               <ellipse cx={px} cy="124" rx="86" ry="7" fill={hatch} stroke="none" />
+//             </Tf>
+//           ))}
+//           <circle cx="112" cy="124" r="9" fill={hub} />
+//           <circle cx="488" cy="124" r="9" fill={hub} />
+//         </g>
+//       ),
+//     },
+//     {
+//       at: [300, 160], from: [-150, -170],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="92" y="134" width="40" height="46" rx="5" fill={f} />
+//           <rect x="468" y="134" width="40" height="46" rx="5" fill={f} />
+//           <rect x="92" y="134" width="14" height="46" rx="5" fill={hatch} stroke="none" />
+//           <rect x="468" y="134" width="14" height="46" rx="5" fill={hatch} stroke="none" />
+//           <rect x="96" y="160" width="32" height="8" fill={haz} stroke="none" />
+//           <rect x="472" y="160" width="32" height="8" fill={haz} stroke="none" />
+//         </g>
+//       ),
+//     },
+//     {
+//       at: [300, 205], from: [150, -120],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <polygon points="230,196 230,222 112,190 112,166" fill={f} />
+//           <polygon points="370,196 370,222 488,190 488,166" fill={f} />
+//           <polygon points="230,196 230,222 112,190 112,166" fill={hatch} stroke="none" />
+//           <polygon points="370,196 370,222 488,190 488,166" fill={hatch} stroke="none" />
+//           {bolts([[222, 209], [378, 209]], s)}
+//         </g>
+//       ),
+//     },
+//     {
+//       at: [300, 262], from: [-170, 120],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="292" y="248" width="16" height="16" fill={f} />
+//           <circle cx="300" cy="282" r="24" fill={hub} />
+//           <circle cx="300" cy="282" r="10" fill={f} />
+//           <circle cx="306" cy="276" r="3" fill={s} stroke="none" />
+//         </g>
+//       ),
+//     },
+//     {
+//       at: [300, 220], from: [0, 190],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="238" y="246" width="12" height="86" fill={f} />
+//           <rect x="350" y="246" width="12" height="86" fill={f} />
+//           <rect x="220" y="330" width="48" height="9" rx="2" fill={hub} />
+//           <rect x="332" y="330" width="48" height="9" rx="2" fill={hub} />
+//           <rect x="226" y="190" width="148" height="62" rx="16" fill={f} />
+//           <rect x="226" y="190" width="60" height="62" rx="16" fill={hatch} stroke="none" />
+//           <rect x="258" y="228" width="84" height="10" fill={haz} stroke="none" />
+//           <circle cx="300" cy="212" r="9" fill={hub} />
+//           {bolts([[246, 205], [354, 205]], s)}
+//         </g>
+//       ),
+//     },
+//   ],
+// };
+
+// /* ---------- 1. ROBOT ARM ---------- */
+// const ROBOT = {
+//   code: "RA-02", name: "Robot arm", viewBox: "120 -10 640 690", ground: [120, 760, 646],
+//   parts: [
+//     {
+//       at: [473, 183], from: [230, -50],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={robotPose.wrist}>
+//         <g transform="translate(473 183) rotate(100)">
+//           <Tf ck={ck} fn={jaw(-1)}><polygon points="-30,-50 -30,-112 -10,-112 -10,-84 -16,-84 -16,-50" fill={f} /></Tf>
+//           <Tf ck={ck} fn={jaw(1)}><polygon points="30,-50 30,-112 10,-112 10,-84 16,-84 16,-50" fill={f} /></Tf>
+//           <rect x="-30" y="-52" width="60" height="52" rx="3" fill={f} />
+//           <rect x="-30" y="-52" width="60" height="52" rx="3" fill={hatch} stroke="none" />
+//           <rect x="-18" y="-30" width="36" height="14" fill={haz} stroke="none" />
+//           {bolts([[-21, -42], [21, -42], [-21, -8], [21, -8]], s)}
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     {
+//       at: [400, 170], from: [160, -190],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={robotPose.wrist}>
+//         <g transform="translate(400 170) rotate(100)">
+//           <rect x="-24" y="-64" width="48" height="64" rx="4" fill={f} />
+//           <rect x="-24" y="-64" width="48" height="64" rx="4" fill={hatch} stroke="none" />
+//           <rect x="-30" y="-74" width="60" height="10" fill={hub} />
+//           <circle r="30" fill={hub} />
+//           <circle r="11" fill={f} />
+//           {bolts([[-18, -48], [18, -48]], s)}
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     {
+//       at: [230, 290], from: [-40, -210],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={robotPose.fore}>
+//         <g transform="translate(230 290) rotate(54.8)">
+//           <polygon points="-34,0 34,0 24,-208 -24,-208" fill={f} />
+//           <polygon points="-34,0 -12,0 -8,-208 -24,-208" fill={hatch} stroke="none" />
+//           <rect x="-26" y="-130" width="52" height="24" fill={haz} stroke="none" />
+//           <rect x="-30" y="-216" width="60" height="12" fill={hub} />
+//           <circle r="30" fill={hub} />
+//           <circle r="10" fill={f} />
+//           {bolts([[-14, -190], [14, -190]], s)}
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     {
+//       at: [300, 500], from: [-210, 40],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={robotPose.upper}>
+//         <g transform="translate(300 500) rotate(-18.5)">
+//           <polygon points="-40,0 40,0 30,-221 -30,-221" fill={f} />
+//           <polygon points="-40,0 -14,0 -10,-221 -30,-221" fill={hatch} stroke="none" />
+//           <rect x="-32" y="-150" width="64" height="26" fill={haz} stroke="none" />
+//           <circle r="44" fill={hub} />
+//           <circle r="16" fill={f} />
+//           <circle cy="-221" r="38" fill={hub} />
+//           <circle cy="-221" r="13" fill={f} />
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     {
+//       at: [300, 570], from: [0, 150],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="170" y="604" width="260" height="34" rx="3" fill={f} />
+//           <rect x="225" y="520" width="150" height="84" rx="5" fill={f} />
+//           <rect x="225" y="520" width="60" height="84" rx="5" fill={hatch} stroke="none" />
+//           <rect x="300" y="548" width="60" height="22" fill={haz} stroke="none" />
+//           <circle cx="300" cy="500" r="56" fill={hub} />
+//           <circle cx="300" cy="500" r="22" fill={f} />
+//           {bolts([[190, 621], [410, 621], [243, 590], [357, 590]], s)}
+//         </g>
+//       ),
+//     },
+//   ],
+// };
+
+// /* ---------- 2. ENGINE PISTON ---------- */
+// const ENGINE = {
+//   code: "EP-03", name: "Piston engine", viewBox: "0 -60 600 640", ground: null,
+//   parts: [
+//     { /* cylinder head */
+//       at: [300, 110], from: [-180, -170],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="292" y="18" width="16" height="24" fill={hub} />
+//           <rect x="284" y="40" width="32" height="8" fill={f} />
+//           <rect x="252" y="108" width="10" height="20" fill={hub} />
+//           <rect x="338" y="108" width="10" height="20" fill={hub} />
+//           <rect x="200" y="46" width="200" height="64" rx="6" fill={f} />
+//           <rect x="200" y="46" width="70" height="64" rx="6" fill={hatch} stroke="none" />
+//           <rect x="230" y="82" width="140" height="12" fill={haz} stroke="none" />
+//           {bolts([[214, 60], [386, 60], [214, 98], [386, 98]], s)}
+//         </g>
+//       ),
+//     },
+//     { /* piston */
+//       at: [300, 190], from: [200, -120],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={enginePose.piston}>
+//         <g>
+//           <rect x="232" y="130" width="136" height="80" rx="6" fill={f} />
+//           <rect x="232" y="130" width="50" height="80" rx="6" fill={hatch} stroke="none" />
+//           <rect x="232" y="140" width="136" height="5" fill={hub} />
+//           <rect x="232" y="152" width="136" height="5" fill={hub} />
+//           <rect x="232" y="164" width="136" height="5" fill={hub} />
+//           <circle cx="300" cy="190" r="17" fill={hub} />
+//           <circle cx="300" cy="190" r="7" fill={f} />
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     { /* connecting rod */
+//       at: [300, 338], from: [-200, 60],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={enginePose.rod}>
+//         <g>
+//           <polygon points="288,332 312,332 306,196 294,196" fill={f} />
+//           <polygon points="288,332 298,332 297,196 294,196" fill={hatch} stroke="none" />
+//           <circle cx="300" cy="190" r="11" fill={hub} />
+//           <circle cx="300" cy="338" r="22" fill={hub} />
+//           <circle cx="300" cy="338" r="9" fill={f} />
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     { /* crankshaft */
+//       at: [300, 400], from: [200, 130],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={enginePose.crank}>
+//         <g>
+//           <circle cx="300" cy="372" r="40" fill={hub} />
+//           <path d="M260,372 A40,40 0 0 0 340,372 Z" fill={f} />
+//           <path d="M260,372 A40,40 0 0 0 340,372 Z" fill={hatch} stroke="none" />
+//           <rect x="250" y="368" width="100" height="8" fill={haz} stroke="none" />
+//           <circle cx="300" cy="372" r="11" fill={f} />
+//           <circle cx="300" cy="338" r="9" fill={f} />
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     { /* block + oil pan */
+//       at: [300, 400], from: [0, 210],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="200" y="110" width="26" height="292" fill={f} />
+//           <rect x="374" y="110" width="26" height="292" fill={f} />
+//           <rect x="200" y="110" width="12" height="292" fill={hatch} stroke="none" />
+//           <polygon points="176,400 424,400 404,462 196,462" fill={f} />
+//           <polygon points="176,400 260,400 250,462 196,462" fill={hatch} stroke="none" />
+//           <rect x="260" y="430" width="80" height="12" fill={haz} stroke="none" />
+//           {bolts([[190, 412], [410, 412]], s)}
+//         </g>
+//       ),
+//     },
+//   ],
+// };
+
+// /* ---------- 3. TOWER CRANE ---------- */
+// const CRANE = {
+//   code: "CR-04", name: "Tower crane", viewBox: "40 -100 580 680", ground: [40, 620, 562],
+//   parts: [
+//     { /* trolley, cable, hook and load */
+//       at: [480, 114], from: [200, 150],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={cranePose.trolley}>
+//           <rect x="460" y="102" width="40" height="14" fill={hub} />
+//           <Tf ck={ck} fn={cranePose.cable}>
+//             <line x1="480" y1="116" x2="480" y2="296" strokeWidth="2" />
+//           </Tf>
+//           <Tf ck={ck} fn={cranePose.load}>
+//             <rect x="464" y="296" width="32" height="30" fill={f} />
+//             <rect x="464" y="296" width="12" height="30" fill={hatch} stroke="none" />
+//             <path d="M480,326 v14 a14,14 0 1 1 -14,14" fill="none" />
+//             <line x1="480" y1="332" x2="450" y2="388" strokeWidth="2" />
+//             <line x1="480" y1="332" x2="510" y2="388" strokeWidth="2" />
+//             <rect x="436" y="386" width="88" height="46" fill={f} />
+//             <rect x="436" y="386" width="88" height="46" fill={haz} stroke="none" opacity="0.7" />
+//           </Tf>
+//         </Tf>
+//       ),
+//     },
+//     { /* jib, counter-jib, apex */
+//       at: [300, 104], from: [-230, -150],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={cranePose.slew}>
+//         <g>
+//           <polygon points="282,82 300,10 318,82" fill={f} />
+//           <line x1="300" y1="10" x2="566" y2="82" strokeWidth="2" />
+//           <line x1="300" y1="10" x2="125" y2="86" strokeWidth="2" />
+//           <rect x="300" y="80" width="270" height="22" fill={f} />
+//           <rect x="300" y="80" width="270" height="22" fill={hatch} stroke="none" />
+//           <polyline points="300,102 330,80 360,102 390,80 420,102 450,80 480,102 510,80 540,102 570,80" fill="none" strokeWidth="2" />
+//           <rect x="110" y="84" width="190" height="18" fill={f} />
+//           <rect x="116" y="102" width="58" height="38" fill={f} />
+//           <rect x="116" y="102" width="58" height="38" fill={haz} stroke="none" />
+//           {bolts([[290, 93], [560, 91]], s)}
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     { /* slewing unit and cab */
+//       at: [300, 138], from: [220, -60],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={cranePose.slew}>
+//         <g>
+//           <rect x="250" y="110" width="100" height="22" fill={f} />
+//           <rect x="262" y="132" width="76" height="8" fill={hub} />
+//           <rect x="352" y="100" width="38" height="34" rx="3" fill={f} />
+//           <rect x="376" y="106" width="10" height="14" fill={hub} />
+//           <rect x="250" y="110" width="40" height="22" fill={hatch} stroke="none" />
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     { /* mast */
+//       at: [300, 490], from: [-220, 40],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="270" y="140" width="60" height="350" fill={f} />
+//           <rect x="270" y="140" width="60" height="350" fill={hatch} stroke="none" />
+//           <polyline points="270,490 330,420 270,350 330,280 270,210 330,140" fill="none" strokeWidth="2" />
+//           <rect x="270" y="446" width="60" height="26" fill={haz} stroke="none" />
+//         </g>
+//       ),
+//     },
+//     { /* foundation and ballast */
+//       at: [300, 520], from: [0, 160],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="190" y="520" width="220" height="42" rx="3" fill={f} />
+//           <rect x="190" y="520" width="80" height="42" rx="3" fill={hatch} stroke="none" />
+//           <rect x="204" y="490" width="62" height="30" fill={f} />
+//           <rect x="334" y="490" width="62" height="30" fill={f} />
+//           <rect x="204" y="490" width="62" height="30" fill={haz} stroke="none" opacity="0.7" />
+//           <rect x="258" y="484" width="84" height="10" fill={hub} />
+//           {bolts([[206, 541], [394, 541]], s)}
+//         </g>
+//       ),
+//     },
+//   ],
+// };
+
+// /* ---------- 4. WIND TURBINE ---------- */
+// const bladeAngles = [0, 120, 240];
+// const TURBINE = {
+//   code: "WT-05", name: "Wind turbine", viewBox: "60 -80 480 570", ground: [60, 540, 470],
+//   parts: [
+//     { /* blades */
+//       at: [300, 190], from: [0, -170],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={turbinePose}>
+//         <g>
+//           {bladeAngles.map((a) => (
+//             <g key={a} transform={`translate(300 190) rotate(${a})`}>
+//               <polygon points="-12,-28 -5,-165 4,-160 14,-28" fill={f} />
+//               <polygon points="-12,-28 -5,-165 -1,-163 -1,-28" fill={hatch} stroke="none" />
+//             </g>
+//           ))}
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     { /* hub and spinner */
+//       at: [300, 190], from: [-160, -60],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={turbinePose}>
+//         <g>
+//           <circle cx="300" cy="190" r="28" fill={f} />
+//           <circle cx="300" cy="190" r="18" fill={hub} />
+//           <circle cx="300" cy="190" r="8" fill={f} />
+//           {bolts([[300, 168], [322, 190], [300, 212], [278, 190]], s)}
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     { /* nacelle */
+//       at: [300, 216], from: [180, -100],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="240" y="162" width="120" height="56" rx="14" fill={f} />
+//           <rect x="240" y="162" width="44" height="56" rx="14" fill={hatch} stroke="none" />
+//           <rect x="252" y="206" width="96" height="8" fill={haz} stroke="none" />
+//         </g>
+//       ),
+//     },
+//     { /* tower */
+//       at: [300, 432], from: [-200, 40],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <polygon points="290,216 310,216 330,432 270,432" fill={f} />
+//           <polygon points="290,216 298,216 304,432 270,432" fill={hatch} stroke="none" />
+//           <rect x="281" y="340" width="38" height="22" fill={haz} stroke="none" />
+//           <rect x="293" y="384" width="14" height="40" fill={hub} />
+//           <rect x="264" y="432" width="72" height="8" fill={hub} />
+//         </g>
+//       ),
+//     },
+//     { /* foundation */
+//       at: [300, 440], from: [0, 150],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="235" y="440" width="130" height="30" rx="3" fill={f} />
+//           <rect x="235" y="440" width="50" height="30" rx="3" fill={hatch} stroke="none" />
+//           {bolts([[250, 455], [350, 455]], s)}
+//         </g>
+//       ),
+//     },
+//   ],
+// };
+
+// const MACHINES = [DRONE, ROBOT, ENGINE, CRANE, TURBINE];
+
+// const N = 5;
+// const clamp01 = (x) => Math.min(1, Math.max(0, x));
+// const smooth = (a, b, x) => {
+//   const t = clamp01((x - a) / (b - a));
+//   return t * t * (3 - 2 * t);
+// };
+
+// /*  One clock t runs 0 → 1 every SLIDE_SECONDS, on its own, no scroll.
+//     0.04–0.46  parts fly in and lock together, base first
+//     0.46–0.56  machine starts up: rotors spin, arm swings, piston fires...
+//     0.56–0.95  machine keeps working
+//     0.96–1     parts fade, loop restarts                               */
+// function MachinePart({ part, i, t, c, ck }) {
+//   const k = N - 1 - i;
+//   const aS = 0.04 + k * 0.07, aE = aS + 0.14;
+
+//   const x = useTransform(t, (v) => (1 - smooth(aS, aE, v)) * part.from[0]);
+//   const y = useTransform(t, (v) => (1 - smooth(aS, aE, v)) * part.from[1]);
+//   const opacity = useTransform(t, (v) => Math.min(1, smooth(aS, aE, v) * 3) * (1 - smooth(0.95, 1, v)));
+//   const ringR = useTransform(t, (v) => 8 + clamp01((v - aE) / 0.08) * 30);
+//   const ringO = useTransform(t, (v) => {
+//     const d = (v - aE) / 0.08;
+//     return d < 0 || d > 1 ? 0 : 0.9 * (1 - d);
+//   });
+
+//   const body = mix(c, "#0D1220", i % 2 ? 0.3 : 0.4);
+
+//   return (
+//     <>
+//       {i < N - 1 && <motion.circle cx={part.at[0]} cy={part.at[1]} r={ringR} fill="none" stroke={c} strokeWidth="2.5" style={{ opacity: ringO }} />}
+//       <motion.g
+//         style={{ x, y, opacity }}
+//         stroke={c}
+//         strokeWidth="3"
+//         strokeLinejoin="round"
+//         strokeLinecap="round"
+//       >
+//         {part.draw({ f: body, s: c, hub: "#070B14", ck })}
+//       </motion.g>
+//     </>
+//   );
+// }
+
+// function Assembly({ color: c, index, reduce }) {
+//   const t = useMotionValue(reduce ? 0.5 : 0);
+//   const [phase, setPhase] = useState(reduce ? "Assembled" : "Assembling");
+//   const machine = MACHINES[index % MACHINES.length];
+//   const w = useMotionValue(0);
+//   const run = useTransform(t, (v) => (reduce ? 0 : smooth(0.46, 0.56, v)));
+//   const ck = { w, run };
+
+//   useEffect(() => {
+//     if (reduce) return;
+//     const ctl = animate(t, [0, 1], { duration: SLIDE_SECONDS, ease: "linear", repeat: Infinity });
+//     const clock = animate(w, [0, 1], { duration: CLOCK_SECONDS, ease: "linear", repeat: Infinity });
+//     return () => { ctl.stop(); clock.stop(); };
+//   }, [reduce, t, w]);
+
+//   useMotionValueEvent(t, "change", (v) => {
+//     const next = v < 0.46 ? "Assembling" : "Running";
+//     setPhase((p) => (p === next ? p : next));
+//   });
+
+//   return (
+//     <div className="relative h-60 w-full overflow-hidden rounded-lg border border-white/[0.06] bg-[#05080F] sm:h-72">
+//       <div
+//         className="pointer-events-none absolute inset-0 opacity-60"
+//         style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px)", backgroundSize: "24px 24px" }}
+//       />
+//       <svg viewBox={machine.viewBox} className="relative h-full w-full" role="img" aria-label={`${machine.name} assembling and disassembling`}>
+//         <defs>
+//           <pattern id="asm-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+//             <line x1="0" y1="0" x2="0" y2="8" stroke={c} strokeWidth="1.6" opacity="0.3" />
+//           </pattern>
+//           <pattern id="asm-haz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+//             <rect width="6" height="12" fill={c} opacity="0.7" />
+//           </pattern>
+//         </defs>
+//         {machine.ground && (
+//           <line x1={machine.ground[0]} x2={machine.ground[1]} y1={machine.ground[2]} y2={machine.ground[2]} stroke="rgba(255,255,255,0.18)" strokeWidth="2" strokeDasharray="8 8" />
+//         )}
+//         <Tf ck={ck} fn={(wv, r) => `translate(0 ${(-(machine.hover || 0) * r * Math.sin(TAU * 2 * wv)).toFixed(2)})`}>
+//           {[...machine.parts.keys()].reverse().map((i) => (
+//             <MachinePart key={`${machine.code}-${i}`} part={machine.parts[i]} i={i} t={t} c={c} ck={ck} />
+//           ))}
+//         </Tf>
+//       </svg>
+
+//       <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider" style={{ color: c }}>
+//         <span className="relative flex h-2 w-2">
+//           {!reduce && <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70" style={{ background: c }} />}
+//           <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: c }} />
+//         </span>
+//         {phase}
+//       </div>
+//       <div className="pointer-events-none absolute bottom-3 right-3 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+//         {machine.code} · {machine.name}
+//       </div>
+//     </div>
+//   );
+// }
+
+// const slideMotion = {
+//   enter: (d) => ({ opacity: 0, x: d * 40 }),
+//   center: { opacity: 1, x: 0 },
+//   exit: (d) => ({ opacity: 0, x: d * -40 }),
+// };
+// const cardMotion = {
+//   enter: (d) => ({ opacity: 0, x: d * 60, scale: 0.96, rotateY: d * 8 }),
+//   center: { opacity: 1, x: 0, scale: 1, rotateY: 0 },
+//   exit: (d) => ({ opacity: 0, x: d * -60, scale: 0.96, rotateY: d * -8 }),
+// };
+
+// const control = "flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.03] text-slate-200 transition hover:bg-white/10 active:scale-90";
+// const button = "inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all";
+
+// export default function HeroSection() {
+//   const reduce = useReducedMotion();
+//   const [index, setIndex] = useState(0);
+//   const [hovered, setHovered] = useState(false);
+//   const [stopped, setStopped] = useState(false);
+//   const [progress, setProgress] = useState(0);
+//   const rotateX = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
+//   const rotateY = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
+
+//   const slide = SLIDES[index];
+//   const [Icon, , fill, cardTitle, cardText] = CARDS[index];
+//   const c = slide.color;
+//   const [linkLabel, href] = slide.link;
+//   const words = slide.title.split(" ");
+
+//   const [direction, setDirection] = useState(1);
+//   const mx = useSpring(0, { stiffness: 40, damping: 18 });
+//   const my = useSpring(0, { stiffness: 40, damping: 18 });
+//   const glowX2 = useTransform(mx, (v) => -v * 0.75);
+//   const glowY2 = useTransform(my, (v) => -v * 0.8);
+//   const cx = useMotionValue(-300);
+//   const cy = useMotionValue(-300);
+//   const spot = useMotionTemplate`radial-gradient(320px circle at ${cx}px ${cy}px, ${c}29, transparent 70%)`;
+
+//   const parallax = (e) => {
+//     if (reduce) return;
+//     const r = e.currentTarget.getBoundingClientRect();
+//     mx.set(((e.clientX - r.left) / r.width - 0.5) * 80);
+//     my.set(((e.clientY - r.top) / r.height - 0.5) * 60);
+//   };
+
+//   const go = (n) => {
+//     setDirection(n < index ? -1 : 1);
+//     setIndex((n + SLIDES.length) % SLIDES.length);
+//     setProgress(0);
+//   };
+
+//   useEffect(() => {
+//     if (hovered || stopped || reduce) return;
+//     const timer = setInterval(() => setProgress((p) => Math.min(100, p + 5 / SLIDE_SECONDS)), 50);
+//     return () => clearInterval(timer);
+//   }, [hovered, stopped, reduce, index]);
+
+//   useEffect(() => {
+//     if (progress >= 100) go(index + 1);
+//   }, [progress]);
+
+//   const scrollTo = (e, target) => {
+//     const el = document.getElementById(target.slice(1));
+//     if (!el) return;
+//     e.preventDefault();
+//     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+//   };
+
+//   const tilt = (e) => {
+//     const r = e.currentTarget.getBoundingClientRect();
+//     cx.set(e.clientX - r.left);
+//     cy.set(e.clientY - r.top);
+//     if (reduce) return;
+//     rotateY.set(((e.clientX - r.left) / r.width - 0.5) * 12);
+//     rotateX.set((0.5 - (e.clientY - r.top) / r.height) * 12);
+//   };
+
+//   const secondary = `${button} border border-white/15 bg-white/[0.04] hover:bg-white/10`;
+
+//   return (
+//     <section
+//       tabIndex={0}
+//       onMouseMove={parallax}
+//       aria-roledescription="carousel"
+//       aria-label="GMMSPL solutions"
+//       onMouseEnter={() => setHovered(true)}
+//       onMouseLeave={() => setHovered(false)}
+//       onKeyDown={(e) => {
+//         if (e.key === "ArrowRight") go(index + 1);
+//         if (e.key === "ArrowLeft") go(index - 1);
+//       }}
+//       className="relative overflow-hidden border-b border-white/10 bg-[#090D16] pb-16 pt-10 text-slate-100 outline-none md:pb-24 md:pt-14"
+//     >
+//       {/* grid, glows and particles */}
+//       <div className="pointer-events-none absolute inset-0 overflow-hidden">
+//         <motion.div
+//           animate={reduce ? undefined : { backgroundPosition: ["0px 0px", "64px 64px"] }}
+//           transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+//           className="h-full w-full opacity-[0.14]"
+//           style={{
+//             backgroundImage: "linear-gradient(to right, rgba(0,210,255,.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,210,255,.22) 1px, transparent 1px)",
+//             backgroundSize: "64px 64px",
+//             maskImage: "radial-gradient(ellipse at 40% 40%, black 25%, transparent 78%)",
+//             WebkitMaskImage: "radial-gradient(ellipse at 40% 40%, black 25%, transparent 78%)",
+//           }}
+//         />
+//         <motion.div style={{ x: mx, y: my }} className="absolute -left-24 -top-24">
+//           <motion.div animate={reduce ? undefined : { x: [0, 36, 0], y: [0, -24, 0], scale: [1, 1.08, 1] }} transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }} className="h-96 w-96 rounded-full blur-3xl transition-colors duration-700" style={{ background: `${c}26` }} />
+//         </motion.div>
+//         <motion.div style={{ x: glowX2, y: glowY2 }} className="absolute bottom-0 right-0">
+//           <motion.div animate={reduce ? undefined : { x: [0, -32, 0], y: [0, 28, 0], scale: [1, 1.1, 1] }} transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }} className="h-96 w-96 rounded-full bg-[#FF6B00]/10 blur-3xl" />
+//         </motion.div>
+//         {!reduce && [12, 28, 46, 63, 78, 91].map((left, i) => (
+//           <motion.span
+//             key={left}
+//             className="absolute -bottom-2 h-1 w-1 rounded-full bg-[#00D2FF]/60"
+//             style={{ left: `${left}%` }}
+//             animate={{ y: [0, -620], opacity: [0, 0.8, 0] }}
+//             transition={{ duration: 9 + (i % 3) * 3, repeat: Infinity, delay: i * 1.3 }}
+//           />
+//         ))}
+//       </div>
+
+//       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+//         {/* left: copy */}
+//         <div className="lg:col-span-7">
+//           <AnimatePresence mode="wait" custom={direction}>
+//             <motion.div
+//               key={slide.tab}
+//               custom={direction}
+//               variants={slideMotion}
+//               initial="enter"
+//               animate="center"
+//               exit="exit"
+//               transition={{ duration: 0.35 }}
+//               onPanEnd={(_, info) => {
+//                 if (info.offset.x < -60) go(index + 1);
+//                 else if (info.offset.x > 60) go(index - 1);
+//               }}
+//               style={{ touchAction: "pan-y" }}
+//             >
+//               <div className="flex flex-wrap items-center gap-3">
+//                 <span className="font-mono text-xs uppercase tracking-[0.18em]" style={{ color: c }}>// {slide.tag}</span>
+//                 <Badge variant="outline" className="font-mono text-[11px]" style={{ color: c, borderColor: `${c}66`, background: `${c}1a` }}>{slide.tab}</Badge>
+//               </div>
+
+//               {slide.logos && (
+//                 <div className="mt-4 flex flex-wrap gap-3">
+//                   {slide.logos.map(([name, src], i) => (
+//                     <motion.div
+//                       key={name}
+//                       initial={{ opacity: 0, y: 14 }}
+//                       animate={{ opacity: 1, y: 0 }}
+//                       transition={{ delay: 0.1 + i * 0.08 }}
+//                       whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
+//                       className="inline-flex h-12 items-center rounded-xl border bg-[#0B1318]/90 px-4"
+//                       style={{ borderColor: `${c}66` }}
+//                     >
+//                       <BrandLogo src={src} alt={`${name} logo`} fallbackText={name} className="h-8 w-auto max-w-[150px]" />
+//                     </motion.div>
+//                   ))}
+//                 </div>
+//               )}
+
+//               <h1 className="mt-5 flex flex-wrap gap-x-[0.28em] font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl xl:text-[56px]">
+//                 {words.map((w, i) => (
+//                   <span key={i} className="inline-block overflow-hidden pb-1">
+//                     <motion.span
+//                       initial={{ y: reduce ? 0 : "110%" }}
+//                       animate={{ y: 0 }}
+//                       transition={{ duration: 0.55, delay: 0.1 + i * 0.045 }}
+//                       className={`inline-block ${i >= words.length - 3 ? "bg-clip-text text-transparent" : ""}`}
+//                       style={i >= words.length - 3 ? { backgroundImage: `linear-gradient(90deg, ${c}, ${BLEND[c]})` } : undefined}
+//                     >
+//                       {w}
+//                     </motion.span>
+//                   </span>
+//                 ))}
+//               </h1>
+//               <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">{slide.text}</p>
+
+//               <ul className="mt-6 space-y-2.5">
+//                 {slide.points.map((point, i) => (
+//                   <motion.li key={point} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.45 + i * 0.1 }} className="flex items-center gap-2.5 text-sm text-slate-300 hover:text-white">
+//                     <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: c }} />
+//                     {point}
+//                   </motion.li>
+//                 ))}
+//               </ul>
+
+//               <div className="mt-8 flex flex-wrap gap-3.5">
+//                 <a href="#contact" onClick={(e) => scrollTo(e, "#contact")} className={`group relative overflow-hidden ${button} bg-[#FF6B00] shadow-[0_0_24px_rgba(255,107,0,0.35)] hover:bg-[#E05E00] hover:shadow-[0_0_36px_rgba(255,107,0,0.6)]`}>
+//                   <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/4 -skew-x-12 bg-white/25 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+//                   {slide.cta} <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+//                 </a>
+//                 {href.startsWith("#") ? (
+//                   <a href={href} onClick={(e) => scrollTo(e, href)} className={secondary}>{linkLabel}</a>
+//                 ) : (
+//                   <Link to={href} className={secondary}>{linkLabel}</Link>
+//                 )}
+//               </div>
+//             </motion.div>
+//           </AnimatePresence>
+
+//           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+//             <div className="flex items-center gap-2">
+//               {SLIDES.map((s, i) => (
+//                 <button key={s.tab} type="button" onClick={() => go(i)} aria-label={`Show ${s.tab} slide`} aria-current={i === index} className={`h-2.5 overflow-hidden rounded-full bg-white/20 transition-all ${i === index ? "w-14" : "w-2.5 hover:bg-white/40"}`}>
+//                   {i === index && <span className="block h-full rounded-full" style={{ width: `${reduce ? 100 : progress}%`, background: c }} />}
+//                 </button>
+//               ))}
+//             </div>
+//             <div className="flex items-center gap-2">
+//               <span className="mr-2 font-mono text-xs text-slate-400">0{index + 1} / 0{SLIDES.length}</span>
+//               <button type="button" className={control} onClick={() => setStopped((v) => !v)} aria-label={stopped ? "Resume autoplay" : "Pause autoplay"}>
+//                 {stopped ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+//               </button>
+//               <button type="button" className={control} onClick={() => go(index - 1)} aria-label="Previous slide"><ChevronLeft className="h-4 w-4" /></button>
+//               <button type="button" className={control} onClick={() => go(index + 1)} aria-label="Next slide"><ChevronRight className="h-4 w-4" /></button>
+//             </div>
+//           </div>
+//         </div>
+
+//         {/* right: assembly card */}
+//         <div className="lg:col-span-5" style={{ perspective: 1100 }}>
+//           <AnimatePresence mode="wait" custom={direction}>
+//           <motion.div key={index} custom={direction} variants={cardMotion} initial="enter" animate="center" exit="exit" transition={{ duration: 0.4 }}>
+//           <motion.div
+//             animate={reduce ? undefined : { y: [0, -6, 0] }}
+//             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+//             onMouseMove={tilt}
+//             onMouseLeave={() => { rotateX.set(0); rotateY.set(0); }}
+//             style={{ rotateX, rotateY }}
+//             className="group relative overflow-hidden rounded-2xl p-[1.5px]"
+//           >
+//             {!reduce && (
+//               <motion.div
+//                 aria-hidden="true"
+//                 animate={{ rotate: 360 }}
+//                 transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+//                 className="pointer-events-none absolute -inset-[70%] opacity-40 group-hover:opacity-100"
+//                 style={{ backgroundImage: `conic-gradient(transparent 0deg, ${c} 70deg, transparent 140deg, ${BLEND[c]} 230deg, transparent 300deg)` }}
+//               />
+//             )}
+//             <div className="relative rounded-[15px] border bg-[#0D1220] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:p-8" style={{ borderColor: `${c}66` }}>
+//               <motion.div aria-hidden="true" style={{ background: spot }} className="pointer-events-none absolute inset-0 rounded-[15px] opacity-0 transition-opacity group-hover:opacity-100" />
+//               <div className="flex items-center justify-between border-b border-white/10 pb-4">
+//                 <span className="font-mono text-[11px] uppercase tracking-wider" style={{ color: c }}>GMMSPL // {slide.tab}</span>
+//                 <span className="flex h-10 w-10 items-center justify-center rounded-xl border" style={{ color: c, borderColor: `${c}73`, background: `${c}26` }}>
+//                   <Icon className="h-5 w-5" />
+//                 </span>
+//               </div>
+
+//               <div className="mt-6 rounded-xl border border-white/10 bg-[#070B14] p-5">
+//                 <Assembly color={c} index={index} reduce={reduce} />
+//                 <div className="mt-4 flex items-center justify-between">
+//                   <span className="font-mono text-xs uppercase tracking-widest text-slate-400">{slide.metric[1]}</span>
+//                   <motion.span animate={reduce ? undefined : { rotate: [0, 18, -12, 0], scale: [1, 1.2, 1] }} transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 1.5 }}>
+//                     <Sparkles className="h-4 w-4 text-[#FF6B00]" />
+//                   </motion.span>
+//                 </div>
+//                 <div className="mt-2 font-display text-4xl font-bold text-white">{slide.metric[0]}</div>
+//                 <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
+//                   <motion.div key={index} initial={{ width: 0 }} animate={{ width: `${fill}%` }} transition={{ duration: 1.1 }} className="relative h-full overflow-hidden rounded-full" style={{ background: `linear-gradient(90deg, ${c}, ${BLEND[c]})` }}>
+//                     {!reduce && <motion.span animate={{ x: ["-100%", "400%"] }} transition={{ duration: 2, repeat: Infinity, delay: 1.2 }} className="absolute inset-y-0 w-1/4 bg-white/40 blur-[2px]" />}
+//                   </motion.div>
+//                 </div>
+//                 <h2 className="mt-5 font-display text-lg font-bold text-white">{cardTitle}</h2>
+//                 <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{cardText}</p>
+//               </div>
+
+//               <div className="mt-5 grid grid-cols-3 gap-2.5">
+//                 {slide.stats.map(([value, label], i) => (
+//                   <motion.div key={label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + i * 0.09 }} whileHover={reduce ? undefined : { y: -3 }} className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 transition-colors hover:bg-white/[0.06]">
+//                     <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">{label}</div>
+//                     <div className="mt-1 font-display text-xs font-semibold text-white sm:text-sm">{value}</div>
+//                   </motion.div>
+//                 ))}
+//               </div>
+//             </div>
+//           </motion.div>
+//           </motion.div>
+//           </AnimatePresence>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
+
+
+
+//-----------------Hr Animation-----------------
+
+
+
+// import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+// import { Link } from "react-router-dom";
+// import { motion, AnimatePresence, animate, useMotionTemplate, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring, useTransform } from "framer-motion";
+// import { ArrowUpRight, Building2, CheckCircle2, ChevronLeft, ChevronRight, Cpu, Layers, Pause, Play, Sparkles, Users, Workflow } from "lucide-react";
+// import { Badge } from "@/components/ui/badge";
+// import { BrandLogo } from "@/components/ui/BrandLogo";
+
+// import ptcLogo from "@/assets/logo/ptc/ptc.png";
+// import creoLogo from "@/assets/logo/ptc/creo.png";
+// import windchillLogo from "@/assets/logo/ptc/windchill.png";
+// import codebeamerLogo from "@/assets/logo/ptc/codebeamer.png";
+// import cimatronLogo from "@/assets/logo/common/Cimatron_Logo.png";
+
+// const SLIDE_SECONDS = 7;
+// const CLOCK_SECONDS = 2; /* one working cycle of every machine */
+
+// const SLIDES = [
+//   {
+//     tab: "GMMSPL", color: "#00D2FF", tag: "ISO certified · Since 2016",
+//     title: "Your extended engineering arm for design, tooling and talent",
+//     text: "We help Indian manufacturers design better products, build better tools and deploy the right talent.",
+//     points: ["Product design: CAD, PLM and design automation", "Tool room: molds, dies, electrodes and NC programming", "Talent: recruitment, staffing and training"],
+//     cta: "Talk to our team", link: ["Explore our solutions", "#solutions-bento"],
+//     metric: ["1200+", "customers served"],
+//     stats: [["350+", "Live installations"], ["10+", "Years in operation"], ["5", "States: MH, GJ, MP, KA, AP"]],
+//   },
+//   {
+//     tab: "PTC", color: "#40AA1D", tag: "PTC digital thread",
+//     title: "Connect product, software and service in one thread",
+//     text: "CAD, PLM, ALM and SLM with PTC Creo, Windchill, Mathcad, Arbortext and Codebeamer.",
+//     logos: [["PTC", ptcLogo], ["Creo", creoLogo], ["Windchill", windchillLogo], ["Codebeamer", codebeamerLogo]],
+//     points: ["One source of truth for every design and BOM", "Requirements to release, fully traceable", "Field teams see the latest product data"],
+//     cta: "Book a technical demo", link: ["Explore PTC suite", "#ptc-portfolio"],
+//     metric: ["Up to 30%", "faster product launches"],
+//     stats: [["PLM", "Product lifecycle"], ["ALM", "Software lifecycle"], ["SLM", "Service lifecycle"]],
+//   },
+//   {
+//     tab: "Cimatron", color: "#ED8B00", tag: "Tool room transformation",
+//     title: "From design to first-time-right tooling",
+//     text: "Unified Cimatron workflows for molds, press tools, electrodes and NC programming.",
+//     logos: [["Cimatron", cimatronLogo]],
+//     points: ["Auto core, cavity, sliders and cooling", "Forming CAE, springback compensation and strip layout", "Collision checks before steel is cut"],
+//     cta: "Request a tooling audit", link: ["View Cimatron", "#cimatron-portfolio"],
+//     metric: ["Up to 50%", "faster mold design"],
+//     stats: [["Up to 60%", "Faster die design"], ["Up to 80%", "Less electrode design time"], ["2.5–5", "Axis machining"]],
+//   },
+//   {
+//     tab: "Automation", color: "#00D2FF", tag: "CAD automation and customization",
+//     title: "Turn hours of design work into minutes",
+//     text: "Automation for all CAD applications, built for your parts, drawings and standards.",
+//     points: ["Custom drafting, modelling, BOM and symbol templates", "Repetitive design tasks scripted", "Role-based training on your live projects"],
+//     cta: "Request a free demo", link: ["Explore automation", "/service/EngineeringAutomationPage"],
+//     metric: ["Up to 70%", "less design and drafting time"],
+//     stats: [["Up to 40%", "Faster design cycles"], ["Up to 50%", "More RFPs handled"], ["5", "Step delivery method"]],
+//   },
+//   {
+//     tab: "Talent", color: "#FF6B00", tag: "Talent and capability building",
+//     title: "The right engineers, productive from day one",
+//     text: "Engineers trained on your tools, ready for contract, project or full-time roles.",
+//     points: ["Recruitment and staffing", "Expert-led CAD, CAM, CAE and PLM training", "Job-ready engineering graduates"],
+//     cta: "Discuss your hiring", link: ["Explore talent services", "/service/TalentAcquisition"],
+//     metric: ["300+", "engineers placed last year"],
+//     stats: [["100+", "Freshers trained last year"], ["Day 1", "Productivity on your tools"], ["4", "Talent services"]],
+//   },
+// ];
+
+// /* card details, in the same order as SLIDES: [icon, (unused), bar %, heading, description] */
+// const CARDS = [
+//   [Building2, 0, 100, "We engineer outcomes, not just software", "We study your products and process first, then engineer the solution around them."],
+//   [Layers, 0, 30, "Nothing re-keyed between teams", "PLM creates, ALM connects and SLM learns."],
+//   [Cpu, 1, 50, "Quote to NC on one platform", "One data model across design, electrode and machining."],
+//   [Workflow, 2, 70, "Our 5-step method", "Study, standardise, automate, enable and sustain."],
+//   [Users, 2, 100, "Scale your team up or down", "Recruitment, staffing, training and fresher placement."],
+// ];
+
+// /* gradient partners for each accent colour */
+// const BLEND = { "#00D2FF": "#FF6B00", "#40AA1D": "#2DD4BF", "#ED8B00": "#FF9A2E", "#FF6B00": "#FBBF24" };
+
+// /* ------------------------------------------------------------------ */
+// /*  FIVE MACHINES, one per slide                                       */
+// /*    0 Drone · 1 Robot arm · 2 Engine piston · 3 Crane · 4 Engineer   */
+// /*                                                                     */
+// /*  Each machine has five parts, listed top-most first, base last.     */
+// /*  The base is built first and the top part lands last.               */
+// /*    at   = joint position when assembled (for the lock-in pulse)     */
+// /*    from = offset the part flies in from                             */
+// /* ------------------------------------------------------------------ */
+
+// const mix = (a, b, t) => {
+//   const p = (h, i) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+//   return "#" + [0, 1, 2].map((i) => Math.round(p(b, i) + (p(a, i) - p(b, i)) * t).toString(16).padStart(2, "0")).join("");
+// };
+// const bolts = (pts, color) => pts.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.2" fill={color} stroke="none" />);
+// const hatch = "url(#asm-hatch)";
+// const haz = "url(#asm-haz)";
+// const TAU = Math.PI * 2;
+// const DEG = 180 / Math.PI;
+// const rot = (d, x, y) => `rotate(${d.toFixed(2)} ${x} ${y})`;
+
+// /* A <g> whose transform follows the shared clock.
+//    ck.w   loops 0 → 1 every CLOCK_SECONDS
+//    ck.run eases 0 → 1 once the machine is built, so every motion starts from the assembled pose */
+// function Tf({ ck, fn, children }) {
+//   const ref = useRef(null);
+//   const v = useTransform([ck.w, ck.run], ([w, r]) => fn(w, r));
+//   useLayoutEffect(() => { if (ref.current) ref.current.setAttribute("transform", v.get()); }, [v]);
+//   useMotionValueEvent(v, "change", (val) => { if (ref.current) ref.current.setAttribute("transform", val); });
+//   return <g ref={ref}>{children}</g>;
+// }
+
+// /* working motions */
+// const robotAng = (w, r) => [14 * r * Math.sin(TAU * w), 20 * r * Math.sin(TAU * w + 1.2), 26 * r * Math.sin(TAU * w + 2.4)];
+// const robotPose = {
+//   upper: (w, r) => rot(robotAng(w, r)[0], 300, 500),
+//   fore: (w, r) => { const [a, b] = robotAng(w, r); return `${rot(a, 300, 500)} ${rot(b, 230, 290)}`; },
+//   wrist: (w, r) => { const [a, b, g] = robotAng(w, r); return `${rot(a, 300, 500)} ${rot(b, 230, 290)} ${rot(g, 400, 170)}`; },
+// };
+// const jaw = (dir) => (w, r) => `translate(${(dir * 7 * r * (0.5 + 0.5 * Math.sin(TAU * 2 * w))).toFixed(2)} 0)`;
+
+// const CR = 34, CL = 148; /* crank radius, rod length */
+// const engTh = (w, r) => TAU * 3 * w * r;
+// const enginePose = {
+//   crank: (w, r) => rot(engTh(w, r) * DEG, 300, 372),
+//   piston: (w, r) => { const th = engTh(w, r); return `translate(0 ${(182 - CR * Math.cos(th) - Math.sqrt(CL * CL - (CR * Math.sin(th)) ** 2)).toFixed(2)})`; },
+//   rod: (w, r) => {
+//     const th = engTh(w, r), sx = CR * Math.sin(th);
+//     return `translate(${sx.toFixed(2)} ${(CR - CR * Math.cos(th)).toFixed(2)}) ${rot(-Math.asin(sx / CL) * DEG, 300, 338)}`;
+//   },
+// };
+
+// const slewA = (w, r) => 0.7 * r * Math.sin(TAU * w);
+// const hoistY = (w, r) => 36 * r * Math.sin(TAU * 2 * w + 0.8);
+// const trolleyX = (w, r) => 60 * r * Math.sin(TAU * w + 1);
+// const cranePose = {
+//   slew: (w, r) => `translate(300 0) scale(${Math.cos(slewA(w, r)).toFixed(3)} 1) translate(-300 0)`,
+//   trolley: (w, r) => `translate(${((180 + trolleyX(w, r)) * Math.cos(slewA(w, r)) - 180).toFixed(2)} 0)`,
+//   cable: (w, r) => `translate(0 116) scale(1 ${((180 + hoistY(w, r)) / 180).toFixed(3)}) translate(0 -116)`,
+//   load: (w, r) => `translate(0 ${hoistY(w, r).toFixed(2)})`,
+// };
+
+
+// /* ---------- 0. DRONE ---------- */
+// const DRONE = {
+//   code: "DR-01", name: "Quadcopter", hover: 7, viewBox: "0 -20 600 420", ground: null,
+//   parts: [
+//     {
+//       at: [300, 130], from: [0, -230],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           {[112, 488].map((px) => (
+//             <Tf key={px} ck={ck} fn={(w, r) => `translate(${px} 124) scale(${Math.cos(TAU * 12 * w * r).toFixed(3)} 1) translate(${-px} -124)`}>
+//               <ellipse cx={px} cy="124" rx="86" ry="7" fill={f} />
+//               <ellipse cx={px} cy="124" rx="86" ry="7" fill={hatch} stroke="none" />
+//             </Tf>
+//           ))}
+//           <circle cx="112" cy="124" r="9" fill={hub} />
+//           <circle cx="488" cy="124" r="9" fill={hub} />
+//         </g>
+//       ),
+//     },
+//     {
+//       at: [300, 160], from: [-150, -170],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="92" y="134" width="40" height="46" rx="5" fill={f} />
+//           <rect x="468" y="134" width="40" height="46" rx="5" fill={f} />
+//           <rect x="92" y="134" width="14" height="46" rx="5" fill={hatch} stroke="none" />
+//           <rect x="468" y="134" width="14" height="46" rx="5" fill={hatch} stroke="none" />
+//           <rect x="96" y="160" width="32" height="8" fill={haz} stroke="none" />
+//           <rect x="472" y="160" width="32" height="8" fill={haz} stroke="none" />
+//         </g>
+//       ),
+//     },
+//     {
+//       at: [300, 205], from: [150, -120],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <polygon points="230,196 230,222 112,190 112,166" fill={f} />
+//           <polygon points="370,196 370,222 488,190 488,166" fill={f} />
+//           <polygon points="230,196 230,222 112,190 112,166" fill={hatch} stroke="none" />
+//           <polygon points="370,196 370,222 488,190 488,166" fill={hatch} stroke="none" />
+//           {bolts([[222, 209], [378, 209]], s)}
+//         </g>
+//       ),
+//     },
+//     {
+//       at: [300, 262], from: [-170, 120],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="292" y="248" width="16" height="16" fill={f} />
+//           <circle cx="300" cy="282" r="24" fill={hub} />
+//           <circle cx="300" cy="282" r="10" fill={f} />
+//           <circle cx="306" cy="276" r="3" fill={s} stroke="none" />
+//         </g>
+//       ),
+//     },
+//     {
+//       at: [300, 220], from: [0, 190],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="238" y="246" width="12" height="86" fill={f} />
+//           <rect x="350" y="246" width="12" height="86" fill={f} />
+//           <rect x="220" y="330" width="48" height="9" rx="2" fill={hub} />
+//           <rect x="332" y="330" width="48" height="9" rx="2" fill={hub} />
+//           <rect x="226" y="190" width="148" height="62" rx="16" fill={f} />
+//           <rect x="226" y="190" width="60" height="62" rx="16" fill={hatch} stroke="none" />
+//           <rect x="258" y="228" width="84" height="10" fill={haz} stroke="none" />
+//           <circle cx="300" cy="212" r="9" fill={hub} />
+//           {bolts([[246, 205], [354, 205]], s)}
+//         </g>
+//       ),
+//     },
+//   ],
+// };
+
+// /* ---------- 1. ROBOT ARM ---------- */
+// const ROBOT = {
+//   code: "RA-02", name: "Robot arm", viewBox: "120 -10 640 690", ground: [120, 760, 646],
+//   parts: [
+//     {
+//       at: [473, 183], from: [230, -50],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={robotPose.wrist}>
+//         <g transform="translate(473 183) rotate(100)">
+//           <Tf ck={ck} fn={jaw(-1)}><polygon points="-30,-50 -30,-112 -10,-112 -10,-84 -16,-84 -16,-50" fill={f} /></Tf>
+//           <Tf ck={ck} fn={jaw(1)}><polygon points="30,-50 30,-112 10,-112 10,-84 16,-84 16,-50" fill={f} /></Tf>
+//           <rect x="-30" y="-52" width="60" height="52" rx="3" fill={f} />
+//           <rect x="-30" y="-52" width="60" height="52" rx="3" fill={hatch} stroke="none" />
+//           <rect x="-18" y="-30" width="36" height="14" fill={haz} stroke="none" />
+//           {bolts([[-21, -42], [21, -42], [-21, -8], [21, -8]], s)}
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     {
+//       at: [400, 170], from: [160, -190],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={robotPose.wrist}>
+//         <g transform="translate(400 170) rotate(100)">
+//           <rect x="-24" y="-64" width="48" height="64" rx="4" fill={f} />
+//           <rect x="-24" y="-64" width="48" height="64" rx="4" fill={hatch} stroke="none" />
+//           <rect x="-30" y="-74" width="60" height="10" fill={hub} />
+//           <circle r="30" fill={hub} />
+//           <circle r="11" fill={f} />
+//           {bolts([[-18, -48], [18, -48]], s)}
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     {
+//       at: [230, 290], from: [-40, -210],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={robotPose.fore}>
+//         <g transform="translate(230 290) rotate(54.8)">
+//           <polygon points="-34,0 34,0 24,-208 -24,-208" fill={f} />
+//           <polygon points="-34,0 -12,0 -8,-208 -24,-208" fill={hatch} stroke="none" />
+//           <rect x="-26" y="-130" width="52" height="24" fill={haz} stroke="none" />
+//           <rect x="-30" y="-216" width="60" height="12" fill={hub} />
+//           <circle r="30" fill={hub} />
+//           <circle r="10" fill={f} />
+//           {bolts([[-14, -190], [14, -190]], s)}
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     {
+//       at: [300, 500], from: [-210, 40],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={robotPose.upper}>
+//         <g transform="translate(300 500) rotate(-18.5)">
+//           <polygon points="-40,0 40,0 30,-221 -30,-221" fill={f} />
+//           <polygon points="-40,0 -14,0 -10,-221 -30,-221" fill={hatch} stroke="none" />
+//           <rect x="-32" y="-150" width="64" height="26" fill={haz} stroke="none" />
+//           <circle r="44" fill={hub} />
+//           <circle r="16" fill={f} />
+//           <circle cy="-221" r="38" fill={hub} />
+//           <circle cy="-221" r="13" fill={f} />
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     {
+//       at: [300, 570], from: [0, 150],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="170" y="604" width="260" height="34" rx="3" fill={f} />
+//           <rect x="225" y="520" width="150" height="84" rx="5" fill={f} />
+//           <rect x="225" y="520" width="60" height="84" rx="5" fill={hatch} stroke="none" />
+//           <rect x="300" y="548" width="60" height="22" fill={haz} stroke="none" />
+//           <circle cx="300" cy="500" r="56" fill={hub} />
+//           <circle cx="300" cy="500" r="22" fill={f} />
+//           {bolts([[190, 621], [410, 621], [243, 590], [357, 590]], s)}
+//         </g>
+//       ),
+//     },
+//   ],
+// };
+
+// /* ---------- 2. ENGINE PISTON ---------- */
+// const ENGINE = {
+//   code: "EP-03", name: "Piston engine", viewBox: "0 -60 600 640", ground: null,
+//   parts: [
+//     { /* cylinder head */
+//       at: [300, 110], from: [-180, -170],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="292" y="18" width="16" height="24" fill={hub} />
+//           <rect x="284" y="40" width="32" height="8" fill={f} />
+//           <rect x="252" y="108" width="10" height="20" fill={hub} />
+//           <rect x="338" y="108" width="10" height="20" fill={hub} />
+//           <rect x="200" y="46" width="200" height="64" rx="6" fill={f} />
+//           <rect x="200" y="46" width="70" height="64" rx="6" fill={hatch} stroke="none" />
+//           <rect x="230" y="82" width="140" height="12" fill={haz} stroke="none" />
+//           {bolts([[214, 60], [386, 60], [214, 98], [386, 98]], s)}
+//         </g>
+//       ),
+//     },
+//     { /* piston */
+//       at: [300, 190], from: [200, -120],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={enginePose.piston}>
+//         <g>
+//           <rect x="232" y="130" width="136" height="80" rx="6" fill={f} />
+//           <rect x="232" y="130" width="50" height="80" rx="6" fill={hatch} stroke="none" />
+//           <rect x="232" y="140" width="136" height="5" fill={hub} />
+//           <rect x="232" y="152" width="136" height="5" fill={hub} />
+//           <rect x="232" y="164" width="136" height="5" fill={hub} />
+//           <circle cx="300" cy="190" r="17" fill={hub} />
+//           <circle cx="300" cy="190" r="7" fill={f} />
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     { /* connecting rod */
+//       at: [300, 338], from: [-200, 60],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={enginePose.rod}>
+//         <g>
+//           <polygon points="288,332 312,332 306,196 294,196" fill={f} />
+//           <polygon points="288,332 298,332 297,196 294,196" fill={hatch} stroke="none" />
+//           <circle cx="300" cy="190" r="11" fill={hub} />
+//           <circle cx="300" cy="338" r="22" fill={hub} />
+//           <circle cx="300" cy="338" r="9" fill={f} />
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     { /* crankshaft */
+//       at: [300, 400], from: [200, 130],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={enginePose.crank}>
+//         <g>
+//           <circle cx="300" cy="372" r="40" fill={hub} />
+//           <path d="M260,372 A40,40 0 0 0 340,372 Z" fill={f} />
+//           <path d="M260,372 A40,40 0 0 0 340,372 Z" fill={hatch} stroke="none" />
+//           <rect x="250" y="368" width="100" height="8" fill={haz} stroke="none" />
+//           <circle cx="300" cy="372" r="11" fill={f} />
+//           <circle cx="300" cy="338" r="9" fill={f} />
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     { /* block + oil pan */
+//       at: [300, 400], from: [0, 210],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="200" y="110" width="26" height="292" fill={f} />
+//           <rect x="374" y="110" width="26" height="292" fill={f} />
+//           <rect x="200" y="110" width="12" height="292" fill={hatch} stroke="none" />
+//           <polygon points="176,400 424,400 404,462 196,462" fill={f} />
+//           <polygon points="176,400 260,400 250,462 196,462" fill={hatch} stroke="none" />
+//           <rect x="260" y="430" width="80" height="12" fill={haz} stroke="none" />
+//           {bolts([[190, 412], [410, 412]], s)}
+//         </g>
+//       ),
+//     },
+//   ],
+// };
+
+// /* ---------- 3. TOWER CRANE ---------- */
+// const CRANE = {
+//   code: "CR-04", name: "Tower crane", viewBox: "40 -100 580 680", ground: [40, 620, 562],
+//   parts: [
+//     { /* trolley, cable, hook and load */
+//       at: [480, 114], from: [200, 150],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={cranePose.trolley}>
+//           <rect x="460" y="102" width="40" height="14" fill={hub} />
+//           <Tf ck={ck} fn={cranePose.cable}>
+//             <line x1="480" y1="116" x2="480" y2="296" strokeWidth="2" />
+//           </Tf>
+//           <Tf ck={ck} fn={cranePose.load}>
+//             <rect x="464" y="296" width="32" height="30" fill={f} />
+//             <rect x="464" y="296" width="12" height="30" fill={hatch} stroke="none" />
+//             <path d="M480,326 v14 a14,14 0 1 1 -14,14" fill="none" />
+//             <line x1="480" y1="332" x2="450" y2="388" strokeWidth="2" />
+//             <line x1="480" y1="332" x2="510" y2="388" strokeWidth="2" />
+//             <rect x="436" y="386" width="88" height="46" fill={f} />
+//             <rect x="436" y="386" width="88" height="46" fill={haz} stroke="none" opacity="0.7" />
+//           </Tf>
+//         </Tf>
+//       ),
+//     },
+//     { /* jib, counter-jib, apex */
+//       at: [300, 104], from: [-230, -150],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={cranePose.slew}>
+//         <g>
+//           <polygon points="282,82 300,10 318,82" fill={f} />
+//           <line x1="300" y1="10" x2="566" y2="82" strokeWidth="2" />
+//           <line x1="300" y1="10" x2="125" y2="86" strokeWidth="2" />
+//           <rect x="300" y="80" width="270" height="22" fill={f} />
+//           <rect x="300" y="80" width="270" height="22" fill={hatch} stroke="none" />
+//           <polyline points="300,102 330,80 360,102 390,80 420,102 450,80 480,102 510,80 540,102 570,80" fill="none" strokeWidth="2" />
+//           <rect x="110" y="84" width="190" height="18" fill={f} />
+//           <rect x="116" y="102" width="58" height="38" fill={f} />
+//           <rect x="116" y="102" width="58" height="38" fill={haz} stroke="none" />
+//           {bolts([[290, 93], [560, 91]], s)}
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     { /* slewing unit and cab */
+//       at: [300, 138], from: [220, -60],
+//       draw: ({ f, s, hub, ck }) => (
+//         <Tf ck={ck} fn={cranePose.slew}>
+//         <g>
+//           <rect x="250" y="110" width="100" height="22" fill={f} />
+//           <rect x="262" y="132" width="76" height="8" fill={hub} />
+//           <rect x="352" y="100" width="38" height="34" rx="3" fill={f} />
+//           <rect x="376" y="106" width="10" height="14" fill={hub} />
+//           <rect x="250" y="110" width="40" height="22" fill={hatch} stroke="none" />
+//         </g>
+//         </Tf>
+//       ),
+//     },
+//     { /* mast */
+//       at: [300, 490], from: [-220, 40],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="270" y="140" width="60" height="350" fill={f} />
+//           <rect x="270" y="140" width="60" height="350" fill={hatch} stroke="none" />
+//           <polyline points="270,490 330,420 270,350 330,280 270,210 330,140" fill="none" strokeWidth="2" />
+//           <rect x="270" y="446" width="60" height="26" fill={haz} stroke="none" />
+//         </g>
+//       ),
+//     },
+//     { /* foundation and ballast */
+//       at: [300, 520], from: [0, 160],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="190" y="520" width="220" height="42" rx="3" fill={f} />
+//           <rect x="190" y="520" width="80" height="42" rx="3" fill={hatch} stroke="none" />
+//           <rect x="204" y="490" width="62" height="30" fill={f} />
+//           <rect x="334" y="490" width="62" height="30" fill={f} />
+//           <rect x="204" y="490" width="62" height="30" fill={haz} stroke="none" opacity="0.7" />
+//           <rect x="258" y="484" width="84" height="10" fill={hub} />
+//           {bolts([[206, 541], [394, 541]], s)}
+//         </g>
+//       ),
+//     },
+//   ],
+// };
+
+// /* ---------- 4. ENGINEER WORKSTATION (Talent slide) ---------- */
+// const chipPos = [[380, 192], [406, 192], [380, 216], [406, 216]];
+// const wsPose = {
+//   gear: (w, r) => rot(360 * w * r, 334, 214),
+//   chip: (i) => (w, r) => {
+//     const [x, y] = chipPos[i];
+//     const sc = r * smooth(0.12 + i * 0.14, 0.26 + i * 0.14, w) * (1 - smooth(0.9, 1, w));
+//     return `translate(${x} ${y}) scale(${sc.toFixed(3)}) translate(${-x} ${-y})`;
+//   },
+//   bar: (w, r) => `translate(306 0) scale(${(r * smooth(0.05, 0.85, w) * (1 - smooth(0.93, 1, w))).toFixed(3)} 1) translate(-306 0)`,
+//   type: (w, r) => rot(3 * r * Math.sin(TAU * 6 * w), 150, 314),
+//   nod: (w, r) => rot(2.5 * r * Math.sin(TAU * 2 * w), 108, 252),
+// };
+
+// const WORKSTATION = {
+//   code: "TA-05", name: "Engineer workstation", viewBox: "40 100 460 350", ground: [40, 500, 430],
+//   parts: [
+//     { /* screen content: CAD part, skill chips, progress bar */
+//       at: [365, 220], from: [0, -150],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <Tf ck={ck} fn={wsPose.gear}>
+//             <circle cx="334" cy="214" r="24" fill="none" strokeWidth="8" strokeDasharray="9 6.08" />
+//             <circle cx="334" cy="214" r="17" fill={f} />
+//             <circle cx="334" cy="214" r="6" fill={hub} />
+//           </Tf>
+//           {chipPos.map(([x, y], i) => (
+//             <Tf key={i} ck={ck} fn={wsPose.chip(i)}>
+//               <rect x={x - 10} y={y - 10} width="20" height="20" rx="4" fill={f} />
+//               <path d={`M${x - 5} ${y} l4 4 l7 -8`} fill="none" strokeWidth="2.5" />
+//             </Tf>
+//           ))}
+//           <rect x="306" y="252" width="118" height="8" rx="4" fill="rgba(255,255,255,0.12)" strokeWidth="1.5" />
+//           <Tf ck={ck} fn={wsPose.bar}>
+//             <rect x="306" y="252" width="118" height="8" rx="4" fill={s} stroke="none" />
+//           </Tf>
+//         </g>
+//       ),
+//     },
+//     { /* monitor and keyboard */
+//       at: [365, 290], from: [200, -100],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="358" y="270" width="14" height="30" fill={f} />
+//           <rect x="332" y="292" width="66" height="8" rx="3" fill={hub} />
+//           <rect x="240" y="290" width="76" height="10" rx="3" fill={f} />
+//           <rect x="290" y="170" width="150" height="104" rx="6" fill={f} />
+//           <rect x="290" y="170" width="40" height="104" rx="6" fill={hatch} stroke="none" />
+//           <rect x="298" y="178" width="134" height="88" rx="2" fill={hub} />
+//         </g>
+//       ),
+//     },
+//     { /* engineer with hard hat, vest and typing arm */
+//       at: [110, 300], from: [-200, -60],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="80" y="262" width="46" height="80" rx="12" fill={f} />
+//           <rect x="80" y="262" width="16" height="80" rx="8" fill={hatch} stroke="none" />
+//           <rect x="80" y="300" width="46" height="12" fill={haz} stroke="none" />
+//           <rect x="100" y="326" width="92" height="16" rx="6" fill={f} />
+//           <rect x="178" y="338" width="12" height="74" rx="5" fill={f} />
+//           <rect x="168" y="408" width="32" height="10" rx="4" fill={hub} />
+//           <rect x="100" y="250" width="16" height="14" fill={f} />
+//           <Tf ck={ck} fn={wsPose.nod}>
+//             <circle cx="108" cy="232" r="22" fill={f} />
+//             <circle cx="120" cy="234" r="2.5" fill={s} stroke="none" />
+//             <path d="M82 228 A26 26 0 0 1 134 228 Z" fill={f} />
+//             <rect x="104" y="204" width="8" height="22" fill={haz} stroke="none" />
+//             <rect x="76" y="226" width="64" height="7" rx="3" fill={hub} />
+//           </Tf>
+//           <path d="M112 280 L150 314" fill="none" strokeWidth="15" />
+//           <path d="M112 280 L150 314" fill="none" stroke={f} strokeWidth="9" />
+//           <Tf ck={ck} fn={wsPose.type}>
+//             <path d="M150 314 L258 298" fill="none" strokeWidth="14" />
+//             <path d="M150 314 L258 298" fill="none" stroke={f} strokeWidth="8" />
+//           </Tf>
+//         </g>
+//       ),
+//     },
+//     { /* chair */
+//       at: [110, 380], from: [-180, 100],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="62" y="240" width="14" height="112" rx="6" fill={f} />
+//           <rect x="62" y="240" width="14" height="40" rx="6" fill={haz} stroke="none" />
+//           <rect x="70" y="340" width="96" height="12" rx="5" fill={f} />
+//           <rect x="112" y="352" width="10" height="50" fill={hub} />
+//           <rect x="70" y="402" width="94" height="8" rx="3" fill={f} />
+//           <circle cx="80" cy="420" r="8" fill={hub} />
+//           <circle cx="154" cy="420" r="8" fill={hub} />
+//         </g>
+//       ),
+//     },
+//     { /* desk */
+//       at: [300, 330], from: [0, 160],
+//       draw: ({ f, s, hub, ck }) => (
+//         <g>
+//           <rect x="170" y="300" width="300" height="14" rx="2" fill={f} />
+//           <rect x="170" y="300" width="100" height="14" rx="2" fill={hatch} stroke="none" />
+//           <rect x="206" y="314" width="12" height="116" fill={f} />
+//           <rect x="390" y="314" width="74" height="116" fill={f} />
+//           <rect x="390" y="314" width="26" height="116" fill={hatch} stroke="none" />
+//           <rect x="402" y="346" width="50" height="14" fill={haz} stroke="none" />
+//           {bolts([[428, 384], [452, 384]], s)}
+//         </g>
+//       ),
+//     },
+//   ],
+// };
+
+// const MACHINES = [DRONE, ROBOT, ENGINE, CRANE, WORKSTATION];
+
+// const N = 5;
+// const clamp01 = (x) => Math.min(1, Math.max(0, x));
+// const smooth = (a, b, x) => {
+//   const t = clamp01((x - a) / (b - a));
+//   return t * t * (3 - 2 * t);
+// };
+
+// /*  One clock t runs 0 → 1 every SLIDE_SECONDS, on its own, no scroll.
+//     0.04–0.46  parts fly in and lock together, base first
+//     0.46–0.56  machine starts up: rotors spin, arm swings, piston fires...
+//     0.56–0.95  machine keeps working
+//     0.96–1     parts fade, loop restarts                               */
+// function MachinePart({ part, i, t, c, ck }) {
+//   const k = N - 1 - i;
+//   const aS = 0.04 + k * 0.07, aE = aS + 0.14;
+
+//   const x = useTransform(t, (v) => (1 - smooth(aS, aE, v)) * part.from[0]);
+//   const y = useTransform(t, (v) => (1 - smooth(aS, aE, v)) * part.from[1]);
+//   const opacity = useTransform(t, (v) => Math.min(1, smooth(aS, aE, v) * 3) * (1 - smooth(0.95, 1, v)));
+//   const ringR = useTransform(t, (v) => 8 + clamp01((v - aE) / 0.08) * 30);
+//   const ringO = useTransform(t, (v) => {
+//     const d = (v - aE) / 0.08;
+//     return d < 0 || d > 1 ? 0 : 0.9 * (1 - d);
+//   });
+
+//   const body = mix(c, "#0D1220", i % 2 ? 0.3 : 0.4);
+
+//   return (
+//     <>
+//       {i < N - 1 && <motion.circle cx={part.at[0]} cy={part.at[1]} r={ringR} fill="none" stroke={c} strokeWidth="2.5" style={{ opacity: ringO }} />}
+//       <motion.g
+//         style={{ x, y, opacity }}
+//         stroke={c}
+//         strokeWidth="3"
+//         strokeLinejoin="round"
+//         strokeLinecap="round"
+//       >
+//         {part.draw({ f: body, s: c, hub: "#070B14", ck })}
+//       </motion.g>
+//     </>
+//   );
+// }
+
+// function Assembly({ color: c, index, reduce }) {
+//   const t = useMotionValue(reduce ? 0.5 : 0);
+//   const [phase, setPhase] = useState(reduce ? "Assembled" : "Assembling");
+//   const machine = MACHINES[index % MACHINES.length];
+//   const w = useMotionValue(0);
+//   const run = useTransform(t, (v) => (reduce ? 0 : smooth(0.46, 0.56, v)));
+//   const ck = { w, run };
+
+//   useEffect(() => {
+//     if (reduce) return;
+//     const ctl = animate(t, [0, 1], { duration: SLIDE_SECONDS, ease: "linear", repeat: Infinity });
+//     const clock = animate(w, [0, 1], { duration: CLOCK_SECONDS, ease: "linear", repeat: Infinity });
+//     return () => { ctl.stop(); clock.stop(); };
+//   }, [reduce, t, w]);
+
+//   useMotionValueEvent(t, "change", (v) => {
+//     const next = v < 0.46 ? "Assembling" : "Running";
+//     setPhase((p) => (p === next ? p : next));
+//   });
+
+//   return (
+//     <div className="relative h-60 w-full overflow-hidden rounded-lg border border-white/[0.06] bg-[#05080F] sm:h-72">
+//       <div
+//         className="pointer-events-none absolute inset-0 opacity-60"
+//         style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px)", backgroundSize: "24px 24px" }}
+//       />
+//       <svg viewBox={machine.viewBox} className="relative h-full w-full" role="img" aria-label={`${machine.name} assembling and disassembling`}>
+//         <defs>
+//           <pattern id="asm-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+//             <line x1="0" y1="0" x2="0" y2="8" stroke={c} strokeWidth="1.6" opacity="0.3" />
+//           </pattern>
+//           <pattern id="asm-haz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+//             <rect width="6" height="12" fill={c} opacity="0.7" />
+//           </pattern>
+//         </defs>
+//         {machine.ground && (
+//           <line x1={machine.ground[0]} x2={machine.ground[1]} y1={machine.ground[2]} y2={machine.ground[2]} stroke="rgba(255,255,255,0.18)" strokeWidth="2" strokeDasharray="8 8" />
+//         )}
+//         <Tf ck={ck} fn={(wv, r) => `translate(0 ${(-(machine.hover || 0) * r * Math.sin(TAU * 2 * wv)).toFixed(2)})`}>
+//           {[...machine.parts.keys()].reverse().map((i) => (
+//             <MachinePart key={`${machine.code}-${i}`} part={machine.parts[i]} i={i} t={t} c={c} ck={ck} />
+//           ))}
+//         </Tf>
+//       </svg>
+
+//       <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider" style={{ color: c }}>
+//         <span className="relative flex h-2 w-2">
+//           {!reduce && <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70" style={{ background: c }} />}
+//           <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: c }} />
+//         </span>
+//         {phase}
+//       </div>
+//       <div className="pointer-events-none absolute bottom-3 right-3 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+//         {machine.code} · {machine.name}
+//       </div>
+//     </div>
+//   );
+// }
+
+// const slideMotion = {
+//   enter: (d) => ({ opacity: 0, x: d * 40 }),
+//   center: { opacity: 1, x: 0 },
+//   exit: (d) => ({ opacity: 0, x: d * -40 }),
+// };
+// const cardMotion = {
+//   enter: (d) => ({ opacity: 0, x: d * 60, scale: 0.96, rotateY: d * 8 }),
+//   center: { opacity: 1, x: 0, scale: 1, rotateY: 0 },
+//   exit: (d) => ({ opacity: 0, x: d * -60, scale: 0.96, rotateY: d * -8 }),
+// };
+
+// const control = "flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.03] text-slate-200 transition hover:bg-white/10 active:scale-90";
+// const button = "inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all";
+
+// export default function HeroSection() {
+//   const reduce = useReducedMotion();
+//   const [index, setIndex] = useState(0);
+//   const [hovered, setHovered] = useState(false);
+//   const [stopped, setStopped] = useState(false);
+//   const [progress, setProgress] = useState(0);
+//   const rotateX = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
+//   const rotateY = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
+
+//   const slide = SLIDES[index];
+//   const [Icon, , fill, cardTitle, cardText] = CARDS[index];
+//   const c = slide.color;
+//   const [linkLabel, href] = slide.link;
+//   const words = slide.title.split(" ");
+
+//   const [direction, setDirection] = useState(1);
+//   const mx = useSpring(0, { stiffness: 40, damping: 18 });
+//   const my = useSpring(0, { stiffness: 40, damping: 18 });
+//   const glowX2 = useTransform(mx, (v) => -v * 0.75);
+//   const glowY2 = useTransform(my, (v) => -v * 0.8);
+//   const cx = useMotionValue(-300);
+//   const cy = useMotionValue(-300);
+//   const spot = useMotionTemplate`radial-gradient(320px circle at ${cx}px ${cy}px, ${c}29, transparent 70%)`;
+
+//   const parallax = (e) => {
+//     if (reduce) return;
+//     const r = e.currentTarget.getBoundingClientRect();
+//     mx.set(((e.clientX - r.left) / r.width - 0.5) * 80);
+//     my.set(((e.clientY - r.top) / r.height - 0.5) * 60);
+//   };
+
+//   const go = (n) => {
+//     setDirection(n < index ? -1 : 1);
+//     setIndex((n + SLIDES.length) % SLIDES.length);
+//     setProgress(0);
+//   };
+
+//   useEffect(() => {
+//     if (hovered || stopped || reduce) return;
+//     const timer = setInterval(() => setProgress((p) => Math.min(100, p + 5 / SLIDE_SECONDS)), 50);
+//     return () => clearInterval(timer);
+//   }, [hovered, stopped, reduce, index]);
+
+//   useEffect(() => {
+//     if (progress >= 100) go(index + 1);
+//   }, [progress]);
+
+//   const scrollTo = (e, target) => {
+//     const el = document.getElementById(target.slice(1));
+//     if (!el) return;
+//     e.preventDefault();
+//     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+//   };
+
+//   const tilt = (e) => {
+//     const r = e.currentTarget.getBoundingClientRect();
+//     cx.set(e.clientX - r.left);
+//     cy.set(e.clientY - r.top);
+//     if (reduce) return;
+//     rotateY.set(((e.clientX - r.left) / r.width - 0.5) * 12);
+//     rotateX.set((0.5 - (e.clientY - r.top) / r.height) * 12);
+//   };
+
+//   const secondary = `${button} border border-white/15 bg-white/[0.04] hover:bg-white/10`;
+
+//   return (
+//     <section
+//       tabIndex={0}
+//       onMouseMove={parallax}
+//       aria-roledescription="carousel"
+//       aria-label="GMMSPL solutions"
+//       onMouseEnter={() => setHovered(true)}
+//       onMouseLeave={() => setHovered(false)}
+//       onKeyDown={(e) => {
+//         if (e.key === "ArrowRight") go(index + 1);
+//         if (e.key === "ArrowLeft") go(index - 1);
+//       }}
+//       className="relative overflow-hidden border-b border-white/10 bg-[#090D16] pb-16 pt-10 text-slate-100 outline-none md:pb-24 md:pt-14"
+//     >
+//       {/* grid, glows and particles */}
+//       <div className="pointer-events-none absolute inset-0 overflow-hidden">
+//         <motion.div
+//           animate={reduce ? undefined : { backgroundPosition: ["0px 0px", "64px 64px"] }}
+//           transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+//           className="h-full w-full opacity-[0.14]"
+//           style={{
+//             backgroundImage: "linear-gradient(to right, rgba(0,210,255,.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,210,255,.22) 1px, transparent 1px)",
+//             backgroundSize: "64px 64px",
+//             maskImage: "radial-gradient(ellipse at 40% 40%, black 25%, transparent 78%)",
+//             WebkitMaskImage: "radial-gradient(ellipse at 40% 40%, black 25%, transparent 78%)",
+//           }}
+//         />
+//         <motion.div style={{ x: mx, y: my }} className="absolute -left-24 -top-24">
+//           <motion.div animate={reduce ? undefined : { x: [0, 36, 0], y: [0, -24, 0], scale: [1, 1.08, 1] }} transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }} className="h-96 w-96 rounded-full blur-3xl transition-colors duration-700" style={{ background: `${c}26` }} />
+//         </motion.div>
+//         <motion.div style={{ x: glowX2, y: glowY2 }} className="absolute bottom-0 right-0">
+//           <motion.div animate={reduce ? undefined : { x: [0, -32, 0], y: [0, 28, 0], scale: [1, 1.1, 1] }} transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }} className="h-96 w-96 rounded-full bg-[#FF6B00]/10 blur-3xl" />
+//         </motion.div>
+//         {!reduce && [12, 28, 46, 63, 78, 91].map((left, i) => (
+//           <motion.span
+//             key={left}
+//             className="absolute -bottom-2 h-1 w-1 rounded-full bg-[#00D2FF]/60"
+//             style={{ left: `${left}%` }}
+//             animate={{ y: [0, -620], opacity: [0, 0.8, 0] }}
+//             transition={{ duration: 9 + (i % 3) * 3, repeat: Infinity, delay: i * 1.3 }}
+//           />
+//         ))}
+//       </div>
+
+//       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+//         {/* left: copy */}
+//         <div className="lg:col-span-7">
+//           <AnimatePresence mode="wait" custom={direction}>
+//             <motion.div
+//               key={slide.tab}
+//               custom={direction}
+//               variants={slideMotion}
+//               initial="enter"
+//               animate="center"
+//               exit="exit"
+//               transition={{ duration: 0.35 }}
+//               onPanEnd={(_, info) => {
+//                 if (info.offset.x < -60) go(index + 1);
+//                 else if (info.offset.x > 60) go(index - 1);
+//               }}
+//               style={{ touchAction: "pan-y" }}
+//             >
+//               <div className="flex flex-wrap items-center gap-3">
+//                 <span className="font-mono text-xs uppercase tracking-[0.18em]" style={{ color: c }}>// {slide.tag}</span>
+//                 <Badge variant="outline" className="font-mono text-[11px]" style={{ color: c, borderColor: `${c}66`, background: `${c}1a` }}>{slide.tab}</Badge>
+//               </div>
+
+//               {slide.logos && (
+//                 <div className="mt-4 flex flex-wrap gap-3">
+//                   {slide.logos.map(([name, src], i) => (
+//                     <motion.div
+//                       key={name}
+//                       initial={{ opacity: 0, y: 14 }}
+//                       animate={{ opacity: 1, y: 0 }}
+//                       transition={{ delay: 0.1 + i * 0.08 }}
+//                       whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
+//                       className="inline-flex h-12 items-center rounded-xl border bg-[#0B1318]/90 px-4"
+//                       style={{ borderColor: `${c}66` }}
+//                     >
+//                       <BrandLogo src={src} alt={`${name} logo`} fallbackText={name} className="h-8 w-auto max-w-[150px]" />
+//                     </motion.div>
+//                   ))}
+//                 </div>
+//               )}
+
+//               <h1 className="mt-5 flex flex-wrap gap-x-[0.28em] font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl xl:text-[56px]">
+//                 {words.map((w, i) => (
+//                   <span key={i} className="inline-block overflow-hidden pb-1">
+//                     <motion.span
+//                       initial={{ y: reduce ? 0 : "110%" }}
+//                       animate={{ y: 0 }}
+//                       transition={{ duration: 0.55, delay: 0.1 + i * 0.045 }}
+//                       className={`inline-block ${i >= words.length - 3 ? "bg-clip-text text-transparent" : ""}`}
+//                       style={i >= words.length - 3 ? { backgroundImage: `linear-gradient(90deg, ${c}, ${BLEND[c]})` } : undefined}
+//                     >
+//                       {w}
+//                     </motion.span>
+//                   </span>
+//                 ))}
+//               </h1>
+//               <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">{slide.text}</p>
+
+//               <ul className="mt-6 space-y-2.5">
+//                 {slide.points.map((point, i) => (
+//                   <motion.li key={point} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.45 + i * 0.1 }} className="flex items-center gap-2.5 text-sm text-slate-300 hover:text-white">
+//                     <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: c }} />
+//                     {point}
+//                   </motion.li>
+//                 ))}
+//               </ul>
+
+//               <div className="mt-8 flex flex-wrap gap-3.5">
+//                 <a href="#contact" onClick={(e) => scrollTo(e, "#contact")} className={`group relative overflow-hidden ${button} bg-[#FF6B00] shadow-[0_0_24px_rgba(255,107,0,0.35)] hover:bg-[#E05E00] hover:shadow-[0_0_36px_rgba(255,107,0,0.6)]`}>
+//                   <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/4 -skew-x-12 bg-white/25 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+//                   {slide.cta} <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+//                 </a>
+//                 {href.startsWith("#") ? (
+//                   <a href={href} onClick={(e) => scrollTo(e, href)} className={secondary}>{linkLabel}</a>
+//                 ) : (
+//                   <Link to={href} className={secondary}>{linkLabel}</Link>
+//                 )}
+//               </div>
+//             </motion.div>
+//           </AnimatePresence>
+
+//           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+//             <div className="flex items-center gap-2">
+//               {SLIDES.map((s, i) => (
+//                 <button key={s.tab} type="button" onClick={() => go(i)} aria-label={`Show ${s.tab} slide`} aria-current={i === index} className={`h-2.5 overflow-hidden rounded-full bg-white/20 transition-all ${i === index ? "w-14" : "w-2.5 hover:bg-white/40"}`}>
+//                   {i === index && <span className="block h-full rounded-full" style={{ width: `${reduce ? 100 : progress}%`, background: c }} />}
+//                 </button>
+//               ))}
+//             </div>
+//             <div className="flex items-center gap-2">
+//               <span className="mr-2 font-mono text-xs text-slate-400">0{index + 1} / 0{SLIDES.length}</span>
+//               <button type="button" className={control} onClick={() => setStopped((v) => !v)} aria-label={stopped ? "Resume autoplay" : "Pause autoplay"}>
+//                 {stopped ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+//               </button>
+//               <button type="button" className={control} onClick={() => go(index - 1)} aria-label="Previous slide"><ChevronLeft className="h-4 w-4" /></button>
+//               <button type="button" className={control} onClick={() => go(index + 1)} aria-label="Next slide"><ChevronRight className="h-4 w-4" /></button>
+//             </div>
+//           </div>
+//         </div>
+
+//         {/* right: assembly card */}
+//         <div className="lg:col-span-5" style={{ perspective: 1100 }}>
+//           <AnimatePresence mode="wait" custom={direction}>
+//           <motion.div key={index} custom={direction} variants={cardMotion} initial="enter" animate="center" exit="exit" transition={{ duration: 0.4 }}>
+//           <motion.div
+//             animate={reduce ? undefined : { y: [0, -6, 0] }}
+//             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+//             onMouseMove={tilt}
+//             onMouseLeave={() => { rotateX.set(0); rotateY.set(0); }}
+//             style={{ rotateX, rotateY }}
+//             className="group relative overflow-hidden rounded-2xl p-[1.5px]"
+//           >
+//             {!reduce && (
+//               <motion.div
+//                 aria-hidden="true"
+//                 animate={{ rotate: 360 }}
+//                 transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+//                 className="pointer-events-none absolute -inset-[70%] opacity-40 group-hover:opacity-100"
+//                 style={{ backgroundImage: `conic-gradient(transparent 0deg, ${c} 70deg, transparent 140deg, ${BLEND[c]} 230deg, transparent 300deg)` }}
+//               />
+//             )}
+//             <div className="relative rounded-[15px] border bg-[#0D1220] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:p-8" style={{ borderColor: `${c}66` }}>
+//               <motion.div aria-hidden="true" style={{ background: spot }} className="pointer-events-none absolute inset-0 rounded-[15px] opacity-0 transition-opacity group-hover:opacity-100" />
+//               <div className="flex items-center justify-between border-b border-white/10 pb-4">
+//                 <span className="font-mono text-[11px] uppercase tracking-wider" style={{ color: c }}>GMMSPL // {slide.tab}</span>
+//                 <span className="flex h-10 w-10 items-center justify-center rounded-xl border" style={{ color: c, borderColor: `${c}73`, background: `${c}26` }}>
+//                   <Icon className="h-5 w-5" />
+//                 </span>
+//               </div>
+
+//               <div className="mt-6 rounded-xl border border-white/10 bg-[#070B14] p-5">
+//                 <Assembly color={c} index={index} reduce={reduce} />
+//                 <div className="mt-4 flex items-center justify-between">
+//                   <span className="font-mono text-xs uppercase tracking-widest text-slate-400">{slide.metric[1]}</span>
+//                   <motion.span animate={reduce ? undefined : { rotate: [0, 18, -12, 0], scale: [1, 1.2, 1] }} transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 1.5 }}>
+//                     <Sparkles className="h-4 w-4 text-[#FF6B00]" />
+//                   </motion.span>
+//                 </div>
+//                 <div className="mt-2 font-display text-4xl font-bold text-white">{slide.metric[0]}</div>
+//                 <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
+//                   <motion.div key={index} initial={{ width: 0 }} animate={{ width: `${fill}%` }} transition={{ duration: 1.1 }} className="relative h-full overflow-hidden rounded-full" style={{ background: `linear-gradient(90deg, ${c}, ${BLEND[c]})` }}>
+//                     {!reduce && <motion.span animate={{ x: ["-100%", "400%"] }} transition={{ duration: 2, repeat: Infinity, delay: 1.2 }} className="absolute inset-y-0 w-1/4 bg-white/40 blur-[2px]" />}
+//                   </motion.div>
+//                 </div>
+//                 <h2 className="mt-5 font-display text-lg font-bold text-white">{cardTitle}</h2>
+//                 <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{cardText}</p>
+//               </div>
+
+//               <div className="mt-5 grid grid-cols-3 gap-2.5">
+//                 {slide.stats.map(([value, label], i) => (
+//                   <motion.div key={label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + i * 0.09 }} whileHover={reduce ? undefined : { y: -3 }} className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 transition-colors hover:bg-white/[0.06]">
+//                     <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">{label}</div>
+//                     <div className="mt-1 font-display text-xs font-semibold text-white sm:text-sm">{value}</div>
+//                   </motion.div>
+//                 ))}
+//               </div>
+//             </div>
+//           </motion.div>
+//           </motion.div>
+//           </AnimatePresence>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
+
+
+
+//------------
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  motion,
-  AnimatePresence,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import {
-  Layers,
-  Cpu,
-  Workflow,
-  CheckCircle2,
-  ArrowUpRight,
-  Play,
-  Pause,
-  ChevronLeft,
-  ChevronRight,
-  Sparkles,
-} from "lucide-react";
+import { motion, AnimatePresence, animate, useMotionTemplate, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { ArrowUpRight, Building2, CheckCircle2, ChevronLeft, ChevronRight, Cpu, Layers, Pause, Play, Sparkles, Users, Workflow } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
 import ptcLogo from "@/assets/logo/ptc/ptc.png";
 import creoLogo from "@/assets/logo/ptc/creo.png";
 import windchillLogo from "@/assets/logo/ptc/windchill.png";
-import cimatronIcon from "@/assets/logo/common/cimatron icon without name.png";
-import cimatronFullLogo from "@/assets/logo/common/Cimatron_Logo.png";
+import codebeamerLogo from "@/assets/logo/ptc/codebeamer.png";
+import cimatronLogo from "@/assets/logo/common/Cimatron_Logo.png";
 
-/* -------------------------------------------------------------------------- */
-/*  SETTINGS                                                                  */
-/* -------------------------------------------------------------------------- */
-const SLIDE_MS = 6500; // time each slide stays on screen
+const SLIDE_SECONDS = 7;
+const CLOCK_SECONDS = 2; /* one working cycle of every machine */
 
-/** real pages (client-side navigation) vs. in-page / home anchors */
-const isRoute = (href = "") => href.startsWith("/") && !href.startsWith("/#");
-
-/** smooth-scroll to an in-page section; the target uses scroll-mt-* to clear the sticky navbar */
-const scrollToAnchor = (e, href, reduce) => {
-  if (!href.startsWith("#")) return;
-  const el = document.getElementById(href.slice(1));
-  if (!el) return; // let the browser handle it if the section is not on this page
-  e.preventDefault();
-  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-};
-
-/* -------------------------------------------------------------------------- */
-/*  THEMES                                                                    */
-/* -------------------------------------------------------------------------- */
-const SLIDE_THEMES = {
-  ptc: {
-    glow: "bg-emerald-500/15",
-    eyebrow: "text-emerald-400",
-    badge: "border-emerald-400/45 bg-emerald-500/15 text-emerald-300",
-    lockupBox:
-      "border-emerald-500/40 bg-[#0C1816]/90 shadow-[0_0_24px_rgba(16,185,129,0.14)] hover:shadow-[0_0_34px_rgba(16,185,129,0.32)]",
-    subLockupBox: "border-emerald-500/25 bg-[#0A1412]/80 hover:border-emerald-400/55",
-    check: "text-emerald-400",
-    secondaryBtn:
-      "hover:border-emerald-400/65 hover:bg-emerald-500/10 hover:text-emerald-300",
-    dotGradient: "from-emerald-400 to-teal-300",
-    navBtn:
-      "hover:border-emerald-400/65 hover:bg-emerald-500/10 hover:text-emerald-300",
-    card: "border-emerald-500/40 bg-gradient-to-b from-[#0F1F1C] to-[#0B0E17] hover:border-emerald-400/75",
-    cardGlow: "bg-emerald-500/15 group-hover:bg-emerald-500/25",
-    cardTag: "text-emerald-400",
-    cardIcon: "border-emerald-500/45 bg-emerald-500/15 text-emerald-400",
-    barGradient: "from-emerald-400 via-green-400 to-teal-300",
-    statHover: "group-hover:border-emerald-400/35 hover:bg-emerald-500/10",
-    titleGrad: "from-emerald-300 via-green-300 to-teal-200",
-    stroke: "#10B981",
-    spot: "rgba(16,185,129,0.16)",
-    conic:
-      "conic-gradient(from 0deg, transparent 0deg, #10B981 70deg, transparent 140deg, #2DD4BF 230deg, transparent 300deg)",
-    progress: "bg-gradient-to-r from-emerald-400 to-teal-300",
-  },
-  cimatron: {
-    glow: "bg-[#ED8B00]/15",
-    eyebrow: "text-[#ED8B00]",
-    badge: "border-[#ED8B00]/45 bg-[#ED8B00]/15 text-amber-300",
-    lockupBox:
-      "border-[#ED8B00]/40 bg-[#1A1105]/90 shadow-[0_0_24px_rgba(237,139,0,0.14)] hover:shadow-[0_0_34px_rgba(237,139,0,0.32)]",
-    subLockupBox: "border-[#ED8B00]/25 bg-[#150E06]/80 hover:border-[#ED8B00]/55",
-    check: "text-[#ED8B00]",
-    secondaryBtn:
-      "hover:border-[#ED8B00]/65 hover:bg-[#ED8B00]/10 hover:text-amber-300",
-    dotGradient: "from-[#ED8B00] to-[#FF9A2E]",
-    navBtn:
-      "hover:border-[#ED8B00]/65 hover:bg-[#ED8B00]/10 hover:text-amber-300",
-    card: "border-[#ED8B00]/40 bg-gradient-to-b from-[#1E1306] to-[#0B0E17] hover:border-[#ED8B00]/75",
-    cardGlow: "bg-[#ED8B00]/15 group-hover:bg-[#ED8B00]/25",
-    cardTag: "text-[#ED8B00]",
-    cardIcon: "border-[#ED8B00]/45 bg-[#ED8B00]/15 text-[#ED8B00]",
-    barGradient: "from-[#ED8B00] via-[#F59E0B] to-[#FFAD42]",
-    statHover: "group-hover:border-[#ED8B00]/35 hover:bg-[#ED8B00]/10",
-    titleGrad: "from-[#FBBF24] via-[#ED8B00] to-[#FF9A2E]",
-    stroke: "#ED8B00",
-    spot: "rgba(237,139,0,0.16)",
-    conic:
-      "conic-gradient(from 0deg, transparent 0deg, #ED8B00 70deg, transparent 140deg, #FF9A2E 230deg, transparent 300deg)",
-    progress: "bg-gradient-to-r from-[#ED8B00] to-[#FF9A2E]",
-  },
-  cyan: {
-    glow: "bg-[#00D2FF]/15",
-    eyebrow: "text-[#00D2FF]",
-    badge: "border-[#00D2FF]/35 bg-[#00D2FF]/10 text-[#00D2FF]",
-    lockupBox:
-      "border-[#00D2FF]/35 bg-[#0B1424]/90 shadow-[0_0_24px_rgba(0,210,255,0.12)] hover:shadow-[0_0_34px_rgba(0,210,255,0.3)]",
-    subLockupBox: "border-white/10 bg-[#0B1318]/80 hover:border-[#00D2FF]/45",
-    check: "text-[#00D2FF]",
-    secondaryBtn:
-      "hover:border-[#00D2FF]/60 hover:bg-[#00D2FF]/10 hover:text-[#00D2FF]",
-    dotGradient: "from-[#00D2FF] to-[#FF6B00]",
-    navBtn:
-      "hover:border-[#00D2FF]/60 hover:bg-[#00D2FF]/10 hover:text-[#00D2FF]",
-    card: "border-[#00D2FF]/35 bg-gradient-to-b from-[#111A2E] to-[#0B101D] hover:border-[#00D2FF]/70",
-    cardGlow: "bg-[#00D2FF]/15 group-hover:bg-[#00D2FF]/25",
-    cardTag: "text-[#00D2FF]",
-    cardIcon: "border-[#00D2FF]/40 bg-[#00D2FF]/15 text-[#00D2FF]",
-    barGradient: "from-[#00D2FF] via-cyan-300 to-[#FF6B00]",
-    statHover: "group-hover:border-[#00D2FF]/25 hover:bg-[#00D2FF]/10",
-    titleGrad: "from-[#00D2FF] via-cyan-300 to-[#FF9A4D]",
-    stroke: "#00D2FF",
-    spot: "rgba(0,210,255,0.16)",
-    conic:
-      "conic-gradient(from 0deg, transparent 0deg, #00D2FF 70deg, transparent 140deg, #FF6B00 230deg, transparent 300deg)",
-    progress: "bg-gradient-to-r from-[#00D2FF] to-[#FF6B00]",
-  },
-};
-
-/* -------------------------------------------------------------------------- */
-/*  SLIDES                                                                    */
-/* -------------------------------------------------------------------------- */
-const HERO_SLIDES = [
+const SLIDES = [
   {
-    id: "cad-plm",
-    theme: "ptc",
-    eyebrow: "// TOP-DOWN DESIGN & DIGITAL THREAD",
-    badge: "PTC Ecosystem",
-    title: "Engineer Complex Products Faster with Precision CAD & PLM",
-    subtitle:
-      "Consultative top-down design, concurrent engineering, and lifecycle governance powered by PTC Creo, Windchill, Mathcad, Arbortext, and Vuforia.",
-    primaryCta: "Book Technical Demo",
-    secondaryCta: "Explore PTC Suite",
-    secondaryHref: "#ptc-portfolio",
-    icon: Layers,
-    heroLogo: ptcLogo,
-    heroLogoAlt: "PTC Logo",
-    subLogos: [
-      { src: creoLogo, alt: "PTC Creo logo" },
-      { src: windchillLogo, alt: "PTC Windchill logo" },
-    ],
-    metricLabel: "Design Cycle Acceleration",
-    metricValue: "Up to 45%",
-    metricFill: 88,
-    highlights: [
-      "Top-down assembly & concurrent engineering workflows",
-      "Single-source BOM & revision control across teams",
-      "Technical documentation & AR shop-floor guidance",
-    ],
-    visualTag: "CREO + WINDCHILL // DIGITAL THREAD",
-    visualTitle: "Top-Down Assembly & BOM Sync",
-    visualDesc:
-      "Synchronize master skeleton models, engineering calculations, and controlled revisions without manual file handoffs.",
-    stats: [
-      { label: "Workflow Mode", value: "Top-Down" },
-      { label: "BOM Traceability", value: "End-to-End" },
-      { label: "Deployment", value: "On-Prem / Cloud" },
-    ],
+    tab: "GMMSPL", color: "#00D2FF", tag: "ISO certified · Since 2016",
+    title: "Your extended engineering arm for design, tooling and talent",
+    text: "We help Indian manufacturers design better products, build better tools and deploy the right talent.",
+    points: ["Product design: CAD, PLM and design automation", "Tool room: molds, dies, electrodes and NC programming", "Talent: recruitment, staffing and training"],
+    cta: "Talk to our team", link: ["Explore our solutions", "#solutions-bento"],
+    metric: ["1200+", "customers served"],
+    stats: [["350+", "Live installations"], ["10+", "Years in operation"], ["5", "States: MH, GJ, MP, KA, AP"]],
   },
   {
-    id: "tooling-cam",
-    theme: "cimatron",
-    eyebrow: "// MOLD, PRESS TOOL & CNC MACHINING",
-    badge: "Cimatron Tooling & CAM",
-    title: "From Part Geometry to Production Tooling Without Bottlenecks",
-    subtitle:
-      "Purpose-built Cimatron workflows for mold design, progressive/transfer press tools, electrodes, and multi-axis CAM machining.",
-    primaryCta: "Request Tooling Audit",
-    secondaryCta: "View Cimatron CAM & Mold",
-    secondaryHref: "#cimatron-portfolio",
-    icon: Cpu,
-    heroLogo: cimatronFullLogo,
-    heroLogoAlt: "Cimatron Logo",
-    iconSymbol: {
-      src: cimatronIcon,
-      alt: "Cimatron icon",
-      label: "Mold · Press Tool · CAM",
-    },
-    metricLabel: "Tooling Readiness",
-    metricValue: "2.5x–5-Axis",
-    metricFill: 92,
-    highlights: [
-      "Automated parting lines, cooling layouts & mold bases",
-      "Strip layout, die design & EDM electrode automation",
-      "Collision-checked toolpaths for high-speed machining",
-    ],
-    visualTag: "CIMATRON // MOLD, DIE & CAM",
-    visualTitle: "Tooling & Machining Pipeline",
-    visualDesc:
-      "Bridge design-to-manufacturing gaps with dedicated mold, press tool, electrode, and high-speed NC programming.",
-    stats: [
-      { label: "Tooling Scope", value: "Mold & Die" },
-      { label: "Electrode Flow", value: "Automated" },
-      { label: "Machining", value: "2.5x to 5x" },
-    ],
+    tab: "PTC", color: "#40AA1D", tag: "PTC digital thread",
+    title: "Connect product, software and service in one thread",
+    text: "CAD, PLM, ALM and SLM with PTC Creo, Windchill, Mathcad, Arbortext and Codebeamer.",
+    logos: [["PTC", ptcLogo], ["Creo", creoLogo], ["Windchill", windchillLogo], ["Codebeamer", codebeamerLogo]],
+    points: ["One source of truth for every design and BOM", "Requirements to release, fully traceable", "Field teams see the latest product data"],
+    cta: "Book a technical demo", link: ["Explore PTC suite", "#ptc-portfolio"],
+    metric: ["Up to 30%", "faster product launches"],
+    stats: [["PLM", "Product lifecycle"], ["ALM", "Software lifecycle"], ["SLM", "Service lifecycle"]],
   },
   {
-    id: "cad-automation",
-    theme: "cyan",
-    eyebrow: "// CAD AUTOMATION & COMMAND CUSTOMIZATION",
-    badge: "CAD Automation",
-    title: "Eliminate Repetition. Automate CAD Models & Drawings",
-    subtitle:
-      "Rule-driven models, drawings and one-click custom commands across all the CAD software we offer, with our deepest expertise in PTC Creo and Cimatron.",
-    primaryCta: "Request a Free Demo",
-    secondaryCta: "Explore Automation",
-    secondaryHref: "/service/EngineeringAutomationPage",
-    icon: Workflow,
-    heroLogo: ptcLogo,
-    heroLogoAlt: "PTC Logo",
-    subLogos: [{ src: cimatronFullLogo, alt: "Cimatron Logo" }],
-    metricLabel: "Time Saved in 3D Model Generation",
-    metricValue: "Up to 90%",
-    metricFill: 90,
-    highlights: [
-      "Auto-generate 3D models, assemblies & drawings per customer order",
-      "Custom commands such as drawing setup, tubing, point extraction and bus bar",
-      "Automation for every CAD platform we offer, mainly PTC Creo & Cimatron",
-    ],
-    visualTag: "CREO + CIMATRON // CAD AUTOMATION",
-    visualTitle: "Rule-Driven Models & One-Click Commands",
-    visualDesc:
-      "Capture engineering know-how as reusable logic so every variant is generated, not re-designed.",
-    stats: [
-      { label: "Main Platforms", value: "Creo · Cimatron" },
-      { label: "Drawings", value: "Up to 70% faster" },
-      { label: "Productivity", value: "2x – 5x" },
-    ],
+    tab: "Cimatron", color: "#ED8B00", tag: "Tool room transformation",
+    title: "From design to first-time-right tooling",
+    text: "Unified Cimatron workflows for molds, press tools, electrodes and NC programming.",
+    logos: [["Cimatron", cimatronLogo]],
+    points: ["Auto core, cavity, sliders and cooling", "Forming CAE, springback compensation and strip layout", "Collision checks before steel is cut"],
+    cta: "Request a tooling audit", link: ["View Cimatron", "#cimatron-portfolio"],
+    metric: ["Up to 50%", "faster mold design"],
+    stats: [["Up to 60%", "Faster die design"], ["Up to 80%", "Less electrode design time"], ["2.5–5", "Axis machining"]],
+  },
+  {
+    tab: "Automation", color: "#00D2FF", tag: "CAD automation and customization",
+    title: "Turn hours of design work into minutes",
+    text: "Automation for all CAD applications, built for your parts, drawings and standards.",
+    points: ["Custom drafting, modelling, BOM and symbol templates", "Repetitive design tasks scripted", "Role-based training on your live projects"],
+    cta: "Request a free demo", link: ["Explore automation", "/service/EngineeringAutomationPage"],
+    metric: ["Up to 70%", "less design and drafting time"],
+    stats: [["Up to 40%", "Faster design cycles"], ["Up to 50%", "More RFPs handled"], ["5", "Step delivery method"]],
+  },
+  {
+    tab: "Talent", color: "#FF6B00", tag: "Talent and capability building",
+    title: "The right engineers, productive from day one",
+    text: "Engineers trained on your tools, ready for contract, project or full-time roles.",
+    points: ["Recruitment and staffing", "Expert-led CAD, CAM, CAE and PLM training", "Job-ready engineering graduates"],
+    cta: "Discuss your hiring", link: ["Explore talent services", "/service/TalentAcquisition"],
+    metric: ["300+", "engineers placed last year"],
+    stats: [["100+", "Freshers trained last year"], ["Day 1", "Productivity on your tools"], ["4", "Talent services"]],
   },
 ];
 
-/* -------------------------------------------------------------------------- */
-/*  SLIDE TRANSITION VARIANTS (direction aware)                               */
-/* -------------------------------------------------------------------------- */
-const textVariants = {
+/* card details, in the same order as SLIDES: [icon, (unused), bar %, heading, description] */
+const CARDS = [
+  [Building2, 0, 100, "We engineer outcomes, not just software", "We study your products and process first, then engineer the solution around them."],
+  [Layers, 0, 30, "Nothing re-keyed between teams", "PLM creates, ALM connects and SLM learns."],
+  [Cpu, 1, 50, "Quote to NC on one platform", "One data model across design, electrode and machining."],
+  [Workflow, 2, 70, "Our 5-step method", "Study, standardise, automate, enable and sustain."],
+  [Users, 2, 100, "Scale your team up or down", "Recruitment, staffing, training and fresher placement."],
+];
+
+/* gradient partners for each accent colour */
+const BLEND = { "#00D2FF": "#FF6B00", "#40AA1D": "#2DD4BF", "#ED8B00": "#FF9A2E", "#FF6B00": "#FBBF24" };
+
+/* ------------------------------------------------------------------ */
+/*  FIVE MACHINES, one per slide                                       */
+/*    0 Robot arm · 1 Digital thread · 2 Injection mold ·             */
+/*    3 CAD automation · 4 Engineer workstation                       */
+/*                                                                     */
+/*  Each machine has five parts, listed top-most first, base last.     */
+/*  The base is built first and the top part lands last.               */
+/*    at   = joint position when assembled (for the lock-in pulse)     */
+/*    from = offset the part flies in from                             */
+/* ------------------------------------------------------------------ */
+
+const mix = (a, b, t) => {
+  const p = (h, i) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+  return "#" + [0, 1, 2].map((i) => Math.round(p(b, i) + (p(a, i) - p(b, i)) * t).toString(16).padStart(2, "0")).join("");
+};
+const bolts = (pts, color) => pts.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.2" fill={color} stroke="none" />);
+const hatch = "url(#asm-hatch)";
+const haz = "url(#asm-haz)";
+const TAU = Math.PI * 2;
+const DEG = 180 / Math.PI;
+const rot = (d, x, y) => `rotate(${d.toFixed(2)} ${x} ${y})`;
+
+/* A <g> whose transform follows the shared clock.
+   ck.w   loops 0 → 1 every CLOCK_SECONDS
+   ck.run eases 0 → 1 once the machine is built, so every motion starts from the assembled pose */
+function Tf({ ck, fn, children }) {
+  const ref = useRef(null);
+  const v = useTransform([ck.w, ck.run], ([w, r]) => fn(w, r));
+  useLayoutEffect(() => { if (ref.current) ref.current.setAttribute("transform", v.get()); }, [v]);
+  useMotionValueEvent(v, "change", (val) => { if (ref.current) ref.current.setAttribute("transform", val); });
+  return <g ref={ref}>{children}</g>;
+}
+
+/* working motions */
+const robotAng = (w, r) => [14 * r * Math.sin(TAU * w), 20 * r * Math.sin(TAU * w + 1.2), 26 * r * Math.sin(TAU * w + 2.4)];
+const robotPose = {
+  upper: (w, r) => rot(robotAng(w, r)[0], 300, 500),
+  fore: (w, r) => { const [a, b] = robotAng(w, r); return `${rot(a, 300, 500)} ${rot(b, 230, 290)}`; },
+  wrist: (w, r) => { const [a, b, g] = robotAng(w, r); return `${rot(a, 300, 500)} ${rot(b, 230, 290)} ${rot(g, 400, 170)}`; },
+};
+const jaw = (dir) => (w, r) => `translate(${(dir * 7 * r * (0.5 + 0.5 * Math.sin(TAU * 2 * w))).toFixed(2)} 0)`;
+
+const sc = (cx, cy, sx, sy = sx) => `translate(${cx} ${cy}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(${-cx} ${-cy})`;
+const fade = (w, r) => r * (1 - smooth(0.93, 1, w));
+
+/* ---------- 1. ROBOT ARM ---------- */
+const ROBOT = {
+  code: "RA-01", name: "Robot arm", viewBox: "120 -10 640 690", ground: [120, 760, 646],
+  parts: [
+    {
+      at: [473, 183], from: [230, -50],
+      draw: ({ f, s, hub, ck }) => (
+        <Tf ck={ck} fn={robotPose.wrist}>
+        <g transform="translate(473 183) rotate(100)">
+          <Tf ck={ck} fn={jaw(-1)}><polygon points="-30,-50 -30,-112 -10,-112 -10,-84 -16,-84 -16,-50" fill={f} /></Tf>
+          <Tf ck={ck} fn={jaw(1)}><polygon points="30,-50 30,-112 10,-112 10,-84 16,-84 16,-50" fill={f} /></Tf>
+          <rect x="-30" y="-52" width="60" height="52" rx="3" fill={f} />
+          <rect x="-30" y="-52" width="60" height="52" rx="3" fill={hatch} stroke="none" />
+          <rect x="-18" y="-30" width="36" height="14" fill={haz} stroke="none" />
+          {bolts([[-21, -42], [21, -42], [-21, -8], [21, -8]], s)}
+        </g>
+        </Tf>
+      ),
+    },
+    {
+      at: [400, 170], from: [160, -190],
+      draw: ({ f, s, hub, ck }) => (
+        <Tf ck={ck} fn={robotPose.wrist}>
+        <g transform="translate(400 170) rotate(100)">
+          <rect x="-24" y="-64" width="48" height="64" rx="4" fill={f} />
+          <rect x="-24" y="-64" width="48" height="64" rx="4" fill={hatch} stroke="none" />
+          <rect x="-30" y="-74" width="60" height="10" fill={hub} />
+          <circle r="30" fill={hub} />
+          <circle r="11" fill={f} />
+          {bolts([[-18, -48], [18, -48]], s)}
+        </g>
+        </Tf>
+      ),
+    },
+    {
+      at: [230, 290], from: [-40, -210],
+      draw: ({ f, s, hub, ck }) => (
+        <Tf ck={ck} fn={robotPose.fore}>
+        <g transform="translate(230 290) rotate(54.8)">
+          <polygon points="-34,0 34,0 24,-208 -24,-208" fill={f} />
+          <polygon points="-34,0 -12,0 -8,-208 -24,-208" fill={hatch} stroke="none" />
+          <rect x="-26" y="-130" width="52" height="24" fill={haz} stroke="none" />
+          <rect x="-30" y="-216" width="60" height="12" fill={hub} />
+          <circle r="30" fill={hub} />
+          <circle r="10" fill={f} />
+          {bolts([[-14, -190], [14, -190]], s)}
+        </g>
+        </Tf>
+      ),
+    },
+    {
+      at: [300, 500], from: [-210, 40],
+      draw: ({ f, s, hub, ck }) => (
+        <Tf ck={ck} fn={robotPose.upper}>
+        <g transform="translate(300 500) rotate(-18.5)">
+          <polygon points="-40,0 40,0 30,-221 -30,-221" fill={f} />
+          <polygon points="-40,0 -14,0 -10,-221 -30,-221" fill={hatch} stroke="none" />
+          <rect x="-32" y="-150" width="64" height="26" fill={haz} stroke="none" />
+          <circle r="44" fill={hub} />
+          <circle r="16" fill={f} />
+          <circle cy="-221" r="38" fill={hub} />
+          <circle cy="-221" r="13" fill={f} />
+        </g>
+        </Tf>
+      ),
+    },
+    {
+      at: [300, 570], from: [0, 150],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <rect x="170" y="604" width="260" height="34" rx="3" fill={f} />
+          <rect x="225" y="520" width="150" height="84" rx="5" fill={f} />
+          <rect x="225" y="520" width="60" height="84" rx="5" fill={hatch} stroke="none" />
+          <rect x="300" y="548" width="60" height="22" fill={haz} stroke="none" />
+          <circle cx="300" cy="500" r="56" fill={hub} />
+          <circle cx="300" cy="500" r="22" fill={f} />
+          {bolts([[190, 621], [410, 621], [243, 590], [357, 590]], s)}
+        </g>
+      ),
+    },
+  ],
+};
+
+/* ---------- 1. PTC DIGITAL THREAD: PLM · ALM · SLM ---------- */
+const NODES = [[160, 250], [300, 250], [440, 250]];
+const threadPose = {
+  hubPulse: (w, r) => sc(300, 130, 1 + 0.07 * r * Math.sin(TAU * 2 * w)),
+  packet: (n, back) => (w, r) => {
+    const p = (w * 2 + n / 3 + (back ? 0.5 : 0)) % 1, q = back ? 1 - p : p;
+    const [nx, ny] = NODES[n];
+    return `translate(${(300 + (nx - 300) * q).toFixed(2)} ${(130 + (ny - 130) * q).toFixed(2)}) scale(${r.toFixed(3)})`;
+  },
+  cube: (w, r) => sc(160, 293, Math.cos(TAU * w * r), 1),
+  brL: (w, r) => `translate(${(-4 * r * Math.sin(TAU * 2 * w)).toFixed(2)} 0)`,
+  brR: (w, r) => `translate(${(4 * r * Math.sin(TAU * 2 * w)).toFixed(2)} 0)`,
+  gear: (w, r) => rot(360 * w * r, 440, 293),
+};
+const nodeBox = (x, label, f, s) => (
+  <g>
+    <rect x={x} y="250" width="100" height="120" rx="6" fill={f} />
+    <rect x={x} y="250" width="34" height="120" rx="6" fill={hatch} stroke="none" />
+    <rect x={x + 14} y="262" width="72" height="62" rx="4" fill="#070B14" stroke="none" />
+    <rect x={x + 10} y="338" width="80" height="22" rx="4" fill="#070B14" stroke="none" />
+    <text x={x + 50} y="354" textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="15" fontWeight="700" fill={s} stroke="none">{label}</text>
+  </g>
+);
+
+const THREAD = {
+  code: "DT-02", name: "Digital thread", viewBox: "50 70 500 350", ground: null,
+  parts: [
+    { /* thread: hub, spokes and data packets */
+      at: [300, 130], from: [0, -200],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          {NODES.map(([nx, ny], n) => (
+            <line key={n} x1="300" y1="130" x2={nx} y2={ny} strokeWidth="2.5" strokeDasharray="5 7" />
+          ))}
+          <Tf ck={ck} fn={threadPose.hubPulse}>
+            <circle cx="300" cy="130" r="34" fill={hub} />
+            <circle cx="300" cy="130" r="20" fill={f} />
+            <circle cx="300" cy="130" r="7" fill={s} stroke="none" />
+          </Tf>
+          {NODES.map((_, n) => [false, true].map((back) => (
+            <Tf key={`${n}${back}`} ck={ck} fn={threadPose.packet(n, back)}>
+              <circle r="6" fill={s} stroke="none" />
+            </Tf>
+          )))}
+        </g>
+      ),
+    },
+    { /* SLM: service, gear icon */
+      at: [440, 250], from: [220, -90],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          {nodeBox(390, "SLM", f, s)}
+          <Tf ck={ck} fn={threadPose.gear}>
+            <circle cx="440" cy="293" r="15" fill="none" strokeWidth="7" strokeDasharray="5.5 3.92" />
+            <circle cx="440" cy="293" r="9" fill={f} />
+            <circle cx="440" cy="293" r="3.5" fill={hub} stroke="none" />
+          </Tf>
+        </g>
+      ),
+    },
+    { /* ALM: software, code brackets */
+      at: [300, 250], from: [0, -190],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          {nodeBox(250, "ALM", f, s)}
+          <Tf ck={ck} fn={threadPose.brL}><path d="M288 281 l-14 12 l14 12" fill="none" strokeWidth="4" /></Tf>
+          <Tf ck={ck} fn={threadPose.brR}><path d="M312 281 l14 12 l-14 12" fill="none" strokeWidth="4" /></Tf>
+          <path d="M306 277 l-12 32" fill="none" strokeWidth="3" />
+        </g>
+      ),
+    },
+    { /* PLM: product, spinning part */
+      at: [160, 250], from: [-220, -90],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          {nodeBox(110, "PLM", f, s)}
+          <Tf ck={ck} fn={threadPose.cube}>
+            <polygon points="160,271 179,282 179,304 160,315 141,304 141,282" fill={f} strokeWidth="3" />
+            <path d="M160 293 L160 315 M160 293 L141 282 M160 293 L179 282" fill="none" strokeWidth="2" />
+          </Tf>
+        </g>
+      ),
+    },
+    { /* base rail */
+      at: [300, 370], from: [0, 150],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <rect x="90" y="370" width="420" height="26" rx="4" fill={f} />
+          <rect x="90" y="370" width="120" height="26" rx="4" fill={hatch} stroke="none" />
+          <rect x="240" y="378" width="120" height="10" fill={haz} stroke="none" />
+          {bolts([[104, 383], [496, 383]], s)}
+        </g>
+      ),
+    },
+  ],
+};
+
+/* ---------- 2. CIMATRON: INJECTION MOLD, opens, ejects the part, closes ---------- */
+const moldOpen = (w, r) => r * (smooth(0.15, 0.4, w) - smooth(0.72, 0.95, w));
+const moldEject = (w, r) => (w < 0.8 ? 24 * r * smooth(0.42, 0.5, w) : 0);
+const moldPose = {
+  slide: (w, r) => `translate(${(-80 * moldOpen(w, r)).toFixed(2)} 0)`,
+  stripper: (w, r) => `translate(${moldEject(w, r).toFixed(2)} 0)`,
+  part: (w, r) => {
+    const x = -80 * moldOpen(w, r) + moldEject(w, r);
+    const dy = w < 0.8 ? 70 * r * smooth(0.52, 0.66, w) : 0;
+    const k = 1 - r * (smooth(0.6, 0.68, w) - smooth(0.9, 1, w));
+    return `translate(${x.toFixed(2)} ${dy.toFixed(2)}) ${sc(333, 270, k)}`;
+  },
+};
+
+const MOLD = {
+  code: "TL-03", name: "Injection mold", viewBox: "50 110 500 320", ground: null,
+  parts: [
+    { /* moulded part */
+      at: [333, 270], from: [0, -200],
+      draw: ({ f, s, hub, ck }) => (
+        <Tf ck={ck} fn={moldPose.part}>
+          <path d="M312 234 h42 v72 h-42 z M322 246 h24 v48 h-24 z" fillRule="evenodd" fill={s} fillOpacity="0.55" />
+        </Tf>
+      ),
+    },
+    { /* core and stripper plate */
+      at: [327, 270], from: [-230, 0],
+      draw: ({ f, s, hub, ck }) => (
+        <Tf ck={ck} fn={moldPose.slide}>
+          <rect x="310" y="244" width="36" height="52" rx="2" fill={f} />
+          <rect x="310" y="244" width="12" height="52" fill={hatch} stroke="none" />
+          <Tf ck={ck} fn={moldPose.stripper}><rect x="306" y="232" width="8" height="76" fill={hub} /></Tf>
+        </Tf>
+      ),
+    },
+    { /* moving half */
+      at: [250, 270], from: [-240, 20],
+      draw: ({ f, s, hub, ck }) => (
+        <Tf ck={ck} fn={moldPose.slide}>
+          <rect x="190" y="160" width="120" height="220" rx="4" fill={f} />
+          <rect x="190" y="160" width="40" height="220" rx="4" fill={hatch} stroke="none" />
+          <rect x="210" y="332" width="80" height="14" fill={haz} stroke="none" />
+          {bolts([[205, 175], [295, 175], [205, 365], [295, 365]], s)}
+        </Tf>
+      ),
+    },
+    { /* fixed half with cavity and sprue */
+      at: [375, 270], from: [220, 40],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <rect x="310" y="160" width="130" height="220" rx="4" fill={f} />
+          <rect x="400" y="160" width="40" height="220" rx="4" fill={hatch} stroke="none" />
+          <rect x="310" y="232" width="46" height="76" fill={hub} />
+          <rect x="356" y="262" width="84" height="16" fill={hub} />
+          <rect x="440" y="254" width="36" height="32" rx="3" fill={f} />
+          <rect x="440" y="254" width="12" height="32" fill={haz} stroke="none" />
+          {bolts([[325, 175], [425, 175], [325, 365], [425, 365]], s)}
+        </g>
+      ),
+    },
+    { /* machine bed */
+      at: [300, 380], from: [0, 150],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <rect x="70" y="380" width="460" height="26" rx="3" fill={f} />
+          <rect x="70" y="380" width="120" height="26" rx="3" fill={hatch} stroke="none" />
+          <rect x="70" y="372" width="460" height="8" fill={hub} />
+          {bolts([[90, 393], [510, 393]], s)}
+        </g>
+      ),
+    },
+  ],
+};
+
+/* ---------- 3. CAD AUTOMATION: script → engine → finished drawing ---------- */
+const codeW = [100, 70, 120, 60, 90];
+const bomW = [110, 86, 100];
+const autoPose = {
+  hand: (w, r) => rot(720 * w * r, 310, 150),
+  gearA: (w, r) => rot(360 * w * r, 292, 300),
+  gearB: (w, r) => rot(-360 * w * r + 18, 338, 300),
+  code: (i) => (w, r) => sc(84, 0, fade(w, r) * smooth(0.05 + i * 0.15, 0.2 + i * 0.15, w), 1),
+  outline: (w, r) => sc(445, 239, fade(w, r) * smooth(0.05, 0.25, w)),
+  hole: (w, r) => sc(445, 239, fade(w, r) * smooth(0.2, 0.35, w)),
+  dimH: (w, r) => sc(410, 0, fade(w, r) * smooth(0.3, 0.45, w), 1),
+  dimV: (w, r) => sc(0, 214, 1, fade(w, r) * smooth(0.4, 0.55, w)),
+  bom: (i) => (w, r) => sc(410, 0, fade(w, r) * smooth(0.5 + i * 0.12, 0.62 + i * 0.12, w), 1),
+  pk: (x0) => (w, r) => `translate(${(x0 + 26 * ((w * 3) % 1)).toFixed(2)} 355) scale(${r.toFixed(3)})`,
+};
+
+const AUTOMATION = {
+  code: "AU-04", name: "CAD automation", viewBox: "40 90 520 340", ground: null,
+  parts: [
+    { /* stopwatch: hours into minutes */
+      at: [310, 150], from: [0, -200],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <rect x="302" y="108" width="16" height="9" rx="2" fill={hub} />
+          <circle cx="310" cy="150" r="34" fill={hub} />
+          <circle cx="310" cy="150" r="28" fill="none" strokeWidth="5" strokeDasharray="2 12.66" />
+          <circle cx="310" cy="150" r="21" fill={f} />
+          <Tf ck={ck} fn={autoPose.hand}><line x1="310" y1="150" x2="310" y2="131" strokeWidth="4" /></Tf>
+          <circle cx="310" cy="150" r="4" fill={s} stroke="none" />
+        </g>
+      ),
+    },
+    { /* drawing sheet that draws itself */
+      at: [465, 285], from: [230, -120],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <rect x="390" y="190" width="150" height="190" rx="4" fill={f} />
+          <rect x="396" y="196" width="138" height="178" fill="#070B14" stroke="none" />
+          <Tf ck={ck} fn={autoPose.outline}><rect x="410" y="214" width="70" height="50" rx="2" fill="none" strokeWidth="2.5" /></Tf>
+          <Tf ck={ck} fn={autoPose.hole}><circle cx="445" cy="239" r="10" fill="none" strokeWidth="2.5" /></Tf>
+          <Tf ck={ck} fn={autoPose.dimH}><line x1="410" y1="282" x2="480" y2="282" strokeWidth="2.5" /></Tf>
+          <Tf ck={ck} fn={autoPose.dimV}><line x1="500" y1="214" x2="500" y2="264" strokeWidth="2.5" /></Tf>
+          {bomW.map((bw, i) => (
+            <Tf key={i} ck={ck} fn={autoPose.bom(i)}><rect x="410" y={300 + i * 18} width={bw} height="8" rx="4" fill={s} stroke="none" /></Tf>
+          ))}
+        </g>
+      ),
+    },
+    { /* automation engine: meshing gears and belts */
+      at: [310, 330], from: [-120, -190],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <line x1="230" y1="355" x2="268" y2="355" strokeWidth="2.5" strokeDasharray="4 6" />
+          <line x1="352" y1="355" x2="390" y2="355" strokeWidth="2.5" strokeDasharray="4 6" />
+          <rect x="268" y="330" width="84" height="50" rx="4" fill={f} />
+          <rect x="268" y="330" width="28" height="50" rx="4" fill={hatch} stroke="none" />
+          <rect x="280" y="346" width="60" height="10" fill={haz} stroke="none" />
+          <Tf ck={ck} fn={autoPose.gearA}>
+            <circle cx="292" cy="300" r="17" fill="none" strokeWidth="7" strokeDasharray="6 4.68" />
+            <circle cx="292" cy="300" r="12" fill={f} />
+            <circle cx="292" cy="300" r="4" fill={hub} stroke="none" />
+          </Tf>
+          <Tf ck={ck} fn={autoPose.gearB}>
+            <circle cx="338" cy="300" r="17" fill="none" strokeWidth="7" strokeDasharray="6 4.68" />
+            <circle cx="338" cy="300" r="12" fill={f} />
+            <circle cx="338" cy="300" r="4" fill={hub} stroke="none" />
+          </Tf>
+          <Tf ck={ck} fn={autoPose.pk(232)}><rect x="-4" y="-4" width="8" height="8" fill={s} stroke="none" /></Tf>
+          <Tf ck={ck} fn={autoPose.pk(354)}><rect x="-4" y="-4" width="8" height="8" fill={s} stroke="none" /></Tf>
+        </g>
+      ),
+    },
+    { /* script window that types itself */
+      at: [150, 285], from: [-230, -100],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <rect x="70" y="190" width="160" height="190" rx="6" fill={f} />
+          <rect x="76" y="216" width="148" height="158" fill="#070B14" stroke="none" />
+          <rect x="70" y="190" width="160" height="22" rx="6" fill={hub} />
+          {[82, 94, 106].map((cx) => <circle key={cx} cx={cx} cy="201" r="3" fill={s} stroke="none" />)}
+          {codeW.map((cw, i) => (
+            <Tf key={i} ck={ck} fn={autoPose.code(i)}><rect x="84" y={228 + i * 24} width={cw} height="8" rx="4" fill={s} stroke="none" /></Tf>
+          ))}
+        </g>
+      ),
+    },
+    { /* base */
+      at: [300, 380], from: [0, 150],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <rect x="60" y="380" width="480" height="26" rx="3" fill={f} />
+          <rect x="60" y="380" width="140" height="26" rx="3" fill={hatch} stroke="none" />
+          <rect x="230" y="388" width="140" height="10" fill={haz} stroke="none" />
+          {bolts([[76, 393], [524, 393]], s)}
+        </g>
+      ),
+    },
+  ],
+};
+
+/* ---------- 4. ENGINEER WORKSTATION (Talent slide) ---------- */
+const chipPos = [[380, 192], [406, 192], [380, 216], [406, 216]];
+const wsPose = {
+  gear: (w, r) => rot(360 * w * r, 334, 214),
+  chip: (i) => (w, r) => {
+    const [x, y] = chipPos[i];
+    const sc = r * smooth(0.12 + i * 0.14, 0.26 + i * 0.14, w) * (1 - smooth(0.9, 1, w));
+    return `translate(${x} ${y}) scale(${sc.toFixed(3)}) translate(${-x} ${-y})`;
+  },
+  bar: (w, r) => `translate(306 0) scale(${(r * smooth(0.05, 0.85, w) * (1 - smooth(0.93, 1, w))).toFixed(3)} 1) translate(-306 0)`,
+  type: (w, r) => rot(3 * r * Math.sin(TAU * 6 * w), 150, 314),
+  nod: (w, r) => rot(2.5 * r * Math.sin(TAU * 2 * w), 108, 252),
+};
+
+const WORKSTATION = {
+  code: "TA-05", name: "Engineer workstation", viewBox: "40 100 460 350", ground: [40, 500, 430],
+  parts: [
+    { /* screen content: CAD part, skill chips, progress bar */
+      at: [365, 220], from: [0, -150],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <Tf ck={ck} fn={wsPose.gear}>
+            <circle cx="334" cy="214" r="24" fill="none" strokeWidth="8" strokeDasharray="9 6.08" />
+            <circle cx="334" cy="214" r="17" fill={f} />
+            <circle cx="334" cy="214" r="6" fill={hub} />
+          </Tf>
+          {chipPos.map(([x, y], i) => (
+            <Tf key={i} ck={ck} fn={wsPose.chip(i)}>
+              <rect x={x - 10} y={y - 10} width="20" height="20" rx="4" fill={f} />
+              <path d={`M${x - 5} ${y} l4 4 l7 -8`} fill="none" strokeWidth="2.5" />
+            </Tf>
+          ))}
+          <rect x="306" y="252" width="118" height="8" rx="4" fill="rgba(255,255,255,0.12)" strokeWidth="1.5" />
+          <Tf ck={ck} fn={wsPose.bar}>
+            <rect x="306" y="252" width="118" height="8" rx="4" fill={s} stroke="none" />
+          </Tf>
+        </g>
+      ),
+    },
+    { /* monitor and keyboard */
+      at: [365, 290], from: [200, -100],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <rect x="358" y="270" width="14" height="30" fill={f} />
+          <rect x="332" y="292" width="66" height="8" rx="3" fill={hub} />
+          <rect x="240" y="290" width="76" height="10" rx="3" fill={f} />
+          <rect x="290" y="170" width="150" height="104" rx="6" fill={f} />
+          <rect x="290" y="170" width="40" height="104" rx="6" fill={hatch} stroke="none" />
+          <rect x="298" y="178" width="134" height="88" rx="2" fill={hub} />
+        </g>
+      ),
+    },
+    { /* engineer with hard hat, vest and typing arm */
+      at: [110, 300], from: [-200, -60],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <rect x="80" y="262" width="46" height="80" rx="12" fill={f} />
+          <rect x="80" y="262" width="16" height="80" rx="8" fill={hatch} stroke="none" />
+          <rect x="80" y="300" width="46" height="12" fill={haz} stroke="none" />
+          <rect x="100" y="326" width="92" height="16" rx="6" fill={f} />
+          <rect x="178" y="338" width="12" height="74" rx="5" fill={f} />
+          <rect x="168" y="408" width="32" height="10" rx="4" fill={hub} />
+          <rect x="100" y="250" width="16" height="14" fill={f} />
+          <Tf ck={ck} fn={wsPose.nod}>
+            <circle cx="108" cy="232" r="22" fill={f} />
+            <circle cx="120" cy="234" r="2.5" fill={s} stroke="none" />
+            <path d="M82 228 A26 26 0 0 1 134 228 Z" fill={f} />
+            <rect x="104" y="204" width="8" height="22" fill={haz} stroke="none" />
+            <rect x="76" y="226" width="64" height="7" rx="3" fill={hub} />
+          </Tf>
+          <path d="M112 280 L150 314" fill="none" strokeWidth="15" />
+          <path d="M112 280 L150 314" fill="none" stroke={f} strokeWidth="9" />
+          <Tf ck={ck} fn={wsPose.type}>
+            <path d="M150 314 L258 298" fill="none" strokeWidth="14" />
+            <path d="M150 314 L258 298" fill="none" stroke={f} strokeWidth="8" />
+          </Tf>
+        </g>
+      ),
+    },
+    { /* chair */
+      at: [110, 380], from: [-180, 100],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <rect x="62" y="240" width="14" height="112" rx="6" fill={f} />
+          <rect x="62" y="240" width="14" height="40" rx="6" fill={haz} stroke="none" />
+          <rect x="70" y="340" width="96" height="12" rx="5" fill={f} />
+          <rect x="112" y="352" width="10" height="50" fill={hub} />
+          <rect x="70" y="402" width="94" height="8" rx="3" fill={f} />
+          <circle cx="80" cy="420" r="8" fill={hub} />
+          <circle cx="154" cy="420" r="8" fill={hub} />
+        </g>
+      ),
+    },
+    { /* desk */
+      at: [300, 330], from: [0, 160],
+      draw: ({ f, s, hub, ck }) => (
+        <g>
+          <rect x="170" y="300" width="300" height="14" rx="2" fill={f} />
+          <rect x="170" y="300" width="100" height="14" rx="2" fill={hatch} stroke="none" />
+          <rect x="206" y="314" width="12" height="116" fill={f} />
+          <rect x="390" y="314" width="74" height="116" fill={f} />
+          <rect x="390" y="314" width="26" height="116" fill={hatch} stroke="none" />
+          <rect x="402" y="346" width="50" height="14" fill={haz} stroke="none" />
+          {bolts([[428, 384], [452, 384]], s)}
+        </g>
+      ),
+    },
+  ],
+};
+
+const MACHINES = [ROBOT, THREAD, MOLD, AUTOMATION, WORKSTATION];
+
+const N = 5;
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const smooth = (a, b, x) => {
+  const t = clamp01((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
+
+/*  One clock t runs 0 → 1 every SLIDE_SECONDS, on its own, no scroll.
+    0.04–0.46  parts fly in and lock together, base first
+    0.46–0.56  machine starts up: rotors spin, arm swings, piston fires...
+    0.56–0.95  machine keeps working
+    0.96–1     parts fade, loop restarts                               */
+function MachinePart({ part, i, t, c, ck }) {
+  const k = N - 1 - i;
+  const aS = 0.04 + k * 0.07, aE = aS + 0.14;
+
+  const x = useTransform(t, (v) => (1 - smooth(aS, aE, v)) * part.from[0]);
+  const y = useTransform(t, (v) => (1 - smooth(aS, aE, v)) * part.from[1]);
+  const opacity = useTransform(t, (v) => Math.min(1, smooth(aS, aE, v) * 3) * (1 - smooth(0.95, 1, v)));
+  const ringR = useTransform(t, (v) => 8 + clamp01((v - aE) / 0.08) * 30);
+  const ringO = useTransform(t, (v) => {
+    const d = (v - aE) / 0.08;
+    return d < 0 || d > 1 ? 0 : 0.9 * (1 - d);
+  });
+
+  const body = mix(c, "#0D1220", i % 2 ? 0.3 : 0.4);
+
+  return (
+    <>
+      {i < N - 1 && <motion.circle cx={part.at[0]} cy={part.at[1]} r={ringR} fill="none" stroke={c} strokeWidth="2.5" style={{ opacity: ringO }} />}
+      <motion.g
+        style={{ x, y, opacity }}
+        stroke={c}
+        strokeWidth="3"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        {part.draw({ f: body, s: c, hub: "#070B14", ck })}
+      </motion.g>
+    </>
+  );
+}
+
+function Assembly({ color: c, index, reduce }) {
+  const t = useMotionValue(reduce ? 0.5 : 0);
+  const [phase, setPhase] = useState(reduce ? "Assembled" : "Assembling");
+  const machine = MACHINES[index % MACHINES.length];
+  const w = useMotionValue(0);
+  const run = useTransform(t, (v) => (reduce ? 0 : smooth(0.46, 0.56, v)));
+  const ck = { w, run };
+
+  useEffect(() => {
+    if (reduce) return;
+    const ctl = animate(t, [0, 1], { duration: SLIDE_SECONDS, ease: "linear", repeat: Infinity });
+    const clock = animate(w, [0, 1], { duration: CLOCK_SECONDS, ease: "linear", repeat: Infinity });
+    return () => { ctl.stop(); clock.stop(); };
+  }, [reduce, t, w]);
+
+  useMotionValueEvent(t, "change", (v) => {
+    const next = v < 0.46 ? "Assembling" : "Running";
+    setPhase((p) => (p === next ? p : next));
+  });
+
+  return (
+    <div className="relative h-60 w-full overflow-hidden rounded-lg border border-white/[0.06] bg-[#05080F] sm:h-72">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-60"
+        style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px)", backgroundSize: "24px 24px" }}
+      />
+      <svg viewBox={machine.viewBox} className="relative h-full w-full" role="img" aria-label={`${machine.name} assembling and disassembling`}>
+        <defs>
+          <pattern id="asm-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke={c} strokeWidth="1.6" opacity="0.3" />
+          </pattern>
+          <pattern id="asm-haz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="12" fill={c} opacity="0.7" />
+          </pattern>
+        </defs>
+        {machine.ground && (
+          <line x1={machine.ground[0]} x2={machine.ground[1]} y1={machine.ground[2]} y2={machine.ground[2]} stroke="rgba(255,255,255,0.18)" strokeWidth="2" strokeDasharray="8 8" />
+        )}
+        <Tf ck={ck} fn={(wv, r) => `translate(0 ${(-(machine.hover || 0) * r * Math.sin(TAU * 2 * wv)).toFixed(2)})`}>
+          {[...machine.parts.keys()].reverse().map((i) => (
+            <MachinePart key={`${machine.code}-${i}`} part={machine.parts[i]} i={i} t={t} c={c} ck={ck} />
+          ))}
+        </Tf>
+      </svg>
+
+      <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider" style={{ color: c }}>
+        <span className="relative flex h-2 w-2">
+          {!reduce && <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70" style={{ background: c }} />}
+          <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: c }} />
+        </span>
+        {phase}
+      </div>
+      <div className="pointer-events-none absolute bottom-3 right-3 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+        {machine.code} · {machine.name}
+      </div>
+    </div>
+  );
+}
+
+const slideMotion = {
   enter: (d) => ({ opacity: 0, x: d * 40 }),
   center: { opacity: 1, x: 0 },
   exit: (d) => ({ opacity: 0, x: d * -40 }),
 };
-const cardVariants = {
+const cardMotion = {
   enter: (d) => ({ opacity: 0, x: d * 60, scale: 0.96, rotateY: d * 8 }),
   center: { opacity: 1, x: 0, scale: 1, rotateY: 0 },
   exit: (d) => ({ opacity: 0, x: d * -60, scale: 0.96, rotateY: d * -8 }),
 };
 
-/* -------------------------------------------------------------------------- */
-/*  BLUEPRINT SCHEMATIC (animated line drawing, per slide)                    */
-/* -------------------------------------------------------------------------- */
-function Blueprint({ slideId, color, reduce }) {
-  const draw = (delay = 0) => ({
-    initial: { pathLength: reduce ? 1 : 0, opacity: 0.2 },
-    animate: { pathLength: 1, opacity: 0.85 },
-    transition: { duration: 1.3, delay, ease: "easeInOut" },
-  });
+const control = "flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.03] text-slate-200 transition hover:bg-white/10 active:scale-90";
+const button = "inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all";
 
-  return (
-    <svg viewBox="0 0 320 110" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      {/* faint dimension grid */}
-      {[20, 55, 90].map((y) => (
-        <line key={y} x1="0" x2="320" y1={y} y2={y} stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
-      ))}
-
-      {slideId === "cad-plm" && (
-        <g fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <motion.rect x="30" y="28" width="70" height="54" rx="4" {...draw(0)} />
-          <motion.rect x="125" y="18" width="70" height="74" rx="4" {...draw(0.2)} />
-          <motion.rect x="220" y="34" width="70" height="42" rx="4" {...draw(0.4)} />
-          <motion.path d="M100 55 H125 M195 55 H220" strokeDasharray="3 4" {...draw(0.7)} />
-          <motion.path d="M60 28 V12 H160 V18" {...draw(0.9)} />
-        </g>
-      )}
-      {slideId === "tooling-cam" && (
-        <g fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <motion.path d="M20 82 H300" {...draw(0)} />
-          <motion.path d="M40 82 V50 H120 V82" {...draw(0.2)} />
-          <motion.path d="M60 50 V34 H100 V50" {...draw(0.4)} />
-          <motion.circle cx="210" cy="52" r="26" {...draw(0.3)} />
-          <motion.circle cx="210" cy="52" r="10" {...draw(0.6)} />
-          <motion.path d="M150 30 C 175 10, 245 10, 270 30" strokeDasharray="3 4" {...draw(0.9)} />
-        </g>
-      )}
-      {slideId === "cad-automation" && (
-        <g fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <motion.path d="M24 30 L44 42 L24 54" {...draw(0)} />
-          <motion.path d="M54 56 H90" {...draw(0.2)} />
-          <motion.path d="M24 78 H150" strokeDasharray="3 4" {...draw(0.3)} />
-          <motion.circle cx="215" cy="55" r="22" {...draw(0.4)} />
-          <motion.path d="M215 27 V19 M215 91 V83 M187 55 H179 M251 55 H243" {...draw(0.7)} />
-          <motion.path d="M240 30 L296 30 M240 80 L296 80" strokeDasharray="3 4" {...draw(0.9)} />
-        </g>
-      )}
-
-      {/* moving scan line */}
-      {!reduce && (
-        <motion.line
-          y1="0"
-          y2="110"
-          stroke={color}
-          strokeWidth="1"
-          opacity="0.6"
-          initial={{ x1: 0, x2: 0 }}
-          animate={{ x1: [0, 320], x2: [0, 320] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: "linear" }}
-        />
-      )}
-    </svg>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/*  HERO                                                                      */
-/* -------------------------------------------------------------------------- */
 export default function HeroSection() {
   const reduce = useReducedMotion();
-  const [[activeIndex, direction], setSlide] = useState([0, 1]);
+  const [index, setIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
-  const [progress, setProgress] = useState(0); // 0 → 100
+  const [stopped, setStopped] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const rotateX = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
+  const rotateY = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
 
-  const paused = hovered || userPaused || reduce;
+  const slide = SLIDES[index];
+  const [Icon, , fill, cardTitle, cardText] = CARDS[index];
+  const c = slide.color;
+  const [linkLabel, href] = slide.link;
+  const words = slide.title.split(" ");
 
-  const go = useCallback((next, dir) => {
-    setSlide(([cur]) => {
-      const n = typeof next === "function" ? next(cur) : next;
-      return [(n + HERO_SLIDES.length) % HERO_SLIDES.length, dir];
-    });
-    setProgress(0);
-  }, []);
-
-  const handleNext = useCallback(() => go((c) => c + 1, 1), [go]);
-  const handlePrev = useCallback(() => go((c) => c - 1, -1), [go]);
-
-  // autoplay with live progress
-  useEffect(() => {
-    if (paused) return;
-    const step = 50;
-    const timer = setInterval(() => {
-      setProgress((p) => {
-        const next = p + (step / SLIDE_MS) * 100;
-        return next >= 100 ? 100 : next;
-      });
-    }, step);
-    return () => clearInterval(timer);
-  }, [paused, activeIndex]);
-
-  useEffect(() => {
-    if (progress >= 100) handleNext();
-  }, [progress, handleNext]);
-
-  const slide = HERO_SLIDES[activeIndex];
-  const SlideIcon = slide.icon;
-  const t = SLIDE_THEMES[slide.theme] || SLIDE_THEMES.cyan;
-
-  /* mouse parallax for background glows */
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const smx = useSpring(mx, { stiffness: 40, damping: 18 });
-  const smy = useSpring(my, { stiffness: 40, damping: 18 });
-  const glowX = useTransform(smx, [-1, 1], [-40, 40]);
-  const glowY = useTransform(smy, [-1, 1], [-30, 30]);
-  const glowX2 = useTransform(smx, [-1, 1], [30, -30]);
-  const glowY2 = useTransform(smy, [-1, 1], [24, -24]);
-
-  const onSectionMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set(((e.clientX - r.left) / r.width - 0.5) * 2);
-    my.set(((e.clientY - r.top) / r.height - 0.5) * 2);
-  };
-
-  /* card tilt + spotlight */
-  const rx = useMotionValue(0);
-  const ry = useMotionValue(0);
-  const srx = useSpring(rx, { stiffness: 160, damping: 18 });
-  const sry = useSpring(ry, { stiffness: 160, damping: 18 });
+  const [direction, setDirection] = useState(1);
+  const mx = useSpring(0, { stiffness: 40, damping: 18 });
+  const my = useSpring(0, { stiffness: 40, damping: 18 });
+  const glowX2 = useTransform(mx, (v) => -v * 0.75);
+  const glowY2 = useTransform(my, (v) => -v * 0.8);
   const cx = useMotionValue(-300);
   const cy = useMotionValue(-300);
-  const spotBg = useMotionTemplate`radial-gradient(320px circle at ${cx}px ${cy}px, ${t.spot}, transparent 70%)`;
+  const spot = useMotionTemplate`radial-gradient(320px circle at ${cx}px ${cy}px, ${c}29, transparent 70%)`;
 
-  const onCardMove = (e) => {
+  const parallax = (e) => {
+    if (reduce) return;
     const r = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
+    mx.set(((e.clientX - r.left) / r.width - 0.5) * 80);
+    my.set(((e.clientY - r.top) / r.height - 0.5) * 60);
+  };
+
+  const go = (n) => {
+    setDirection(n < index ? -1 : 1);
+    setIndex((n + SLIDES.length) % SLIDES.length);
+    setProgress(0);
+  };
+
+  useEffect(() => {
+    if (hovered || stopped || reduce) return;
+    const timer = setInterval(() => setProgress((p) => Math.min(100, p + 5 / SLIDE_SECONDS)), 50);
+    return () => clearInterval(timer);
+  }, [hovered, stopped, reduce, index]);
+
+  useEffect(() => {
+    if (progress >= 100) go(index + 1);
+  }, [progress]);
+
+  const scrollTo = (e, target) => {
+    const el = document.getElementById(target.slice(1));
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  };
+
+  const tilt = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
     cx.set(e.clientX - r.left);
     cy.set(e.clientY - r.top);
-    if (!reduce) {
-      sry.set(px * 12);
-      srx.set(-py * 12);
-    }
-  };
-  const onCardLeave = () => {
-    srx.set(0);
-    sry.set(0);
+    if (reduce) return;
+    rotateY.set(((e.clientX - r.left) / r.width - 0.5) * 12);
+    rotateX.set((0.5 - (e.clientY - r.top) / r.height) * 12);
   };
 
-  const titleWords = slide.title.split(" ");
+  const secondary = `${button} border border-white/15 bg-white/[0.04] hover:bg-white/10`;
 
   return (
     <section
       tabIndex={0}
+      onMouseMove={parallax}
       aria-roledescription="carousel"
       aria-label="GMMSPL solutions"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onMouseMove={onSectionMove}
       onKeyDown={(e) => {
-        if (e.key === "ArrowRight") handleNext();
-        if (e.key === "ArrowLeft") handlePrev();
+        if (e.key === "ArrowRight") go(index + 1);
+        if (e.key === "ArrowLeft") go(index - 1);
       }}
       className="relative overflow-hidden border-b border-white/10 bg-[#090D16] pb-16 pt-10 text-slate-100 outline-none md:pb-24 md:pt-14"
     >
-      {/* Animated grid + parallax glows + floating particles */}
+      {/* grid, glows and particles */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
           animate={reduce ? undefined : { backgroundPosition: ["0px 0px", "64px 64px"] }}
           transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
           className="h-full w-full opacity-[0.14]"
           style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(0, 210, 255, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 210, 255, 0.22) 1px, transparent 1px)",
+            backgroundImage: "linear-gradient(to right, rgba(0,210,255,.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,210,255,.22) 1px, transparent 1px)",
             backgroundSize: "64px 64px",
             maskImage: "radial-gradient(ellipse at 40% 40%, black 25%, transparent 78%)",
             WebkitMaskImage: "radial-gradient(ellipse at 40% 40%, black 25%, transparent 78%)",
           }}
         />
-        <motion.div style={{ x: glowX, y: glowY }} className="absolute -left-24 -top-24">
-          <motion.div
-            animate={reduce ? undefined : { x: [0, 36, 0], y: [0, -24, 0], scale: [1, 1.08, 1] }}
-            transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-            className={`h-96 w-96 rounded-full blur-3xl transition-colors duration-700 ${t.glow}`}
-          />
+        <motion.div style={{ x: mx, y: my }} className="absolute -left-24 -top-24">
+          <motion.div animate={reduce ? undefined : { x: [0, 36, 0], y: [0, -24, 0], scale: [1, 1.08, 1] }} transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }} className="h-96 w-96 rounded-full blur-3xl transition-colors duration-700" style={{ background: `${c}26` }} />
         </motion.div>
         <motion.div style={{ x: glowX2, y: glowY2 }} className="absolute bottom-0 right-0">
-          <motion.div
-            animate={reduce ? undefined : { x: [0, -32, 0], y: [0, 28, 0], scale: [1, 1.1, 1] }}
-            transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
-            className="h-96 w-96 rounded-full bg-[#FF6B00]/12 blur-3xl"
-          />
+          <motion.div animate={reduce ? undefined : { x: [0, -32, 0], y: [0, 28, 0], scale: [1, 1.1, 1] }} transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }} className="h-96 w-96 rounded-full bg-[#FF6B00]/10 blur-3xl" />
         </motion.div>
-
-        {!reduce &&
-          [12, 28, 46, 63, 78, 91].map((left, i) => (
-            <motion.span
-              key={left}
-              className="absolute h-1 w-1 rounded-full bg-[#00D2FF]/60"
-              style={{ left: `${left}%`, bottom: "-4%" }}
-              animate={{ y: [0, -620], opacity: [0, 0.8, 0] }}
-              transition={{ duration: 9 + (i % 3) * 3, repeat: Infinity, delay: i * 1.3, ease: "easeOut" }}
-            />
-          ))}
+        {!reduce && [12, 28, 46, 63, 78, 91].map((left, i) => (
+          <motion.span
+            key={left}
+            className="absolute -bottom-2 h-1 w-1 rounded-full bg-[#00D2FF]/60"
+            style={{ left: `${left}%` }}
+            animate={{ y: [0, -620], opacity: [0, 0.8, 0] }}
+            transition={{ duration: 9 + (i % 3) * 3, repeat: Infinity, delay: i * 1.3 }}
+          />
+        ))}
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* ---------------- LEFT: copy & CTAs ---------------- */}
-          <div className="lg:col-span-7">
-            <AnimatePresence mode="wait" custom={direction}>
-              <motion.div
-                key={slide.id}
-                custom={direction}
-                variants={textVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.35, ease: "easeOut" }}
-                onPanEnd={(_, info) => {
-                  if (info.offset.x < -60) handleNext();
-                  else if (info.offset.x > 60) handlePrev();
-                }}
-                style={{ touchAction: "pan-y" }}
-              >
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className={`font-mono text-xs uppercase tracking-[0.18em] ${t.eyebrow}`}>
-                    {slide.eyebrow}
-                  </span>
-                  <Badge variant="outline" className={`font-mono text-[11px] ${t.badge}`}>
-                    {slide.badge}
-                  </Badge>
-                </div>
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        {/* left: copy */}
+        <div className="lg:col-span-7">
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={slide.tab}
+              custom={direction}
+              variants={slideMotion}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.35 }}
+              onPanEnd={(_, info) => {
+                if (info.offset.x < -60) go(index + 1);
+                else if (info.offset.x > 60) go(index - 1);
+              }}
+              style={{ touchAction: "pan-y" }}
+            >
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="font-mono text-xs uppercase tracking-[0.18em]" style={{ color: c }}>// {slide.tag}</span>
+                <Badge variant="outline" className="font-mono text-[11px]" style={{ color: c, borderColor: `${c}66`, background: `${c}1a` }}>{slide.tab}</Badge>
+              </div>
 
-                {/* Brand lockups – float in one after another */}
-                {(slide.heroLogo || slide.iconSymbol || slide.subLogos) && (
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    {slide.heroLogo && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.1, duration: 0.4 }}
-                        whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
-                        className={`inline-flex h-12 items-center rounded-xl border px-4 transition-shadow duration-300 ${t.lockupBox}`}
-                      >
-                        <BrandLogo
-                          src={slide.heroLogo}
-                          alt={slide.heroLogoAlt || slide.badge}
-                          fallbackText={slide.badge}
-                          className="h-9 w-auto max-w-[165px]"
-                        />
-                      </motion.div>
-                    )}
-
-                    {slide.subLogos &&
-                      slide.subLogos.map((sub, i) => (
-                        <motion.div
-                          key={sub.alt}
-                          initial={{ opacity: 0, y: 14 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.2 + i * 0.08, duration: 0.4 }}
-                          whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
-                          className={`inline-flex h-11 items-center rounded-xl border px-3.5 transition-colors duration-300 ${t.subLockupBox}`}
-                        >
-                          <BrandLogo src={sub.src} alt={sub.alt} className="h-8 w-auto max-w-[150px]" />
-                        </motion.div>
-                      ))}
-
-                    {slide.iconSymbol && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2, duration: 0.4 }}
-                        whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
-                        className={`inline-flex h-11 items-center gap-2.5 rounded-xl border px-3.5 transition-colors duration-300 ${t.subLockupBox}`}
-                      >
-                        <BrandLogo src={slide.iconSymbol.src} alt={slide.iconSymbol.alt} className="h-7 w-7 shrink-0" />
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-slate-200">
-                          {slide.iconSymbol.label}
-                        </span>
-                      </motion.div>
-                    )}
-                  </div>
-                )}
-
-                {/* Word-by-word title reveal */}
-                <h1 className="mt-5 flex flex-wrap gap-x-[0.28em] font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl xl:text-[56px]">
-                  {titleWords.map((w, i) => {
-                    const accent = i >= titleWords.length - 3; // last 3 words get the theme gradient
-                    return (
-                      <span key={`${slide.id}-${i}`} className="inline-block overflow-hidden pb-1">
-                        <motion.span
-                          initial={{ y: reduce ? 0 : "110%" }}
-                          animate={{ y: 0 }}
-                          transition={{ duration: 0.55, delay: 0.1 + i * 0.045, ease: [0.22, 1, 0.36, 1] }}
-                          className={`inline-block ${
-                            accent ? `bg-gradient-to-r bg-clip-text text-transparent ${t.titleGrad}` : ""
-                          }`}
-                        >
-                          {w}
-                        </motion.span>
-                      </span>
-                    );
-                  })}
-                </h1>
-
-                <motion.p
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.35, duration: 0.45 }}
-                  className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg"
-                >
-                  {slide.subtitle}
-                </motion.p>
-
-                <ul className="mt-6 space-y-2.5">
-                  {slide.highlights.map((point, i) => (
-                    <motion.li
-                      key={point}
-                      initial={{ opacity: 0, x: -16 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.45 + i * 0.1, duration: 0.4 }}
-                      className="group/li flex items-center gap-2.5 text-sm text-slate-300 transition-colors hover:text-white"
+              {slide.logos && (
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {slide.logos.map(([name, src], i) => (
+                    <motion.div
+                      key={name}
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.1 + i * 0.08 }}
+                      whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
+                      className="inline-flex h-12 items-center rounded-xl border bg-[#0B1318]/90 px-4"
+                      style={{ borderColor: `${c}66` }}
                     >
-                      <CheckCircle2 className={`h-4 w-4 shrink-0 transition-transform duration-200 group-hover/li:scale-125 ${t.check}`} />
-                      <span>{point}</span>
-                    </motion.li>
+                      <BrandLogo src={src} alt={`${name} logo`} fallbackText={name} className="h-8 w-auto max-w-[150px]" />
+                    </motion.div>
                   ))}
-                </ul>
+                </div>
+              )}
 
-                <motion.div
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.75, duration: 0.45 }}
-                  className="mt-8 flex flex-wrap items-center gap-3.5"
-                >
-                  <Button
-                    asChild
-                    size="lg"
-                    className="group relative overflow-hidden rounded-xl border border-[#FF6B00]/50 bg-[#FF6B00] px-6 font-semibold text-white shadow-[0_0_24px_rgba(255,107,0,0.35)] transition-all duration-300 hover:border-orange-300 hover:bg-[#E05E00] hover:shadow-[0_0_36px_rgba(255,107,0,0.6)]"
-                  >
-                    <a
-                      href="#contact"
-                      onClick={(e) => scrollToAnchor(e, "#contact", reduce)}
-                      className="flex items-center gap-2"
+              <h1 className="mt-5 flex flex-wrap gap-x-[0.28em] font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl xl:text-[56px]">
+                {words.map((w, i) => (
+                  <span key={i} className="inline-block overflow-hidden pb-1">
+                    <motion.span
+                      initial={{ y: reduce ? 0 : "110%" }}
+                      animate={{ y: 0 }}
+                      transition={{ duration: 0.55, delay: 0.1 + i * 0.045 }}
+                      className={`inline-block ${i >= words.length - 3 ? "bg-clip-text text-transparent" : ""}`}
+                      style={i >= words.length - 3 ? { backgroundImage: `linear-gradient(90deg, ${c}, ${BLEND[c]})` } : undefined}
                     >
-                      {/* shine sweep */}
-                      <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/4 -skew-x-12 bg-white/25 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
-                      <span className="relative">{slide.primaryCta}</span>
-                      <ArrowUpRight className="relative h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </a>
-                  </Button>
+                      {w}
+                    </motion.span>
+                  </span>
+                ))}
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">{slide.text}</p>
 
-                  {/* secondary: real page → router Link (no reload), anchor → normal <a> */}
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className={`rounded-xl border-white/15 bg-white/[0.04] px-6 font-semibold text-white backdrop-blur-sm transition-all ${t.secondaryBtn}`}
-                  >
-                    {isRoute(slide.secondaryHref) ? (
-                      <Link to={slide.secondaryHref}>{slide.secondaryCta}</Link>
-                    ) : (
-                      <a href={slide.secondaryHref} onClick={(e) => scrollToAnchor(e, slide.secondaryHref, reduce)}>
-                        {slide.secondaryCta}
-                      </a>
-                    )}
-                  </Button>
-                </motion.div>
-              </motion.div>
-            </AnimatePresence>
+              <ul className="mt-6 space-y-2.5">
+                {slide.points.map((point, i) => (
+                  <motion.li key={point} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.45 + i * 0.1 }} className="flex items-center gap-2.5 text-sm text-slate-300 hover:text-white">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: c }} />
+                    {point}
+                  </motion.li>
+                ))}
+              </ul>
 
-            {/* Carousel controls with live autoplay progress */}
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
-              <div className="flex items-center gap-2">
-                {HERO_SLIDES.map((item, idx) => {
-                  const isCurrent = idx === activeIndex;
-                  const itemTheme = SLIDE_THEMES[item.theme] || SLIDE_THEMES.cyan;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => go(idx, idx > activeIndex ? 1 : -1)}
-                      aria-label={`Show slide ${idx + 1}: ${item.badge}`}
-                      aria-current={isCurrent}
-                      className={`relative h-2.5 overflow-hidden rounded-full transition-all duration-300 ${
-                        isCurrent ? "w-14 bg-white/15" : "w-2.5 bg-white/20 hover:bg-white/40"
-                      }`}
-                    >
-                      {isCurrent && (
-                        <span
-                          className={`absolute inset-y-0 left-0 rounded-full bg-gradient-to-r ${itemTheme.dotGradient}`}
-                          style={{ width: `${reduce ? 100 : progress}%` }}
-                        />
-                      )}
-                    </button>
-                  );
-                })}
+              <div className="mt-8 flex flex-wrap gap-3.5">
+                <a href="#contact" onClick={(e) => scrollTo(e, "#contact")} className={`group relative overflow-hidden ${button} bg-[#FF6B00] shadow-[0_0_24px_rgba(255,107,0,0.35)] hover:bg-[#E05E00] hover:shadow-[0_0_36px_rgba(255,107,0,0.6)]`}>
+                  <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/4 -skew-x-12 bg-white/25 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+                  {slide.cta} <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+                {href.startsWith("#") ? (
+                  <a href={href} onClick={(e) => scrollTo(e, href)} className={secondary}>{linkLabel}</a>
+                ) : (
+                  <Link to={href} className={secondary}>{linkLabel}</Link>
+                )}
               </div>
+            </motion.div>
+          </AnimatePresence>
 
-              <div className="flex items-center gap-2">
-                <span className="mr-2 font-mono text-xs text-slate-400">
-                  0{activeIndex + 1} / 0{HERO_SLIDES.length}
-                </span>
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="outline"
-                  onClick={() => setUserPaused((p) => !p)}
-                  aria-label={userPaused ? "Resume autoplay" : "Pause autoplay"}
-                  className={`h-9 w-9 rounded-lg border-white/15 bg-white/[0.03] text-slate-200 ${t.navBtn}`}
-                >
-                  {userPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-                </Button>
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="outline"
-                  onClick={handlePrev}
-                  aria-label="Previous Slide"
-                  className={`h-9 w-9 rounded-lg border-white/15 bg-white/[0.03] text-slate-200 transition-transform active:scale-90 ${t.navBtn}`}
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </Button>
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="outline"
-                  onClick={handleNext}
-                  aria-label="Next Slide"
-                  className={`h-9 w-9 rounded-lg border-white/15 bg-white/[0.03] text-slate-200 transition-transform active:scale-90 ${t.navBtn}`}
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </Button>
-              </div>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+            <div className="flex items-center gap-2">
+              {SLIDES.map((s, i) => (
+                <button key={s.tab} type="button" onClick={() => go(i)} aria-label={`Show ${s.tab} slide`} aria-current={i === index} className={`h-2.5 overflow-hidden rounded-full bg-white/20 transition-all ${i === index ? "w-14" : "w-2.5 hover:bg-white/40"}`}>
+                  {i === index && <span className="block h-full rounded-full" style={{ width: `${reduce ? 100 : progress}%`, background: c }} />}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="mr-2 font-mono text-xs text-slate-400">0{index + 1} / 0{SLIDES.length}</span>
+              <button type="button" className={control} onClick={() => setStopped((v) => !v)} aria-label={stopped ? "Resume autoplay" : "Pause autoplay"}>
+                {stopped ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+              </button>
+              <button type="button" className={control} onClick={() => go(index - 1)} aria-label="Previous slide"><ChevronLeft className="h-4 w-4" /></button>
+              <button type="button" className={control} onClick={() => go(index + 1)} aria-label="Next slide"><ChevronRight className="h-4 w-4" /></button>
             </div>
           </div>
+        </div>
 
-          {/* ---------------- RIGHT: blueprint card ---------------- */}
-          <div className="lg:col-span-5" style={{ perspective: 1100 }}>
-            <AnimatePresence mode="wait" custom={direction}>
+        {/* right: assembly card */}
+        <div className="lg:col-span-5" style={{ perspective: 1100 }}>
+          <AnimatePresence mode="wait" custom={direction}>
+          <motion.div key={index} custom={direction} variants={cardMotion} initial="enter" animate="center" exit="exit" transition={{ duration: 0.4 }}>
+          <motion.div
+            animate={reduce ? undefined : { y: [0, -6, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            onMouseMove={tilt}
+            onMouseLeave={() => { rotateX.set(0); rotateY.set(0); }}
+            style={{ rotateX, rotateY }}
+            className="group relative overflow-hidden rounded-2xl p-[1.5px]"
+          >
+            {!reduce && (
               <motion.div
-                key={slide.id}
-                custom={direction}
-                variants={cardVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.4, ease: "easeOut" }}
-              >
-                <motion.div
-                  onMouseMove={onCardMove}
-                  onMouseLeave={onCardLeave}
-                  style={{ rotateX: srx, rotateY: sry, transformStyle: "preserve-3d" }}
-                  animate={reduce ? undefined : { y: [0, -6, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                  className="group relative overflow-hidden rounded-2xl p-[1.5px]"
-                >
-                  {/* rotating glow border */}
-                  {!reduce && (
-                    <motion.div
-                      aria-hidden="true"
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                      className="pointer-events-none absolute -inset-[70%] opacity-40 transition-opacity duration-500 group-hover:opacity-100"
-                      style={{ backgroundImage: t.conic }}
-                    />
-                  )}
+                aria-hidden="true"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                className="pointer-events-none absolute -inset-[70%] opacity-40 group-hover:opacity-100"
+                style={{ backgroundImage: `conic-gradient(transparent 0deg, ${c} 70deg, transparent 140deg, ${BLEND[c]} 230deg, transparent 300deg)` }}
+              />
+            )}
+            <div className="relative rounded-[15px] border bg-[#0D1220] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:p-8" style={{ borderColor: `${c}66` }}>
+              <motion.div aria-hidden="true" style={{ background: spot }} className="pointer-events-none absolute inset-0 rounded-[15px] opacity-0 transition-opacity group-hover:opacity-100" />
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <span className="font-mono text-[11px] uppercase tracking-wider" style={{ color: c }}>GMMSPL // {slide.tab}</span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border" style={{ color: c, borderColor: `${c}73`, background: `${c}26` }}>
+                  <Icon className="h-5 w-5" />
+                </span>
+              </div>
 
-                  <div
-                    className={`relative overflow-hidden rounded-[15px] border p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] transition-all duration-300 sm:p-8 ${t.card}`}
-                  >
-                    {/* mouse spotlight */}
-                    <motion.div
-                      aria-hidden="true"
-                      style={{ background: spotBg }}
-                      className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                    />
-                    <div
-                      className={`pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full blur-2xl transition-all duration-500 ${t.cardGlow}`}
-                    />
+              <div className="mt-6 rounded-xl border border-white/10 bg-[#070B14] p-5">
+                <Assembly color={c} index={index} reduce={reduce} />
+                <div className="mt-4 flex items-center justify-between">
+                  <span className="font-mono text-xs uppercase tracking-widest text-slate-400">{slide.metric[1]}</span>
+                  <motion.span animate={reduce ? undefined : { rotate: [0, 18, -12, 0], scale: [1, 1.2, 1] }} transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 1.5 }}>
+                    <Sparkles className="h-4 w-4 text-[#FF6B00]" />
+                  </motion.span>
+                </div>
+                <div className="mt-2 font-display text-4xl font-bold text-white">{slide.metric[0]}</div>
+                <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
+                  <motion.div key={index} initial={{ width: 0 }} animate={{ width: `${fill}%` }} transition={{ duration: 1.1 }} className="relative h-full overflow-hidden rounded-full" style={{ background: `linear-gradient(90deg, ${c}, ${BLEND[c]})` }}>
+                    {!reduce && <motion.span animate={{ x: ["-100%", "400%"] }} transition={{ duration: 2, repeat: Infinity, delay: 1.2 }} className="absolute inset-y-0 w-1/4 bg-white/40 blur-[2px]" />}
+                  </motion.div>
+                </div>
+                <h2 className="mt-5 font-display text-lg font-bold text-white">{cardTitle}</h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{cardText}</p>
+              </div>
 
-                    <div className="relative flex items-center justify-between border-b border-white/10 pb-4">
-                      <span className={`font-mono text-[11px] uppercase tracking-wider ${t.cardTag}`}>
-                        {slide.visualTag}
-                      </span>
-                      <div
-                        className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110 ${t.cardIcon}`}
-                      >
-                        <SlideIcon className="h-5 w-5" />
-                      </div>
-                    </div>
-
-                    {/* Schematic stage */}
-                    <div className="relative mt-6 overflow-hidden rounded-xl border border-white/10 bg-[#070B14] p-5">
-                      <div className="relative h-24 overflow-hidden rounded-lg border border-white/[0.06] bg-[#05080F]">
-                        <Blueprint slideId={slide.id} color={t.stroke} reduce={reduce} />
-                      </div>
-
-                      <div className="mt-4 flex items-center justify-between">
-                        <span className="font-mono text-xs uppercase tracking-widest text-slate-400">
-                          {slide.metricLabel}
-                        </span>
-                        <motion.span
-                          animate={reduce ? undefined : { rotate: [0, 18, -12, 0], scale: [1, 1.2, 1] }}
-                          transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 1.5 }}
-                        >
-                          <Sparkles className="h-4 w-4 text-[#FF6B00]" />
-                        </motion.span>
-                      </div>
-
-                      <div className="mt-2 font-display text-4xl font-bold tracking-tight text-white">
-                        {slide.metricValue}
-                      </div>
-
-                      <div className="mt-4 flex items-center gap-3">
-                        <div className="relative h-2 w-full overflow-hidden rounded-full bg-white/10">
-                          <motion.div
-                            key={slide.id + "-bar"}
-                            initial={{ width: "0%" }}
-                            animate={{ width: `${slide.metricFill}%` }}
-                            transition={{ duration: 1.1, ease: "easeOut", delay: 0.2 }}
-                            className={`relative h-full rounded-full bg-gradient-to-r ${t.barGradient}`}
-                          >
-                            {!reduce && (
-                              <motion.span
-                                animate={{ x: ["-100%", "400%"] }}
-                                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
-                                className="absolute inset-y-0 w-1/4 bg-white/40 blur-[2px]"
-                              />
-                            )}
-                          </motion.div>
-                        </div>
-                        <span className="font-mono text-[11px] text-slate-400">{slide.metricFill}%</span>
-                      </div>
-
-                      <h2 className="mt-5 font-display text-lg font-bold text-white">{slide.visualTitle}</h2>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{slide.visualDesc}</p>
-                    </div>
-
-                    {/* spec readouts */}
-                    <div className="mt-5 grid grid-cols-3 gap-2.5">
-                      {slide.stats.map((st, i) => (
-                        <motion.div
-                          key={st.label}
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.5 + i * 0.09, duration: 0.4 }}
-                          whileHover={reduce ? undefined : { y: -3 }}
-                          className={`rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 transition-colors ${t.statHover}`}
-                        >
-                          <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                            {st.label}
-                          </div>
-                          <div className="mt-1 font-display text-xs font-semibold text-white sm:text-sm">
-                            {st.value}
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+              <div className="mt-5 grid grid-cols-3 gap-2.5">
+                {slide.stats.map(([value, label], i) => (
+                  <motion.div key={label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + i * 0.09 }} whileHover={reduce ? undefined : { y: -3 }} className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 transition-colors hover:bg-white/[0.06]">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">{label}</div>
+                    <div className="mt-1 font-display text-xs font-semibold text-white sm:text-sm">{value}</div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+          </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>
   );
 }
-
-// second 2
-
-// import React from "react";
-// import { motion } from "framer-motion";
-// import {
-//   ArrowUpRight,
-//   CheckCircle2,
-//   Cpu,
-//   Layers,
-//   Workflow,
-//   ShieldCheck,
-//   Sparkles,
-// } from "lucide-react";
-// import { Button } from "@/components/ui/button";
-// import { Badge } from "@/components/ui/badge";
-// import { BrandLogo } from "@/components/ui/BrandLogo";
-
-// import gmmsplBanner from "@/assets/common/GMMSPL Futuristic Engineering Banner.png";
-// import ptcLogo from "@/assets/logo/ptc/ptc.png";
-// import cimatronFullLogo from "@/assets/logo/common/Cimatron_Logo.png";
-// import altairLogo from "@/assets/logo/common/Altair.png";
-
-// const GMMSPL_PILLARS = [
-//   {
-//     icon: Layers,
-//     title: "CAD, CAM, CAE & PLM Solutions",
-//     desc: "Deployment, consulting, and lifecycle workflows across PTC Creo, Windchill, Cimatron mold/die/CAM, Altair simulation, and 2D/3D CAD platforms.",
-//   },
-//   {
-//     icon: Workflow,
-//     title: "CAD Customization & Design Automation",
-//     desc: "Rule-driven parametric assembly drivers, automated BOM & mass extraction, and custom API tooling to cut repetitive engineering effort.",
-//   },
-//   {
-//     icon: Cpu,
-//     title: "Manufacturing & Engineering Services",
-//     desc: "Product design, tooling & machining support, bearing/machine element analysis, AR workflows, and specialized engineering talent across OEMs and SMEs.",
-//   },
-// ];
-
-// const GMMSPL_HIGHLIGHTS = [
-//   "Partnering with OEMs, Tier 1/2 suppliers, and SMEs across Automotive, Industrial Machinery, Process & Material Handling",
-//   "End-to-end digital thread from parametric 3D CAD & controlled PLM revisions to mold/press-tool CAM",
-//   "Custom API automation, corporate training, and engineering staffing built for faster time-to-market",
-// ];
-
-// const PARTNER_LOGOS = [
-//   { src: ptcLogo, alt: "PTC logo", maxClass: "max-w-[96px]" },
-//   { src: cimatronFullLogo, alt: "Cimatron logo", maxClass: "max-w-[116px]" },
-//   { src: altairLogo, alt: "Altair logo", maxClass: "max-w-[104px]" },
-// ];
-
-// export default function HeroSection() {
-//   return (
-//     <section className="relative overflow-hidden border-b border-white/10 bg-[#090D16] pt-10 pb-16 text-slate-100 md:pt-14 md:pb-24">
-//       {/* Subtle Engineering Grid + Ambient Cyan & Orange Glows */}
-//       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-//         <div
-//           className="h-full w-full opacity-[0.14]"
-//           style={{
-//             backgroundImage:
-//               "linear-gradient(to right, rgba(0, 210, 255, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 210, 255, 0.22) 1px, transparent 1px)",
-//             backgroundSize: "64px 64px",
-//           }}
-//         />
-//         <motion.div
-//           animate={{ x: [0, 32, 0], y: [0, -20, 0] }}
-//           transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
-//           className="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#00D2FF]/15 blur-3xl"
-//         />
-//         <motion.div
-//           animate={{ x: [0, -30, 0], y: [0, 24, 0] }}
-//           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-//           className="absolute right-0 bottom-0 h-96 w-96 rounded-full bg-[#FF6B00]/15 blur-3xl"
-//         />
-//       </div>
-
-//       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-//         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-//           {/* Left Column: Who GMMSPL Is & What They Do */}
-//           <motion.div
-//             initial={{ opacity: 0, y: 18 }}
-//             animate={{ opacity: 1, y: 0 }}
-//             transition={{ duration: 0.45, ease: "easeOut" }}
-//             className="lg:col-span-6"
-//           >
-//             <div className="flex flex-wrap items-center gap-2.5">
-//               <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#00D2FF]">
-//                 // GM MANUFACTURING SERVICES PVT. LTD.
-//               </span>
-//               <Badge
-//                 variant="outline"
-//                 className="border-[#FF6B00]/45 bg-[#FF6B00]/10 font-mono text-[11px] text-orange-300"
-//               >
-//                 Your Innovations, Our Solutions
-//               </Badge>
-//             </div>
-
-//             <h1 className="mt-4 font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl xl:text-[52px]">
-//               Digital Engineering,{" "}
-//               <span className="bg-gradient-to-r from-[#00D2FF] via-cyan-300 to-[#FF6B00] bg-clip-text text-transparent">
-//                 CAD/CAM/PLM
-//               </span>{" "}
-//               &amp; Design Automation
-//             </h1>
-
-//             <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
-//               GMMSPL partners with Indian and global manufacturers to streamline
-//               product design, tooling, lifecycle management, and engineering
-//               workflows—combining enterprise CAD/CAM/CAE/PLM software with custom
-//               automation, domain consulting, and technical talent.
-//             </p>
-
-//             {/* Key Value Points */}
-//             <ul className="mt-6 space-y-2.5">
-//               {GMMSPL_HIGHLIGHTS.map((item) => (
-//                 <li
-//                   key={item}
-//                   className="flex items-start gap-2.5 text-sm text-slate-300"
-//                 >
-//                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00D2FF]" />
-//                   <span>{item}</span>
-//                 </li>
-//               ))}
-//             </ul>
-
-//             {/* Primary & Secondary CTAs */}
-//             <div className="mt-8 flex flex-wrap items-center gap-3.5">
-//               <Button
-//                 asChild
-//                 size="lg"
-//                 className="group rounded-xl border border-[#FF6B00]/50 bg-[#FF6B00] px-6 font-semibold text-white shadow-[0_0_24px_rgba(255,107,0,0.35)] transition-all duration-300 hover:border-orange-300 hover:bg-[#E05E00] hover:shadow-[0_0_32px_rgba(255,107,0,0.55)]"
-//               >
-//                 <a href="/#contact" className="flex items-center gap-2">
-//                   <span>Book Technical Consultation</span>
-//                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-//                 </a>
-//               </Button>
-
-//               <Button
-//                 asChild
-//                 size="lg"
-//                 variant="outline"
-//                 className="rounded-xl border-white/15 bg-white/[0.04] px-6 font-semibold text-white backdrop-blur-sm transition-all hover:border-[#00D2FF]/60 hover:bg-[#00D2FF]/10 hover:text-[#00D2FF]"
-//               >
-//                 <a href="/#solutions-bento">Explore Solutions</a>
-//               </Button>
-//             </div>
-
-//             {/* Core Technology Ecosystem Strip */}
-//             <div className="mt-8 border-t border-white/10 pt-5">
-//               <div className="flex flex-wrap items-center justify-between gap-3">
-//                 <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-//                   Core Engineering Platforms
-//                 </span>
-//                 <div className="flex flex-wrap items-center gap-2.5">
-//                   {PARTNER_LOGOS.map((logo) => (
-//                     <div
-//                       key={logo.alt}
-//                       className="flex h-9 items-center rounded-lg border border-white/10 bg-[#0D1424]/90 px-3"
-//                     >
-//                       <BrandLogo
-//                         src={logo.src}
-//                         alt={logo.alt}
-//                         className={`h-6 w-auto ${logo.maxClass}`}
-//                       />
-//                     </div>
-//                   ))}
-//                 </div>
-//               </div>
-//             </div>
-//           </motion.div>
-
-//           {/* Right Column: GMMSPL Futuristic Banner + Core Capabilities Summary */}
-//           <motion.div
-//             initial={{ opacity: 0, y: 20 }}
-//             animate={{ opacity: 1, y: 0 }}
-//             transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-//             className="lg:col-span-6"
-//           >
-//             <div className="relative overflow-hidden rounded-2xl border border-[#00D2FF]/30 bg-gradient-to-b from-[#0E182B] to-[#090D16] p-4 shadow-[0_24px_65px_rgba(0,0,0,0.7)] sm:p-5">
-//               {/* Banner Frame */}
-//               <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#060A13]">
-//                 <img
-//                   src={gmmsplBanner}
-//                   alt="GMMSPL - Your Innovations, Our Solutions - CAD, CAM, PLM, Automation, Digital Engineering"
-//                   className="h-auto w-full object-cover"
-//                 />
-//                 <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#060A13]/95 via-[#060A13]/60 to-transparent px-4 py-2.5">
-//                   <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-cyan-300">
-//                     <Sparkles className="h-3.5 w-3.5 text-[#FF6B00]" />
-//                     Precision CAD · CAM · PLM · Automation
-//                   </span>
-//                   <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-300">
-//                     <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-//                     ISO Certified
-//                   </span>
-//                 </div>
-//               </div>
-
-//               {/* What GMMSPL Does (3 Core Pillars) */}
-//               <div className="mt-4 space-y-2.5">
-//                 {GMMSPL_PILLARS.map((pillar) => {
-//                   const Icon = pillar.icon;
-//                   return (
-//                     <div
-//                       key={pillar.title}
-//                       className="flex items-start gap-3.5 rounded-xl border border-white/[0.08] bg-[#0B1120]/90 p-3.5 transition-colors hover:border-[#00D2FF]/35"
-//                     >
-//                       <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#00D2FF]/35 bg-[#00D2FF]/10 text-[#00D2FF]">
-//                         <Icon className="h-4 w-4" />
-//                       </div>
-//                       <div>
-//                         <h2 className="font-display text-sm font-bold text-white">
-//                           {pillar.title}
-//                         </h2>
-//                         <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
-//                           {pillar.desc}
-//                         </p>
-//                       </div>
-//                     </div>
-//                   );
-//                 })}
-//               </div>
-//             </div>
-//           </motion.div>
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }
-
-
-
-//third 3
-
-
-// import React, { useState, useEffect } from "react";
-// import { motion, AnimatePresence } from "framer-motion";
-// import {
-//   ArrowUpRight,
-//   CheckCircle2,
-//   ChevronLeft,
-//   ChevronRight,
-//   Cpu,
-//   Layers,
-//   Workflow,
-//   Activity,
-//   Compass,
-//   Gauge,
-//   ShieldCheck,
-//   ShieldCheck as ShieldIcon,
-//   Sparkles,
-//   Images,
-// } from "lucide-react";
-// import { Button } from "@/components/ui/button";
-// import { Badge } from "@/components/ui/badge";
-// import { BrandLogo } from "@/components/ui/BrandLogo";
-
-// import gmmsplBanner from "@/assets/common/GMMSPL Futuristic Engineering Banner.png";
-// import ptcLogo from "@/assets/logo/ptc/ptc.png";
-// import creoLogo from "@/assets/logo/ptc/creo.png";
-// import windchillLogo from "@/assets/logo/ptc/windchill.png";
-// import cimatronFullLogo from "@/assets/logo/common/Cimatron_Logo.png";
-// import cimatronIcon from "@/assets/logo/common/cimatron icon without name.png";
-// import altairLogo from "@/assets/logo/common/Altair.png";
-// import aresIcon from "@/assets/logo/common/ares icon.png";
-// import bricsCadIcon from "@/assets/logo/common/Brics Cad icon without name.png";
-// import graebertLogo from "@/assets/logo/common/Graebert_logo .png";
-
-// const AUTO_SLIDE_MS = 5000;
-
-// const SLIDE_THEMES = {
-//   gmmspl: {
-//     glow: "bg-[#00D2FF]/15",
-//     eyebrow: "text-[#00D2FF]",
-//     badge: "border-[#FF6B00]/45 bg-[#FF6B00]/10 text-orange-300",
-//     check: "text-[#00D2FF]",
-//     secondaryBtn:
-//       "hover:border-[#00D2FF]/60 hover:bg-[#00D2FF]/10 hover:text-[#00D2FF]",
-//     dotGradient: "from-[#00D2FF] to-[#FF6B00]",
-//     navBtn:
-//       "hover:border-[#00D2FF]/60 hover:bg-[#00D2FF]/10 hover:text-[#00D2FF]",
-//     card: "border-[#00D2FF]/35 bg-gradient-to-b from-[#0E182B] to-[#090D16] hover:border-[#00D2FF]/70",
-//     tagText: "text-[#00D2FF]",
-//     iconBox: "border-[#00D2FF]/40 bg-[#00D2FF]/15 text-[#00D2FF]",
-//     barGradient: "from-[#00D2FF] via-cyan-300 to-[#FF6B00]",
-//   },
-//   ptc: {
-//     glow: "bg-emerald-500/15",
-//     eyebrow: "text-emerald-400",
-//     badge: "border-emerald-400/40 bg-emerald-500/15 text-emerald-300",
-//     check: "text-emerald-400",
-//     secondaryBtn:
-//       "hover:border-emerald-400/60 hover:bg-emerald-500/10 hover:text-emerald-300",
-//     dotGradient: "from-emerald-400 to-teal-300",
-//     navBtn:
-//       "hover:border-emerald-400/60 hover:bg-emerald-500/10 hover:text-emerald-300",
-//     card: "border-emerald-500/40 bg-gradient-to-b from-[#0E1C1A] to-[#091116] hover:border-emerald-400/75",
-//     tagText: "text-emerald-400",
-//     iconBox: "border-emerald-400/40 bg-emerald-500/15 text-emerald-400",
-//     barGradient: "from-emerald-400 via-green-400 to-teal-300",
-//   },
-//   cimatron: {
-//     glow: "bg-[#E31E24]/15",
-//     eyebrow: "text-[#FF4D52]",
-//     badge: "border-[#E31E24]/45 bg-[#E31E24]/15 text-red-300",
-//     check: "text-[#FF4D52]",
-//     secondaryBtn:
-//       "hover:border-[#E31E24]/65 hover:bg-[#E31E24]/10 hover:text-red-300",
-//     dotGradient: "from-[#FF4D52] to-[#FF6B00]",
-//     navBtn:
-//       "hover:border-[#E31E24]/65 hover:bg-[#E31E24]/10 hover:text-red-300",
-//     card: "border-[#E31E24]/40 bg-gradient-to-b from-[#1D0D10] to-[#0B0E17] hover:border-[#E31E24]/75",
-//     tagText: "text-[#FF4D52]",
-//     iconBox: "border-[#E31E24]/45 bg-[#E31E24]/15 text-[#FF4D52]",
-//     barGradient: "from-[#E31E24] via-[#FF4D52] to-[#FF6B00]",
-//   },
-//   altair: {
-//     glow: "bg-sky-500/15",
-//     eyebrow: "text-[#38BDF8]",
-//     badge: "border-[#0088CE]/45 bg-[#0088CE]/15 text-sky-300",
-//     check: "text-[#38BDF8]",
-//     secondaryBtn:
-//       "hover:border-[#0088CE]/65 hover:bg-[#0088CE]/10 hover:text-sky-300",
-//     dotGradient: "from-[#38BDF8] to-[#0088CE]",
-//     navBtn:
-//       "hover:border-[#0088CE]/65 hover:bg-[#0088CE]/10 hover:text-sky-300",
-//     card: "border-[#0088CE]/40 bg-gradient-to-b from-[#0A141E] to-[#090D16] hover:border-[#0088CE]/75",
-//     tagText: "text-[#38BDF8]",
-//     iconBox: "border-[#0088CE]/45 bg-[#0088CE]/15 text-[#38BDF8]",
-//     barGradient: "from-[#0088CE] via-[#38BDF8] to-[#00D2FF]",
-//   },
-//   bricsys: {
-//     glow: "bg-blue-500/15",
-//     eyebrow: "text-[#4EA8FF]",
-//     badge: "border-[#1E78C8]/45 bg-[#1E78C8]/15 text-blue-300",
-//     check: "text-[#4EA8FF]",
-//     secondaryBtn:
-//       "hover:border-[#1E78C8]/65 hover:bg-[#1E78C8]/10 hover:text-blue-300",
-//     dotGradient: "from-[#4EA8FF] to-[#1E78C8]",
-//     navBtn:
-//       "hover:border-[#1E78C8]/65 hover:bg-[#1E78C8]/10 hover:text-blue-300",
-//     card: "border-[#1E78C8]/40 bg-gradient-to-b from-[#0A1320] to-[#090D16] hover:border-[#1E78C8]/75",
-//     tagText: "text-[#4EA8FF]",
-//     iconBox: "border-[#1E78C8]/45 bg-[#1E78C8]/15 text-[#4EA8FF]",
-//     barGradient: "from-[#1E78C8] via-[#4EA8FF] to-[#00D2FF]",
-//   },
-//   mesys: {
-//     glow: "bg-cyan-500/15",
-//     eyebrow: "text-[#00D2FF]",
-//     badge: "border-[#00D2FF]/40 bg-[#00D2FF]/10 text-cyan-300",
-//     check: "text-[#00D2FF]",
-//     secondaryBtn:
-//       "hover:border-[#00D2FF]/60 hover:bg-[#00D2FF]/10 hover:text-[#00D2FF]",
-//     dotGradient: "from-[#00D2FF] to-cyan-300",
-//     navBtn:
-//       "hover:border-[#00D2FF]/60 hover:bg-[#00D2FF]/10 hover:text-[#00D2FF]",
-//     card: "border-[#00D2FF]/35 bg-gradient-to-b from-[#0B1726] to-[#090D16] hover:border-[#00D2FF]/70",
-//     tagText: "text-[#00D2FF]",
-//     iconBox: "border-[#00D2FF]/40 bg-[#00D2FF]/15 text-[#00D2FF]",
-//     barGradient: "from-[#00D2FF] via-cyan-300 to-[#FF6B00]",
-//   },
-//   grabert: {
-//     glow: "bg-sky-500/15",
-//     eyebrow: "text-[#38BDF8]",
-//     badge: "border-[#0099DA]/45 bg-[#0099DA]/15 text-sky-300",
-//     check: "text-[#38BDF8]",
-//     secondaryBtn:
-//       "hover:border-[#0099DA]/65 hover:bg-[#0099DA]/10 hover:text-sky-300",
-//     dotGradient: "from-[#38BDF8] to-[#0099DA]",
-//     navBtn:
-//       "hover:border-[#0099DA]/65 hover:bg-[#0099DA]/10 hover:text-sky-300",
-//     card: "border-[#0099DA]/40 bg-gradient-to-b from-[#0A141E] to-[#090D16] hover:border-[#0099DA]/75",
-//     tagText: "text-[#38BDF8]",
-//     iconBox: "border-[#0099DA]/45 bg-[#0099DA]/15 text-[#38BDF8]",
-//     barGradient: "from-[#0099DA] via-[#38BDF8] to-[#00D2FF]",
-//   },
-// };
-
-// const HERO_SLIDES = [
-//   // 1. GMMSPL OVERVIEW (Always #1)
-//   {
-//     id: "gmmspl-overview",
-//     theme: "gmmspl",
-//     eyebrow: "// 01 · GM MANUFACTURING SERVICES PVT. LTD.",
-//     badge: "Your Innovations, Our Solutions",
-//     title: "Digital Engineering, CAD/CAM/CAE & PLM Partner",
-//     subtitle:
-//       "Founded in 2016 with operations across Pune and Mumbai, GMMSPL partners with OEMs, Tier 1/2 suppliers, and SMEs to accelerate product engineering, tooling, lifecycle governance, custom CAD automation, and technical talent.",
-//     primaryCta: "Book Consultation",
-//     secondaryCta: "Explore Solutions",
-//     secondaryHref: "/#solutions-bento",
-//     icon: Workflow,
-//     mainImage: gmmsplBanner,
-//     mainImageAlt:
-//       "GMMSPL - Your Innovations, Our Solutions - CAD, CAM, PLM, Automation, Digital Engineering",
-//     galleryImages: [
-//       {
-//         src: ptcLogo,
-//         alt: "PTC logo",
-//         caption: "PTC Suite",
-//         maxClass: "max-w-[78px]",
-//       },
-//       {
-//         src: cimatronFullLogo,
-//         alt: "Cimatron logo",
-//         caption: "Cimatron",
-//         maxClass: "max-w-[90px]",
-//       },
-//       {
-//         src: altairLogo,
-//         alt: "Altair logo",
-//         caption: "Altair CAE",
-//         maxClass: "max-w-[82px]",
-//       },
-//       {
-//         src: graebertLogo,
-//         alt: "Graebert logo",
-//         caption: "Graebert CAD",
-//         maxClass: "max-w-[82px]",
-//       },
-//     ],
-//     metricLabel: "Core Capabilities",
-//     metricValue: "CAD · CAM · CAE · PLM",
-//     visualTag: "GMMSPL // WHO WE ARE & WHAT WE DO",
-//     visualTitle: "Engineering Consulting, Automation & Talent",
-//     visualDesc:
-//       "Delivering enterprise engineering software, custom parameter/API automation, mold/press-tool & CNC workflows, corporate training, and staffing.",
-//     highlights: [
-//       "CAD, CAM, CAE & PLM deployment, consulting, and lifecycle alignment",
-//       "Custom CAD customization & design automation for faster assembly design",
-//       "Engineering staffing, corporate training, and specialized software tools",
-//     ],
-//     stats: [
-//       { label: "Est. Year", value: "2016" },
-//       { label: "Presence", value: "Pune & Mumbai" },
-//       { label: "Focus", value: "OEM & SME" },
-//     ],
-//   },
-
-//   // 2. PRODUCT: PTC
-//   {
-//     id: "product-ptc",
-//     theme: "ptc",
-//     eyebrow: "// 02 · PRODUCT CAROUSEL · PTC SUITE",
-//     badge: "PTC Ecosystem",
-//     title: "PTC Creo, Windchill, Mathcad, Arbortext & Vuforia",
-//     subtitle:
-//       "Enterprise 3D parametric CAD, top-down assembly design, product lifecycle management (PLM), engineering math calculations, technical publications, and industrial AR.",
-//     primaryCta: "Request PTC Demo",
-//     secondaryCta: "View PTC Products",
-//     secondaryHref: "/#products-ptc",
-//     icon: Layers,
-//     mainImage: ptcLogo,
-//     mainImageAlt: "PTC Logo",
-//     isLogoCard: true,
-//     galleryImages: [
-//       {
-//         src: creoLogo,
-//         alt: "PTC Creo logo",
-//         caption: "PTC Creo",
-//         maxClass: "max-w-[90px]",
-//       },
-//       {
-//         src: windchillLogo,
-//         alt: "PTC Windchill logo",
-//         caption: "Windchill PLM",
-//         maxClass: "max-w-[94px]",
-//       },
-//       {
-//         src: gmmsplBanner,
-//         alt: "GMMSPL Banner",
-//         caption: "Digital Thread",
-//         maxClass: "max-w-[90px]",
-//       },
-//     ],
-//     metricLabel: "Product Line",
-//     metricValue: "Creo · Windchill",
-//     visualTag: "PTC // CAD, PLM & DIGITAL THREAD",
-//     visualTitle: "Top-Down Design & Lifecycle Control",
-//     visualDesc:
-//       "Unify parametric 3D design, BOM traceability, engineering calculations, and AR instructions across engineering and manufacturing teams.",
-//     highlights: [
-//       "PTC Creo for parametric 3D CAD, surfacing & top-down assemblies",
-//       "PTC Windchill for enterprise PLM, BOMs & revision governance",
-//       "PTC Mathcad, Arbortext & Vuforia for calculations, docs & AR",
-//     ],
-//     stats: [
-//       { label: "3D CAD", value: "PTC Creo" },
-//       { label: "PLM", value: "Windchill" },
-//       { label: "AR & Docs", value: "Vuforia / Arbortext" },
-//     ],
-//   },
-
-//   // 3. PRODUCT: CIMATRON
-//   {
-//     id: "product-cimatron",
-//     theme: "cimatron",
-//     eyebrow: "// 03 · PRODUCT CAROUSEL · CIMATRON",
-//     badge: "Mold, Press Tool & CAM",
-//     title: "Cimatron Integrated Tooling & Multi-Axis CAM",
-//     subtitle:
-//       "Purpose-built CAD/CAM tooling software for injection mold design, progressive/transfer press tools, EDM electrodes, and 2.5-axis to 5-axis CNC machining.",
-//     primaryCta: "Request Cimatron Demo",
-//     secondaryCta: "View Cimatron",
-//     secondaryHref: "/#products-cimatron",
-//     icon: Cpu,
-//     mainImage: cimatronFullLogo,
-//     mainImageAlt: "Cimatron Logo",
-//     isLogoCard: true,
-//     galleryImages: [
-//       {
-//         src: cimatronIcon,
-//         alt: "Cimatron icon",
-//         caption: "Tooling Icon",
-//         maxClass: "max-w-[54px]",
-//       },
-//       {
-//         src: cimatronFullLogo,
-//         alt: "Cimatron full logo",
-//         caption: "Cimatron CAM",
-//         maxClass: "max-w-[94px]",
-//       },
-//       {
-//         src: gmmsplBanner,
-//         alt: "GMMSPL Banner",
-//         caption: "Shop-Floor",
-//         maxClass: "max-w-[90px]",
-//       },
-//     ],
-//     metricLabel: "CNC Machining",
-//     metricValue: "2.5x – 5-Axis",
-//     visualTag: "CIMATRON // MOLD, DIE & ELECTRODE CAM",
-//     visualTitle: "End-to-End Toolmaking & NC Programming",
-//     visualDesc:
-//       "Accelerate parting lines, cooling channels, strip layouts, die plates, electrode extraction, and collision-checked toolpaths.",
-//     highlights: [
-//       "Mold Design with automated parting lines, cooling & mold bases",
-//       "Press Tool progressive & transfer die workflows with strip layout",
-//       "Electrode design & 2.5x–5-axis high-speed CAM machining",
-//     ],
-//     stats: [
-//       { label: "Tooling", value: "Mold & Press" },
-//       { label: "Electrodes", value: "Automated" },
-//       { label: "Machining", value: "2.5x – 5-Axis" },
-//     ],
-//   },
-
-//   // 4. PRODUCT: ALTAIR
-//   {
-//     id: "product-altair",
-//     theme: "altair",
-//     eyebrow: "// 04 · PRODUCT CAROUSEL · ALTAIR",
-//     badge: "Simulation & HPC",
-//     title: "Altair Simulation, Structural Analysis & Optimization",
-//     subtitle:
-//       "Validate product performance virtually with structural, thermal, CFD, electromagnetic, and multiphysics simulation before committing to physical prototypes.",
-//     primaryCta: "Request Altair Demo",
-//     secondaryCta: "View Altair",
-//     secondaryHref: "/#products-altair",
-//     icon: Activity,
-//     mainImage: altairLogo,
-//     mainImageAlt: "Altair Logo",
-//     isLogoCard: true,
-//     galleryImages: [
-//       {
-//         src: altairLogo,
-//         alt: "Altair logo",
-//         caption: "Altair CAE",
-//         maxClass: "max-w-[92px]",
-//       },
-//       {
-//         src: gmmsplBanner,
-//         alt: "GMMSPL Banner",
-//         caption: "Engineering",
-//         maxClass: "max-w-[90px]",
-//       },
-//     ],
-//     metricLabel: "Simulation Scope",
-//     metricValue: "FEA · CFD · Multi-CAE",
-//     visualTag: "ALTAIR // SIMULATION & ENGINEERING ANALYSIS",
-//     visualTitle: "Virtual Validation & Design Optimization",
-//     visualDesc:
-//       "Identify stress concentrations, fluid/thermal bottlenecks, and weight-reduction opportunities early in development.",
-//     highlights: [
-//       "Structural, nonlinear, and durability simulation workflows",
-//       "Thermal, fluid flow (CFD), and multiphysics engineering analysis",
-//       "Faster design verification with fewer physical prototype iterations",
-//     ],
-//     stats: [
-//       { label: "Domains", value: "Structural & CFD" },
-//       { label: "Validation", value: "Virtual CAE" },
-//       { label: "Impact", value: "Fewer Prototypes" },
-//     ],
-//   },
-
-//   // 5. PRODUCT: BRICSYS / BRICSCAD
-//   {
-//     id: "product-bricsys",
-//     theme: "bricsys",
-//     eyebrow: "// 05 · PRODUCT CAROUSEL · BRICSYS",
-//     badge: "BricsCAD 2D/3D DWG",
-//     title: "Bricsys BricsCAD — DWG-Compatible 2D Drafting & 3D CAD",
-//     subtitle:
-//       "Familiar DWG-based 2D drafting paired with direct 3D modeling and mechanical design capabilities for cost-effective engineering seats.",
-//     primaryCta: "Request BricsCAD Demo",
-//     secondaryCta: "View Bricsys",
-//     secondaryHref: "/#products-bricsys",
-//     icon: Compass,
-//     mainImage: bricsCadIcon,
-//     mainImageAlt: "BricsCAD Logo",
-//     isLogoCard: true,
-//     galleryImages: [
-//       {
-//         src: bricsCadIcon,
-//         alt: "BricsCAD icon",
-//         caption: "BricsCAD",
-//         maxClass: "max-w-[60px]",
-//       },
-//       {
-//         src: gmmsplBanner,
-//         alt: "GMMSPL Banner",
-//         caption: "2D / 3D CAD",
-//         maxClass: "max-w-[90px]",
-//       },
-//     ],
-//     metricLabel: "File Standard",
-//     metricValue: "Native .DWG",
-//     visualTag: "BRICSYS // 2D DRAFTING & 3D MODELING",
-//     visualTitle: "Seamless DWG Compatibility & 3D Design",
-//     visualDesc:
-//       "Adopt fast 2D drafting and 3D modeling with minimal retraining for engineering and manufacturing teams.",
-//     highlights: [
-//       "Native DWG compatibility for 2D drawings, blocks & annotations",
-//       "Direct 3D modeling and mechanical assembly capabilities",
-//       "Flexible licensing options for growing engineering teams",
-//     ],
-//     stats: [
-//       { label: "Format", value: "Native DWG" },
-//       { label: "Modes", value: "2D & 3D CAD" },
-//       { label: "Adoption", value: "Fast Onboarding" },
-//     ],
-//   },
-
-//   // 6. PRODUCT: MESYS
-//   {
-//     id: "product-mesys",
-//     theme: "mesys",
-//     eyebrow: "// 06 · PRODUCT CAROUSEL · MESYS",
-//     badge: "Machine Element Analysis",
-//     title: "Mesys Shaft, Rolling Bearing & Gear Calculation Suite",
-//     subtitle:
-//       "Specialized engineering calculation software for shafts, rolling bearings, gears, and bolted/press connections in mechanical power transmission.",
-//     primaryCta: "Request Mesys Info",
-//     secondaryCta: "View Mesys",
-//     secondaryHref: "/#products-mesys",
-//     icon: Gauge,
-//     mainImage: gmmsplBanner,
-//     mainImageAlt: "GMMSPL and Mesys Mechanical Engineering",
-//     galleryImages: [
-//       {
-//         src: gmmsplBanner,
-//         alt: "GMMSPL Banner",
-//         caption: "Machine Elements",
-//         maxClass: "max-w-[90px]",
-//       },
-//       {
-//         src: ptcLogo,
-//         alt: "PTC logo",
-//         caption: "CAD Integration",
-//         maxClass: "max-w-[78px]",
-//       },
-//     ],
-//     metricLabel: "Calculation Scope",
-//     metricValue: "Shafts · Bearings · Gears",
-//     visualTag: "MESYS // MECHANICAL DRIVETRAIN CALCULATION",
-//     visualTitle: "Precision Bearing Life & Shaft Deflection",
-//     visualDesc:
-//       "Verify bearing rating life, shaft stiffness, gear contact/root stresses, and connection loads quickly and accurately.",
-//     highlights: [
-//       "Rolling bearing life, internal load distribution & clearance checks",
-//       "Shaft bending, deflection, and critical speed calculations",
-//       "Cylindrical/bevel gear & mechanical connection sizing",
-//     ],
-//     stats: [
-//       { label: "Bearings", value: "Life & Load" },
-//       { label: "Shafts", value: "Deflection" },
-//       { label: "Gears", value: "Stress Checks" },
-//     ],
-//   },
-
-//   // 7. PRODUCT: GRABERT
-//   {
-//     id: "product-grabert",
-//     theme: "grabert",
-//     eyebrow: "// 07 · PRODUCT CAROUSEL · GRABERT",
-//     badge: "Industrial CAD & Utilities",
-//     title: "Grabert Engineering Software & CAD Utilities",
-//     subtitle:
-//       "Specialized engineering and CAD productivity solutions supporting reliable drafting, design workflows, and technical operations.",
-//     primaryCta: "Request Grabert Info",
-//     secondaryCta: "View Grabert",
-//     secondaryHref: "/#products-grabert",
-//     icon: ShieldCheck,
-//     mainImage: graebertLogo,
-//     mainImageAlt: "Grabert / Graebert Logo",
-//     isLogoCard: true,
-//     galleryImages: [
-//       {
-//         src: graebertLogo,
-//         alt: "Graebert logo",
-//         caption: "Graebert",
-//         maxClass: "max-w-[92px]",
-//       },
-//       {
-//         src: aresIcon,
-//         alt: "ARES icon",
-//         caption: "CAD Utilities",
-//         maxClass: "max-w-[56px]",
-//       },
-//       {
-//         src: gmmsplBanner,
-//         alt: "GMMSPL Banner",
-//         caption: "GMMSPL",
-//         maxClass: "max-w-[90px]",
-//       },
-//     ],
-//     metricLabel: "Workflow Focus",
-//     metricValue: "CAD & Utilities",
-//     visualTag: "GRABERT // INDUSTRIAL ENGINEERING TOOLS",
-//     visualTitle: "Streamlined Design & Drafting Utilities",
-//     visualDesc:
-//       "Equip engineering teams with practical CAD tools that support consistent documentation and everyday design tasks.",
-//     highlights: [
-//       "Practical CAD & engineering software tools for daily workflows",
-//       "Consistent drawing and design file handling across teams",
-//       "Backed by GMMSPL consultation and technical support",
-//     ],
-//     stats: [
-//       { label: "Category", value: "CAD Utilities" },
-//       { label: "Workflow", value: "Streamlined" },
-//       { label: "Support", value: "GMMSPL Team" },
-//     ],
-//   },
-// ];
-
-// export default function HeroSection() {
-//   const [activeIndex, setActiveIndex] = useState(0);
-//   const [paused, setPaused] = useState(false);
-//   const [selectedGalleryIdx, setSelectedGalleryIdx] = useState(-1);
-
-//   useEffect(() => {
-//     setSelectedGalleryIdx(-1);
-//   }, [activeIndex]);
-
-//   useEffect(() => {
-//     if (paused) return;
-//     const timer = setInterval(() => {
-//       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-//     }, AUTO_SLIDE_MS);
-//     return () => clearInterval(timer);
-//   }, [paused, activeIndex]);
-
-//   const slide = HERO_SLIDES[activeIndex];
-//   const SlideIcon = slide.icon;
-//   const t = SLIDE_THEMES[slide.theme] || SLIDE_THEMES.gmmspl;
-
-//   const activeGalleryItem =
-//     selectedGalleryIdx >= 0 &&
-//     slide.galleryImages &&
-//     slide.galleryImages[selectedGalleryIdx]
-//       ? slide.galleryImages[selectedGalleryIdx]
-//       : null;
-
-//   const previewImage = activeGalleryItem
-//     ? activeGalleryItem.src
-//     : slide.mainImage;
-//   const previewAlt = activeGalleryItem
-//     ? activeGalleryItem.alt
-//     : slide.mainImageAlt;
-//   const isPreviewLogo = Boolean(activeGalleryItem) || Boolean(slide.isLogoCard);
-
-//   const handlePrev = () => {
-//     setActiveIndex(
-//       (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
-//     );
-//   };
-
-//   const handleNext = () => {
-//     setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-//   };
-
-//   return (
-//     <section
-//       onMouseEnter={() => setPaused(true)}
-//       onMouseLeave={() => setPaused(false)}
-//       className="relative overflow-hidden border-b border-white/10 bg-[#090D16] pt-10 pb-16 text-slate-100 md:pt-14 md:pb-24"
-//     >
-//       {/* Engineering Grid + Ambient Cyan & Orange Glows */}
-//       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-//         <div
-//           className="h-full w-full opacity-[0.14]"
-//           style={{
-//             backgroundImage:
-//               "linear-gradient(to right, rgba(0, 210, 255, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 210, 255, 0.22) 1px, transparent 1px)",
-//             backgroundSize: "64px 64px",
-//           }}
-//         />
-//         <motion.div
-//           animate={{ x: [0, 32, 0], y: [0, -20, 0] }}
-//           transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
-//           className={`absolute -top-24 -left-24 h-96 w-96 rounded-full blur-3xl transition-colors duration-500 ${t.glow}`}
-//         />
-//         <motion.div
-//           animate={{ x: [0, -30, 0], y: [0, 24, 0] }}
-//           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-//           className="absolute right-0 bottom-0 h-96 w-96 rounded-full bg-[#FF6B00]/12 blur-3xl"
-//         />
-//       </div>
-
-//       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-//         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-//           {/* Left Column: Auto-Sliding Copy, Highlights & 5s Carousel Controls */}
-//           <div className="lg:col-span-6">
-//             <AnimatePresence mode="wait">
-//               <motion.div
-//                 key={slide.id}
-//                 initial={{ opacity: 0, y: 14 }}
-//                 animate={{ opacity: 1, y: 0 }}
-//                 exit={{ opacity: 0, y: -14 }}
-//                 transition={{ duration: 0.28, ease: "easeOut" }}
-//               >
-//                 <div className="flex flex-wrap items-center gap-2.5">
-//                   <span
-//                     className={`font-mono text-xs uppercase tracking-[0.18em] ${t.eyebrow}`}
-//                   >
-//                     {slide.eyebrow}
-//                   </span>
-//                   <Badge
-//                     variant="outline"
-//                     className={`font-mono text-[11px] ${t.badge}`}
-//                   >
-//                     {slide.badge}
-//                   </Badge>
-//                 </div>
-
-//                 <h1 className="mt-4 font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl xl:text-[52px]">
-//                   {slide.title}
-//                 </h1>
-
-//                 <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
-//                   {slide.subtitle}
-//                 </p>
-
-//                 <ul className="mt-6 space-y-2.5">
-//                   {slide.highlights.map((item) => (
-//                     <li
-//                       key={item}
-//                       className="flex items-start gap-2.5 text-sm text-slate-300"
-//                     >
-//                       <CheckCircle2
-//                         className={`mt-0.5 h-4 w-4 shrink-0 ${t.check}`}
-//                       />
-//                       <span>{item}</span>
-//                     </li>
-//                   ))}
-//                 </ul>
-
-//                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
-//                   <Button
-//                     asChild
-//                     size="lg"
-//                     className="group rounded-xl border border-[#FF6B00]/50 bg-[#FF6B00] px-6 font-semibold text-white shadow-[0_0_24px_rgba(255,107,0,0.35)] transition-all duration-300 hover:border-orange-300 hover:bg-[#E05E00] hover:shadow-[0_0_32px_rgba(255,107,0,0.55)]"
-//                   >
-//                     <a href="/#contact" className="flex items-center gap-2">
-//                       <span>{slide.primaryCta}</span>
-//                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-//                     </a>
-//                   </Button>
-
-//                   <Button
-//                     asChild
-//                     size="lg"
-//                     variant="outline"
-//                     className={`rounded-xl border-white/15 bg-white/[0.04] px-6 font-semibold text-white backdrop-blur-sm transition-all ${t.secondaryBtn}`}
-//                   >
-//                     <a href={slide.secondaryHref}>{slide.secondaryCta}</a>
-//                   </Button>
-//                 </div>
-//               </motion.div>
-//             </AnimatePresence>
-
-//             {/* 5-Second Auto-Slide Progress Bar & Controls */}
-//             <div className="mt-9 border-t border-white/10 pt-5">
-//               <div className="mb-3 h-1 w-full overflow-hidden rounded-full bg-white/10">
-//                 <motion.div
-//                   key={`${slide.id}-${paused ? "paused" : "running"}`}
-//                   initial={{ width: "0%" }}
-//                   animate={{ width: paused ? undefined : "100%" }}
-//                   transition={{
-//                     duration: AUTO_SLIDE_MS / 1000,
-//                     ease: "linear",
-//                   }}
-//                   className={`h-full rounded-full bg-gradient-to-r ${t.barGradient}`}
-//                 />
-//               </div>
-
-//               <div className="flex flex-wrap items-center justify-between gap-4">
-//                 <div className="flex items-center gap-2">
-//                   {HERO_SLIDES.map((item, idx) => {
-//                     const isCurrent = idx === activeIndex;
-//                     const itemTheme =
-//                       SLIDE_THEMES[item.theme] || SLIDE_THEMES.gmmspl;
-//                     return (
-//                       <button
-//                         key={item.id}
-//                         type="button"
-//                         onClick={() => setActiveIndex(idx)}
-//                         aria-label={`Show slide ${idx + 1}: ${item.badge}`}
-//                         className={`h-2.5 rounded-full transition-all duration-300 ${
-//                           isCurrent
-//                             ? `w-9 bg-gradient-to-r ${itemTheme.dotGradient}`
-//                             : "w-2.5 bg-white/20 hover:bg-white/40"
-//                         }`}
-//                       />
-//                     );
-//                   })}
-//                 </div>
-
-//                 <div className="flex items-center gap-2">
-//                   <span className="mr-2 font-mono text-xs text-slate-400">
-//                     0{activeIndex + 1} / 0{HERO_SLIDES.length} ·{" "}
-//                     {paused ? "Paused" : "5s Auto"}
-//                   </span>
-//                   <Button
-//                     type="button"
-//                     size="icon"
-//                     variant="outline"
-//                     onClick={handlePrev}
-//                     aria-label="Previous Slide"
-//                     className={`h-9 w-9 rounded-lg border-white/15 bg-white/[0.03] text-slate-200 ${t.navBtn}`}
-//                   >
-//                     <ChevronLeft className="h-4 w-4" />
-//                   </Button>
-//                   <Button
-//                     type="button"
-//                     size="icon"
-//                     variant="outline"
-//                     onClick={handleNext}
-//                     aria-label="Next Slide"
-//                     className={`h-9 w-9 rounded-lg border-white/15 bg-white/[0.03] text-slate-200 ${t.navBtn}`}
-//                   >
-//                     <ChevronRight className="h-4 w-4" />
-//                   </Button>
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-
-//           {/* Right Column: Main Visual + Multi-Image Switcher + Slide Summary */}
-//           <div className="lg:col-span-6">
-//             <AnimatePresence mode="wait">
-//               <motion.div
-//                 key={slide.id}
-//                 initial={{ opacity: 0, scale: 0.98, y: 12 }}
-//                 animate={{ opacity: 1, scale: 1, y: 0 }}
-//                 exit={{ opacity: 0, scale: 0.98, y: -12 }}
-//                 transition={{ duration: 0.3, ease: "easeOut" }}
-//                 className={`relative overflow-hidden rounded-2xl border p-4 shadow-[0_24px_65px_rgba(0,0,0,0.7)] transition-all duration-300 sm:p-5 ${t.card}`}
-//               >
-//                 <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-//                   <span
-//                     className={`font-mono text-[11px] uppercase tracking-wider ${t.tagText}`}
-//                   >
-//                     {slide.visualTag}
-//                   </span>
-//                   <div
-//                     className={`flex h-9 w-9 items-center justify-center rounded-xl border ${t.iconBox}`}
-//                   >
-//                     <SlideIcon className="h-4 w-4" />
-//                   </div>
-//                 </div>
-
-//                 {/* Main Visual Preview Frame */}
-//                 <div className="relative mt-4 overflow-hidden rounded-xl border border-white/10 bg-[#060A13]">
-//                   {!isPreviewLogo ? (
-//                     <img
-//                       src={slide.mainImage}
-//                       alt={slide.mainImageAlt}
-//                       className="h-auto w-full object-cover"
-//                     />
-//                   ) : (
-//                     <div className="flex min-h-[210px] flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#0B1324] via-[#070B14] to-[#0D1526] p-6">
-//                       <BrandLogo
-//                         src={previewImage}
-//                         alt={previewAlt}
-//                         className="h-16 w-auto max-w-[240px]"
-//                       />
-//                       {activeGalleryItem && (
-//                         <span className="font-mono text-xs uppercase tracking-widest text-slate-300">
-//                           {activeGalleryItem.caption}
-//                         </span>
-//                       )}
-//                     </div>
-//                   )}
-
-//                   <div className="pointer-events-none flex items-center justify-between border-t border-white/10 bg-[#070B14]/95 px-4 py-2">
-//                     <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-cyan-300">
-//                       <Sparkles className="h-3.5 w-3.5 text-[#FF6B00]" />
-//                       {activeGalleryItem
-//                         ? `Preview: ${activeGalleryItem.caption}`
-//                         : slide.badge}
-//                     </span>
-//                     <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-300">
-//                       <ShieldIcon className="h-3.5 w-3.5 text-emerald-400" />
-//                       GMMSPL
-//                     </span>
-//                   </div>
-//                 </div>
-
-//                 {/* Multi-Image Thumbnails for Current Slide */}
-//                 {slide.galleryImages && slide.galleryImages.length > 0 && (
-//                   <div className="mt-3.5">
-//                     <div className="mb-2 flex items-center justify-between">
-//                       <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-400">
-//                         <Images className="h-3.5 w-3.5 text-[#00D2FF]" />
-//                         Slide Images ({slide.galleryImages.length + 1})
-//                       </span>
-//                       <button
-//                         type="button"
-//                         onClick={() => setSelectedGalleryIdx(-1)}
-//                         className={`font-mono text-[10px] uppercase tracking-wider transition-colors ${
-//                           selectedGalleryIdx === -1
-//                             ? "font-semibold text-[#FF6B00]"
-//                             : "text-slate-400 hover:text-white"
-//                         }`}
-//                       >
-//                         Primary View
-//                       </button>
-//                     </div>
-
-//                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-//                       <button
-//                         type="button"
-//                         onClick={() => setSelectedGalleryIdx(-1)}
-//                         className={`flex flex-col items-center justify-center rounded-xl border p-2 text-center transition-all ${
-//                           selectedGalleryIdx === -1
-//                             ? "border-[#00D2FF]/70 bg-[#00D2FF]/15 text-white"
-//                             : "border-white/10 bg-[#0B1120]/80 text-slate-300 hover:border-white/25"
-//                         }`}
-//                       >
-//                         {slide.isLogoCard ? (
-//                           <div className="flex h-7 w-full items-center justify-center">
-//                             <BrandLogo
-//                               src={slide.mainImage}
-//                               alt={slide.mainImageAlt}
-//                               className="h-6 w-auto max-w-[82px]"
-//                             />
-//                           </div>
-//                         ) : (
-//                           <img
-//                             src={slide.mainImage}
-//                             alt={slide.mainImageAlt}
-//                             className="h-7 w-full rounded object-cover"
-//                           />
-//                         )}
-//                         <span className="mt-1 truncate font-mono text-[10px]">
-//                           Main Visual
-//                         </span>
-//                       </button>
-
-//                       {slide.galleryImages.map((imgItem, gIdx) => {
-//                         const isSelected = selectedGalleryIdx === gIdx;
-//                         return (
-//                           <button
-//                             key={imgItem.caption}
-//                             type="button"
-//                             onClick={() => setSelectedGalleryIdx(gIdx)}
-//                             className={`flex flex-col items-center justify-center rounded-xl border p-2 text-center transition-all ${
-//                               isSelected
-//                                 ? "border-[#00D2FF]/70 bg-[#00D2FF]/15 text-white"
-//                                 : "border-white/10 bg-[#0B1120]/80 text-slate-300 hover:border-white/25"
-//                             }`}
-//                           >
-//                             <div className="flex h-7 w-full items-center justify-center">
-//                               <BrandLogo
-//                                 src={imgItem.src}
-//                                 alt={imgItem.alt}
-//                                 className={`h-6 w-auto ${imgItem.maxClass}`}
-//                               />
-//                             </div>
-//                             <span className="mt-1 truncate font-mono text-[10px]">
-//                               {imgItem.caption}
-//                             </span>
-//                           </button>
-//                         );
-//                       })}
-//                     </div>
-//                   </div>
-//                 )}
-
-//                 {/* Highlight Summary Box */}
-//                 <div className="mt-4 rounded-xl border border-white/10 bg-[#070B14] p-4">
-//                   <div className="flex items-center justify-between gap-2">
-//                     <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-//                       {slide.metricLabel}
-//                     </span>
-//                     <span className="font-display text-lg font-bold text-white sm:text-xl">
-//                       {slide.metricValue}
-//                     </span>
-//                   </div>
-
-//                   <h2 className="mt-3 font-display text-base font-bold text-white">
-//                     {slide.visualTitle}
-//                   </h2>
-//                   <p className="mt-1 text-xs leading-relaxed text-slate-400">
-//                     {slide.visualDesc}
-//                   </p>
-//                 </div>
-
-//                 {/* 3 Quick Specs */}
-//                 <div className="mt-3.5 grid grid-cols-3 gap-2.5">
-//                   {slide.stats.map((st) => (
-//                     <div
-//                       key={st.label}
-//                       className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-2.5"
-//                     >
-//                       <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-//                         {st.label}
-//                       </div>
-//                       <div className="mt-0.5 font-display text-xs font-semibold text-white sm:text-sm">
-//                         {st.value}
-//                       </div>
-//                     </div>
-//                   ))}
-//                 </div>
-//               </motion.div>
-//             </AnimatePresence>
-//           </div>
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }

@@ -1,3 +1,7 @@
+// 
+
+
+
 import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
@@ -151,6 +155,9 @@ export default function TechnicalSupport() {
   const rootRef = useRef(null);
   const tabRef = useRef(null);
 
+  // Drag position (kept while the page is open)
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+
   const toggle = () => {
     if (!open && tabRef.current) {
       setPanelRight(Math.round(tabRef.current.getBoundingClientRect().width) + 12);
@@ -194,9 +201,25 @@ export default function TechnicalSupport() {
 
   return (
     <div ref={rootRef}>
-      {/* ---------- COLLAPSED TAB ---------- */}
-      <div
-        className="fixed right-0 top-1/2 z-40 -translate-y-1/2"
+      {/* ---------- COLLAPSED TAB (draggable) ---------- */}
+      <motion.div
+        className="fixed right-0 top-1/2 z-40 -translate-y-1/2 cursor-grab active:cursor-grabbing"
+        style={{ x: position.x, y: position.y }}
+        drag
+        dragMomentum={false}
+        dragElastic={0.12}
+        dragConstraints={{
+          left: typeof window !== "undefined" ? -window.innerWidth + 80 : -300,
+          right: 20,
+          top: typeof window !== "undefined" ? -window.innerHeight / 2 + 40 : -200,
+          bottom: typeof window !== "undefined" ? window.innerHeight / 2 - 40 : 200,
+        }}
+        onDragEnd={(_, info) => {
+          setPosition((prev) => ({
+            x: prev.x + info.offset.x,
+            y: prev.y + info.offset.y,
+          }));
+        }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
@@ -307,7 +330,7 @@ export default function TechnicalSupport() {
             </motion.button>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* ---------- EXPANDED PANEL ---------- */}
       <AnimatePresence>

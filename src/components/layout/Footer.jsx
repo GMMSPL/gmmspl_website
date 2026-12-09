@@ -66,8 +66,8 @@ const FOOTER_COLUMNS = [
   {
     heading: "Products",
     links: [
-      { label: "PTC (Creo, Windchill, Mathcad)", to: "/products/ptc" },
-      { label: "Cimatron (Mold, Die & CAM)", to: "/products/cimatron" },
+      { label: "PTC", to: "/products/ptc" },
+      { label: "Cimatron", to: "/products/cimatron" },
       { label: "BricsCad", to: "/products/BricsCad" },
       { label: "MESYS", to: "/products/Mesys" },
       { label: "Altair ", to: "/products/altair" },
@@ -76,8 +76,8 @@ const FOOTER_COLUMNS = [
   {
     heading: "Services",
     links: [
-      { label: "PTC Digital Thread (SLM/ALM/PLM)", to: "/service/PtcDigitalThread" },
-      { label: "CAD Customization & APIs", to: "/service/EngineeringAutomationPage" },
+      { label: "PTC Digital Thread", to: "/service/PtcDigitalThread" },
+      { label: "CAD Customization", to: "/service/EngineeringAutomationPage" },
       { label: "Talent Acquisition & Training", to: "/service/TalentAcquisition" },
       // { label: "Augmented Reality (AR)", to: "/#services-ar" },
     ],
@@ -86,12 +86,12 @@ const FOOTER_COLUMNS = [
 
 /* All hover classes are full strings so Tailwind can detect them */
 const SOCIALS = [
-  {
-    label: "Official Website",
-    href: "https://gmmspl.com/",
-    icon: Globe,
-    hover: "hover:border-[#00D2FF]/60 hover:text-[#00D2FF] hover:shadow-[0_0_22px_rgba(0,210,255,0.4)]",
-  },
+  // {
+  //   label: "Official Website",
+  //   href: "https://gmmspl.com/",
+  //   icon: Globe,
+  //   hover: "hover:border-[#00D2FF]/60 hover:text-[#00D2FF] hover:shadow-[0_0_22px_rgba(0,210,255,0.4)]",
+  // },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/company/gm-manufacturing-services-pvt.-ltd./",

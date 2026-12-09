@@ -16,7 +16,7 @@ import {
   Sigma,
   GitBranch,
   BookOpen,
-  Glasses,
+  ListChecks,
   Play,
   ArrowUpRight,
   CheckCircle2,
@@ -33,7 +33,7 @@ import ptcLogo from "@/assets/logo/ptc/ptc.png";
 import creoLogo from "@/assets/logo/ptc/creo.png";
 import windchillLogo from "@/assets/logo/ptc/windchill.png";
 import arbortextLogo from "@/assets/logo/ptc/arbortext_CMYK_KO-gr.png";
-import vuforiaLogo from "@/assets/logo/ptc/vuforia.png";
+import codebeamerLogo from "@/assets/logo/ptc/codebeamer.png";
 import ptcIcon from "@/assets/logo/common/ptc icon.png";
 
 
@@ -178,31 +178,31 @@ const PRODUCTS = [
     image: null,
   },
   {
-    id: "ptc-vuforia",
-    name: "PTC Vuforia",
-    short: "Vuforia",
-    logo: vuforiaLogo,
-    icon: Glasses,
-    tagline: "Industrial Augmented Reality (AR) work instructions",
+    id: "ptc-codebeamer",
+    name: "PTC Codebeamer",
+    short: "Codebeamer",
+    logo: codebeamerLogo,
+    icon: ListChecks,
+    tagline: "Application Lifecycle Management (ALM) for product & software engineering",
     overview:
-      "Vuforia brings industrial augmented reality to the shop floor and the field. Digital work instructions, remote assistance and guided procedures overlay on real equipment, using the same product data your engineers already maintain.",
+      "Codebeamer is PTC's ALM platform for developing complex products and software. It brings requirements, risks and tests together with traceability, and supports product line engineering for managing variants.",
     features: [
-      "AR work instructions for assembly & service",
-      "Remote expert assistance with live annotations",
-      "Reuse CAD data to create AR experiences",
-      "Works on phones, tablets and headsets",
-      "Quality guidance on the line with visual inspection",
+      "Requirements management with end-to-end traceability",
+      "Risk management, including hazard analysis and FMEA",
+      "Test and quality management",
+      "Product line engineering for variants and reuse",
+      "Agile, Waterfall and hybrid ways of working, with DevOps integrations",
     ],
     gmmspl:
-      "GMMSPL runs AR pilots and rollouts with Vuforia, from first use case to scaled deployment.",
+      "GMMSPL helps teams set up Codebeamer workflows for requirements, risk and test traceability.",
     stats: [
-      { label: "Category", value: "Industrial AR" },
-      { label: "Use", value: "Work Instructions" },
-      { label: "Devices", value: "Mobile · Headset" },
+      { label: "Category", value: "ALM" },
+      { label: "Focus", value: "Traceability" },
+      { label: "Methods", value: "Agile · Waterfall" },
     ],
-    videos: [{ youtubeId: "", title: "Vuforia industrial AR" }],
-    searchQuery: "PTC Vuforia industrial augmented reality",
-    officialUrl: "https://www.ptc.com/en/products/vuforia",
+    videos: [{ youtubeId: "", title: "Codebeamer ALM overview" }],
+    searchQuery: "PTC Codebeamer ALM overview",
+    officialUrl: "https://www.ptc.com/en/products/codebeamer",
     image: null,
   },
 ];
@@ -610,11 +610,11 @@ function ThreadFlow({ reduce }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <span className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">// THE DIGITAL THREAD</span>
         <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
-          One connected flow, from design to the shop floor
+          One connected flow, from requirements to release
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
-          Each PTC product covers one step. Together they keep calculations, models, product data, documentation and
-          AR instructions in sync.
+          Each PTC product covers part of the work. Together they connect calculations, models, product data,
+          documentation, requirements and tests.
         </p>
 
         <div className="relative mt-12">
@@ -650,7 +650,7 @@ function ThreadFlow({ reduce }) {
                     {p.short}
                   </span>
                   <span className="mt-1 max-w-[150px] font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                    {["Design", "Calculate", "Manage", "Document", "Deliver"][i]}
+                    {["Design", "Calculate", "Manage", "Document", "Trace"][i]}
                   </span>
                 </motion.a>
               );
@@ -785,7 +785,7 @@ export default function PtcProductsPage() {
                 transition={{ delay: 0.7 }}
                 className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg"
               >
-                Creo, Mathcad, Windchill, Arbortext and Vuforia — implemented, customized and supported by GMMSPL, an
+                Creo, Mathcad, Windchill, Arbortext and Codebeamer — implemented, customized and supported by GMMSPL, an
                 authorised PTC partner.
               </motion.p>
 

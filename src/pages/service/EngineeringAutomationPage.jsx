@@ -56,6 +56,8 @@ import {
   LineChart,
   Image as ImageIcon,
   Boxes,
+  X,
+  Maximize2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -640,17 +642,109 @@ function ShowcaseTabs() {
 }
 
 /* ========================================================================== */
-/*  COMMAND CUSTOMIZATION – utility explorer                                  */
+/*  COMMAND CUSTOMIZATION – utility explorer (mobile-friendly)                */
 /* ========================================================================== */
+
+/* Natural-height image + tap to zoom, so screenshots stay readable on phones */
+function ScreenshotFrame({ src, label, icon: Icon, onOpen }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!src || failed) {
+    return (
+      <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#0A1620] via-[#0B1218] to-[#160E0A]">
+        <div className="flex flex-col items-center gap-2 text-center">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00D2FF]/35 bg-[#00D2FF]/10 text-[#00D2FF]">
+            <Icon className="h-5 w-5" />
+          </span>
+          <span className="px-3 font-mono text-[10px] uppercase tracking-wider text-slate-400">{label}</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(src, label)}
+      aria-label={`Open ${label} full screen`}
+      className="group relative block w-full overflow-hidden rounded-xl border border-white/10 bg-[#05080F] text-left transition-colors hover:border-[#00D2FF]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]/60"
+    >
+      <img
+        src={src}
+        alt={label}
+        onError={() => setFailed(true)}
+        className="block h-auto max-h-[70vh] w-full object-contain"
+      />
+      <span className="pointer-events-none absolute bottom-2 right-2 flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/60 px-2.5 py-1.5 text-[11px] font-medium text-slate-200 backdrop-blur">
+        <Maximize2 className="h-3.5 w-3.5 text-[#00D2FF]" />
+        Tap to zoom
+      </span>
+    </button>
+  );
+}
+
+function Lightbox({ item, onClose }) {
+  useEffect(() => {
+    if (!item) return;
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [item, onClose]);
+
+  return (
+    <AnimatePresence>
+      {item && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-label={item.label}
+          className="fixed inset-0 z-[100] flex flex-col bg-black/90 p-3 backdrop-blur-sm sm:p-6"
+        >
+          <div className="flex items-center justify-between gap-3 pb-3">
+            <span className="truncate text-sm font-medium text-slate-200">{item.label}</span>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]/60"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-auto rounded-xl" onClick={(e) => e.stopPropagation()}>
+            <img src={item.src} alt={item.label} className="mx-auto h-auto max-h-full w-auto max-w-none sm:max-w-full" />
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 function UtilityExplorer() {
   const [active, setActive] = useState(0);
+  const [zoom, setZoom] = useState(null);
   const u = UTILITIES[active];
   const Icon = u.icon;
+  const hasImage = u.images.some(Boolean);
+
+  const openZoom = (src, label) => setZoom({ src, label });
+  const closeZoom = () => setZoom(null);
+
   return (
     <div className="mt-8 grid gap-5 lg:grid-cols-12">
-      {/* list */}
+      {/* picker: 2-column grid on mobile, vertical list on desktop */}
       <div className="lg:col-span-4">
-        <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+        <div role="tablist" aria-label="Creo utilities" className="grid grid-cols-2 gap-2 lg:grid-cols-1">
           {UTILITIES.map((x, i) => {
             const XI = x.icon;
             const isActive = i === active;
@@ -658,15 +752,17 @@ function UtilityExplorer() {
               <button
                 key={x.id}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => setActive(i)}
-                className={`group relative flex min-w-max items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]/60 lg:min-w-0 ${
+                className={`group relative flex items-center gap-2.5 rounded-xl border px-3 py-3 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]/60 lg:gap-3 lg:px-4 ${
                   isActive
                     ? "border-[#00D2FF]/60 bg-[#00D2FF]/10 shadow-[0_0_24px_rgba(0,210,255,0.15)]"
                     : "border-white/10 bg-white/[0.02] hover:border-white/25"
-                }`}
+                } ${i === UTILITIES.length - 1 && UTILITIES.length % 2 === 1 ? "col-span-2 lg:col-span-1" : ""}`}
               >
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border lg:h-9 lg:w-9 ${
                     isActive
                       ? "border-[#00D2FF]/50 bg-[#00D2FF]/15 text-[#00D2FF]"
                       : "border-white/10 text-slate-400 group-hover:text-white"
@@ -674,7 +770,9 @@ function UtilityExplorer() {
                 >
                   <XI className="h-4 w-4" />
                 </span>
-                <span className={`text-sm font-semibold ${isActive ? "text-white" : "text-slate-300"}`}>{x.name}</span>
+                <span className={`text-[13px] font-semibold leading-tight sm:text-sm ${isActive ? "text-white" : "text-slate-300"}`}>
+                  {x.name}
+                </span>
                 <ArrowRight className={`ml-auto hidden h-4 w-4 lg:block ${isActive ? "text-[#00D2FF]" : "text-slate-600"}`} />
               </button>
             );
@@ -687,27 +785,34 @@ function UtilityExplorer() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={u.id}
-            initial={{ opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -12 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="rounded-2xl border border-white/10 bg-[#0B1218] p-5 sm:p-6"
+            className="rounded-2xl border border-white/10 bg-[#0B1218] p-4 sm:p-6"
           >
-            <div className="flex items-center gap-3">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#FF6B00]/35 bg-[#FF6B00]/10 text-[#FF6B00]">
-                <Icon className="h-6 w-6" />
+            <div className="flex items-start gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#FF6B00]/35 bg-[#FF6B00]/10 text-[#FF6B00] sm:h-12 sm:w-12">
+                <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
               </span>
-              <div>
-                <h4 className="font-display text-xl font-bold text-white">{u.name}</h4>
-                <p className="text-sm text-slate-400">{u.summary}</p>
+              <div className="min-w-0">
+                <h4 className="font-display text-lg font-bold text-white sm:text-xl">{u.name}</h4>
+                <p className="mt-0.5 text-sm leading-relaxed text-slate-400">{u.summary}</p>
               </div>
             </div>
 
             <div className={`mt-5 grid gap-3 ${u.images.length > 1 ? "sm:grid-cols-2" : ""}`}>
               {u.images.map((src, i) => (
-                <Shot key={i} src={src} icon={Icon} label={`${u.name} · ${i + 1}`} tall />
+                <ScreenshotFrame
+                  key={i}
+                  src={src}
+                  icon={Icon}
+                  label={`${u.name}${u.images.length > 1 ? ` · ${i + 1}` : ""}`}
+                  onOpen={openZoom}
+                />
               ))}
             </div>
+            {!hasImage && <p className="mt-2 text-xs text-slate-500">Screenshot coming soon.</p>}
 
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {u.features.map((f, i) => (
@@ -731,6 +836,8 @@ function UtilityExplorer() {
           </motion.div>
         </AnimatePresence>
       </div>
+
+      <Lightbox item={zoom} onClose={closeZoom} />
     </div>
   );
 }
