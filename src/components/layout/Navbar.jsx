@@ -38,6 +38,7 @@ import {
   ScanEye,
   Globe,
   Building2,
+  Bot,  
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -352,6 +353,7 @@ const SERVICES_MENU = [
 const NAV_ITEMS = [
   { key: "home", label: "Home", icon: Home, to: "/", match: (p) => p === "/" },
   { key: "about", label: "About Us", icon: Info, dropdown: true, match: (p) => p.startsWith("/about") },
+  { key: "ai", label: "GMMSPL AI", icon: Bot, to: "/service/AIEngineering", match: (p) => p.startsWith("/service/AIEngineering") },
   { key: "products", label: "Products", icon: Package, dropdown: true, match: () => false },
   { key: "services", label: "Services", icon: Settings, dropdown: true, match: () => false },
   // { key: "government", label: "Government", icon: Landmark, dropdown: true, match: () => false },
@@ -806,9 +808,20 @@ const content = (
                               <Icon className="h-3.5 w-3.5 text-[#00D2FF]/80" />
                               {item.title}
                             </a>
+
+                            
                           );
                         })}
                       </AccordionContent>
+
+                                            <a
+  href="/service/AIEngineering"
+  onClick={(e) => handleNavAction(e, "/service/AIEngineering", true)}
+  className="flex items-center gap-2.5 border-b border-white/10 py-4 text-sm font-semibold text-white hover:text-[#00D2FF]"
+>
+  <Bot className="h-4 w-4 text-[#00D2FF]" />
+  GMMSPL AI
+</a>
                     </AccordionItem>
 
                     <AccordionItem value="products" className="border-white/10">
@@ -818,6 +831,8 @@ const content = (
                           Products
                         </span>
                       </AccordionTrigger>
+
+
                       <AccordionContent className="space-y-3 pl-4 pt-2">
                         {PRODUCTS_MENU.map((product) => {
                           const t = THEME_STYLES[product.theme] || THEME_STYLES.cyan;

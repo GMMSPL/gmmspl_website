@@ -15,6 +15,8 @@ import MesysProductsPage from "@/pages/product/MesysProductsPage";
 import SimsolidPage from "@/pages/product/SimsolidPage";
 import TalentAcquisitionPage from "@/pages/service/TalentAcquisitionServicesPage";
 import EngineeringAutomationPage from "@/pages/service/EngineeringAutomationPage";
+import AIEngineeringServicesPage from "@/pages/service/AIEngineeringServicesPage";
+
 import PtcDigitalThreadPage from "@/pages/service/PtcDigitalThread";
 import CareersPage from "@/pages/careers/CareersPage";
 
@@ -45,6 +47,7 @@ export default function AppRoutes() {
       <Route path="/service/TalentAcquisition" element={<TalentAcquisitionPage />} />
       <Route path="/service/PtcDigitalThread" element={<PtcDigitalThreadPage />} />
       <Route path="/service/EngineeringAutomationPage" element={<EngineeringAutomationPage/>} />
+      <Route path="/service/AIEngineering" element={<AIEngineeringServicesPage />} />
       <Route path="/careers" element={<CareersPage />} />
 
 

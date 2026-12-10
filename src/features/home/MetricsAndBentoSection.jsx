@@ -886,10 +886,14 @@
 //   );
 // }
 
+
+
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence, animate, useInView, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Box, Calculator, Code2, ExternalLink, Eye, Gauge, Landmark } from "lucide-react";
+import {
+  ArrowUpRight, Box, Calculator, Code2, ExternalLink, Eye, Gauge, Landmark, Bot,
+} from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
 import ptcIcon from "@/assets/logo/common/ptc icon.png";
@@ -907,11 +911,21 @@ import codebeamerLogo from "@/assets/logo/ptc/codebeamer.png";
 const toolIcon = (d) =>
   function ToolIcon(props) {
     return (
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <svg
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        {...props}
+      >
         <path d={d} />
       </svg>
     );
   };
+
 // two mold halves, sprue and part cavity
 const MoldIcon = toolIcon("M6 8h15v6h6V8h15v14H6zM6 27h12v5q6 5 12 0v-5h12v13H6zM24 3v11M12 15h.01M36 15h.01");
 // punch plate, shaped punches, strip and die block
@@ -923,7 +937,10 @@ const ElectrodeIcon = toolIcon("M12 4h24v8H12zM18 12v8l3 8h6l3-8v-8M24 31v5M16 3
 
 const PORTFOLIOS = [
   {
-    id: "ptc-portfolio", title: "PTC Technology Portfolio", color: "#40AA1D", logo: ptcIcon,
+    id: "ptc-portfolio",
+    title: "PTC Technology Portfolio",
+    color: "#40AA1D",
+    logo: ptcIcon,
     link: ["PTC Brand Guidelines", "https://www.ptc.com/en/brand-guide/downloads"],
     items: [
       { name: "PTC", src: ptcLogo, role: "Enterprise Partner Ecosystem", href: "/products/ptc" },
@@ -933,60 +950,112 @@ const PORTFOLIOS = [
       { name: "Codebeamer", src: codebeamerLogo, role: "Application Lifecycle Management", href: "/products/ptc#ptc-codebeamer" },
     ],
   },
-{
-  id: "cimatron-portfolio", title: "Cimatron Technology Portfolio", color: "#ED8B00",
-  link: ["Cimatron Official Site", "https://www.cimatron.com/"],
-  items: [
-    { name: "Cimatron", src: cimatronLogo, role: "Tooling, Mold & CAM Suite", href: "/products/cimatron" },
-    { name: "CAD", Icon: Box, role: "Hybrid solid & surface modeling", href: "/products/cimatron#cimatron-cad" },
-    { name: "Mold Design", Icon: MoldIcon, role: "Parting lines & mold bases", href: "/products/cimatron#cimatron-mold" },
-    { name: "Press Tool", Icon: PressIcon, role: "Progressive & transfer dies", href: "/products/cimatron#cimatron-press-tool" },
-    { name: "CAM", Icon: CamIcon, role: "2.5 to 5-axis machining", href: "/products/cimatron#cimatron-cam" },
-    { name: "Electrode", Icon: ElectrodeIcon, role: "Automated EDM electrodes", href: "/products/cimatron#cimatron-electrode" },
-    { name: "DieQuote", Icon: Calculator, role: "Cloud die cost estimation", href: "/products/cimatron#cimatron-diequote" },
-    { name: "Viewer", Icon: Eye, role: "Design & process review", href: "/products/cimatron#cimatron-viewer" },
-  ],
-},
+  {
+    id: "cimatron-portfolio",
+    title: "Cimatron Technology Portfolio",
+    color: "#ED8B00",
+    link: ["Cimatron Official Site", "https://www.cimatron.com/"],
+    items: [
+      { name: "Cimatron", src: cimatronLogo, role: "Tooling, Mold & CAM Suite", href: "/products/cimatron" },
+      { name: "CAD", Icon: Box, role: "Hybrid solid & surface modeling", href: "/products/cimatron#cimatron-cad" },
+      { name: "Mold Design", Icon: MoldIcon, role: "Parting lines & mold bases", href: "/products/cimatron#cimatron-mold" },
+      { name: "Press Tool", Icon: PressIcon, role: "Progressive & transfer dies", href: "/products/cimatron#cimatron-press-tool" },
+      { name: "CAM", Icon: CamIcon, role: "2.5 to 5-axis machining", href: "/products/cimatron#cimatron-cam" },
+      { name: "Electrode", Icon: ElectrodeIcon, role: "Automated EDM electrodes", href: "/products/cimatron#cimatron-electrode" },
+      { name: "DieQuote", Icon: Calculator, role: "Cloud die cost estimation", href: "/products/cimatron#cimatron-diequote" },
+      { name: "Viewer", Icon: Eye, role: "Design & process review", href: "/products/cimatron#cimatron-viewer" },
+    ],
+  },
 ];
 
 const METRICS = [
   { label: "Satisfied Customers", count: 650, color: "text-[#00D2FF]" },
   { label: "Years of Operation", count: 9, color: "text-[#FF6B00]" },
   { label: "Engineering & Growth Team", count: 40, color: "text-[#00D2FF]" },
-  { label: "Focus Areas", text: "CAD · PLM", color: "text-white" },
+  { label: "Focus Areas", text: "CAD · PLM · AI", color: "text-white" },
 ];
 
 /* Each tile + the data shown when it is hovered. `color` drives the accent. */
 const SUITE = [
   {
-    pills: ["PTC Creo", "Windchill PLM", "Mathcad", "Codebeamer ALM"], name: "PTC", sub: "CAD & Digital Thread", logo: ptcIcon, color: "#40AA1D", href: "/products/ptc",
+    pills: ["PTC Creo", "Windchill PLM", "Mathcad", "Codebeamer ALM"],
+    name: "PTC",
+    sub: "CAD & Digital Thread",
+    logo: ptcIcon,
+    color: "#40AA1D",
+    href: "/products/ptc",
     title: "PTC CAD, Simulation & Digital Thread",
     text: "Consultative top-down design and lifecycle workflows with PTC Creo, Mathcad, Windchill, Arbortext and Codebeamer, plus SLM, ALM and PLM.",
   },
-{
-  pills: ["CAD", "Mold Design", "Press Tool", "CAM", "Electrode", "DieQuote", "Viewer"], name: "Cimatron", sub: "CAD · Mold · Die · CAM", logo: cimatronLogo, wide: true, color: "#ED8B00", href: "/products/cimatron",
-  title: "Cimatron CAD, Mold, Die & CAM",
-  text: "Hybrid CAD modeling, mold design, press tools, EDM electrodes, multi-axis CAM machining, cloud die cost estimation and native-data design review built for toolmakers.",
-},
   {
-    pills: ["Multiphysics Simulation", "CAE"], name: "Altair", sub: "CAE & Simulation", logo: altairLogo, wide: true, color: "#38BDF8", href: "/products/altair",
-    title: "Altair Simulation", text: "Multiphysics simulation for diverse engineering teams.",
+    pills: ["CAD", "Mold Design", "Press Tool", "CAM", "Electrode", "DieQuote", "Viewer"],
+    name: "Cimatron",
+    sub: "CAD · Mold · Die · CAM",
+    logo: cimatronLogo,
+    wide: true,
+    color: "#ED8B00",
+    href: "/products/cimatron",
+    title: "Cimatron CAD, Mold, Die & CAM",
+    text: "Hybrid CAD modeling, mold design, press tools, EDM electrodes, multi-axis CAM machining, cloud die cost estimation and native-data design review built for toolmakers.",
   },
   {
-    pills: ["DWG CAD", "3D Design"], name: "BricsCAD", sub: "DWG CAD Platform", logo: bricsCadIcon, color: "#00D2FF", href: "/products/BricsCad",
-    title: "BricsCAD", text: "DWG and 3D design tools for diverse engineering teams.",
+    pills: ["Multiphysics Simulation", "CAE"],
+    name: "Altair",
+    sub: "CAE & Simulation",
+    logo: altairLogo,
+    wide: true,
+    color: "#38BDF8",
+    href: "/products/altair",
+    title: "Altair Simulation",
+    text: "Multiphysics simulation for diverse engineering teams.",
   },
   {
-    pills: ["Machine Elements", "Calculations"], name: "MESYS", sub: "Machine Elements", Icon: Gauge, color: "#38BDF8", href: "/products/Mesys",
-    title: "MESYS", text: "Machine element calculations for engineering design.",
+    pills: ["DWG CAD", "3D Design"],
+    name: "BricsCAD",
+    sub: "DWG CAD Platform",
+    logo: bricsCadIcon,
+    color: "#00D2FF",
+    href: "/products/BricsCad",
+    title: "BricsCAD",
+    text: "DWG and 3D design tools for diverse engineering teams.",
   },
   {
-    pills: ["Model Automation", "Drawing Automation", "All CAD Applications"], name: "Automation", sub: "CAD Customization", Icon: Code2, color: "#00D2FF", href: "/service/EngineeringAutomationPage",
+    pills: ["Machine Elements", "Calculations"],
+    name: "MESYS",
+    sub: "Machine Elements",
+    Icon: Gauge,
+    color: "#38BDF8",
+    href: "/products/Mesys",
+    title: "MESYS",
+    text: "Machine element calculations for engineering design.",
+  },
+  {
+    pills: ["LLM Integration", "Computer Vision", "Agentic AI", "AI Engineering"],
+    name: "GMMSPL AI Engineering",
+    sub: "LLM · Vision · Agents",
+    Icon: Bot,
+    color: "#00D2FF",
+    href: "/service/AIEngineering", // ← change this path to match your real route
+    title: "AI that reads drawings, watches the line & finishes the work",
+    text: "LLM integration over your drawings & specs, computer vision for inspection, agentic workflows that call PLM/ERP/CAD, and the engineering that keeps models reliable in production.",
+  },
+  {
+    pills: ["Model Automation", "Drawing Automation", "All CAD Applications"],
+    name: "Automation",
+    sub: "CAD Customization",
+    Icon: Code2,
+    color: "#00D2FF",
+    href: "/service/EngineeringAutomationPage",
     title: "CAD Automation & Customization",
     text: "We customize and automate models, drawings and repetitive tasks in all CAD applications.",
   },
   {
-    pills: ["Recruitment", "Contract Staffing", "Corporate Training"], name: "Talent", sub: "Staffing & Training", Icon: Landmark, color: "#FF6B00", href: "/service/TalentAcquisition",
+    pills: ["Recruitment", "Contract Staffing", "Corporate Training"],
+    name: "Talent",
+    sub: "Staffing & Training",
+    Icon: Landmark,
+    color: "#FF6B00",
+    href: "/service/TalentAcquisition",
     title: "Talent Acquisition",
     text: "Recruitment, contract staffing and corporate training.",
   },
@@ -996,11 +1065,16 @@ function Counter({ to }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
   const [value, setValue] = useState(0);
+
   useEffect(() => {
     if (!inView) return;
-    const controls = animate(0, to, { duration: 1.8, onUpdate: (v) => setValue(Math.round(v)) });
+    const controls = animate(0, to, {
+      duration: 1.8,
+      onUpdate: (v) => setValue(Math.round(v)),
+    });
     return () => controls.stop();
   }, [inView, to]);
+
   return <span ref={ref}>{value}+</span>;
 }
 
@@ -1011,38 +1085,59 @@ function PartnerSuite() {
   const firstTap = useRef(false);
   const current = SUITE[active];
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, []);
 
   // small delay so passing over a tile on the way to the panel doesn't switch it
   const preview = (i) => {
-    clearTimeout(timer.current);
+    if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setActive(i), 120);
   };
 
   return (
     <div className="mt-10 rounded-2xl border border-white/10 bg-[#090D16] p-4 sm:p-6">
-      <h3 className="mb-4 font-display text-lg font-bold text-white">Engineering & CAD Partner Suite</h3>
+      <h3 className="mb-4 font-display text-lg font-bold text-white">
+        Engineering & CAD Partner Suite
+      </h3>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-8">
         {SUITE.map(({ name, sub, logo, wide, Icon, color, href }, i) => (
           <Link
             key={name}
             to={href}
             onMouseEnter={() => preview(i)}
-            onMouseLeave={() => clearTimeout(timer.current)}
+            onMouseLeave={() => {
+              if (timer.current) clearTimeout(timer.current);
+            }}
             onFocus={() => setActive(i)}
-            onPointerDown={(e) => { firstTap.current = e.pointerType === "touch" && active !== i; }}
+            onPointerDown={(e) => {
+              firstTap.current = e.pointerType === "touch" && active !== i;
+            }}
             onClick={(e) => {
               // touch screens: first tap shows the data, second tap opens the page
-              if (firstTap.current) { e.preventDefault(); setActive(i); }
+              if (firstTap.current) {
+                e.preventDefault();
+                setActive(i);
+              }
               firstTap.current = false;
             }}
-            style={{ borderColor: active === i ? color : undefined, boxShadow: active === i ? `0 10px 30px ${color}33` : undefined }}
+            style={{
+              borderColor: active === i ? color : undefined,
+              boxShadow: active === i ? `0 10px 30px ${color}33` : undefined,
+            }}
             className="flex min-h-[130px] flex-col items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#111827] px-2 py-4 text-center transition-all duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
           >
             <span className="flex h-12 items-center justify-center">
               {logo ? (
-                <BrandLogo src={logo} alt="" fallbackText={name} className={wide ? "max-h-9 w-auto max-w-[120px] object-contain" : "h-11 w-11 rounded-lg object-contain"} />
+                <BrandLogo
+                  src={logo}
+                  alt=""
+                  fallbackText={name}
+                  className={wide ? "max-h-9 w-auto max-w-[120px] object-contain" : "h-11 w-11 rounded-lg object-contain"}
+                />
               ) : (
                 <Icon className="h-9 w-9" style={{ color }} />
               )}
@@ -1053,7 +1148,10 @@ function PartnerSuite() {
         ))}
       </div>
 
-      <div className="mt-4 min-h-[190px] rounded-xl border border-white/10 bg-[#111827]/70 p-5" style={{ borderTopColor: current.color }}>
+      <div
+        className="mt-4 min-h-[190px] rounded-xl border border-white/10 bg-[#111827]/70 p-5"
+        style={{ borderTopColor: current.color }}
+      >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={current.name}
@@ -1067,14 +1165,23 @@ function PartnerSuite() {
                 <h4 className="font-display text-xl font-bold text-white">{current.title}</h4>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{current.text}</p>
               </div>
-              <Link to={current.href} className="inline-flex items-center gap-1 text-sm font-semibold" style={{ color: current.color }}>
+              <Link
+                to={current.href}
+                className="inline-flex items-center gap-1 text-sm font-semibold"
+                style={{ color: current.color }}
+              >
                 Explore {current.name} <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
 
             <ul className="mt-4 flex flex-wrap gap-2 border-t border-white/10 pt-4">
               {current.pills.map((pill) => (
-                <li key={pill} className="rounded-md border border-white/15 px-3 py-1 text-xs text-slate-200">{pill}</li>
+                <li
+                  key={pill}
+                  className="rounded-md border border-white/15 px-3 py-1 text-xs text-slate-200"
+                >
+                  {pill}
+                </li>
               ))}
             </ul>
           </motion.div>
@@ -1096,26 +1203,45 @@ function Portfolio({ id, title, color, logo, link, items }) {
           )}
           <h3 className="font-display text-lg font-bold text-white">{title}</h3>
         </div>
-        <a href={link[1]} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white">
+        <a
+          href={link[1]}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white"
+        >
           {link[0]} <ExternalLink className="h-3 w-3" />
         </a>
       </div>
- 
-        <div
-  className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${
-    items.length > 6 ? "lg:grid-cols-4" : items.length > 5 ? "lg:grid-cols-6" : "lg:grid-cols-5"
-  }`}
->
+
+      <div
+        className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${
+          items.length > 6 ? "lg:grid-cols-4" : items.length > 5 ? "lg:grid-cols-6" : "lg:grid-cols-5"
+        }`}
+      >
         {items.map(({ name, src, Icon, role, href }) => (
-          <Link key={name} to={href} style={{ "--brand": color }} className="group flex flex-col items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#111827] px-3 py-5 text-center transition hover:-translate-y-1 hover:border-[color:var(--brand)] hover:shadow-[0_10px_30px_-8px_var(--brand)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+          <Link
+            key={name}
+            to={href}
+            style={{ "--brand": color }}
+            className="group flex flex-col items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#111827] px-3 py-5 text-center transition hover:-translate-y-1 hover:border-[color:var(--brand)] hover:shadow-[0_10px_30px_-8px_var(--brand)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          >
             <span className="flex h-14 items-center justify-center">
               {src ? (
-                <BrandLogo src={src} alt={`${name} logo`} fallbackText={name} className="max-h-12 w-auto max-w-[170px] object-contain" />
+                <BrandLogo
+                  src={src}
+                  alt={`${name} logo`}
+                  fallbackText={name}
+                  className="max-h-12 w-auto max-w-[170px] object-contain"
+                />
               ) : (
                 <Icon className="h-12 w-12 transition-transform group-hover:scale-110" style={{ color }} />
               )}
             </span>
-            {Icon && <span className="font-display text-sm font-bold text-white group-hover:text-[color:var(--brand)]">{name}</span>}
+            {Icon && (
+              <span className="font-display text-sm font-bold text-white group-hover:text-[color:var(--brand)]">
+                {name}
+              </span>
+            )}
             <span className="text-xs text-slate-400 group-hover:text-white">{role}</span>
           </Link>
         ))}
@@ -1145,7 +1271,7 @@ export default function MetricsAndBentoSection() {
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
             We understand engineering challenges, strengthen team capabilities, and deliver tailored workflows across
-            design, tooling, and enterprise IT.
+            design, tooling, enterprise IT and AI.
           </p>
         </div>
 
