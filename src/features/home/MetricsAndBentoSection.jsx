@@ -1036,8 +1036,8 @@ const SUITE = [
     Icon: Bot,
     color: "#00D2FF",
     href: "/service/AIEngineering", // ← change this path to match your real route
-    title: "AI that reads drawings, watches the line & finishes the work",
-    text: "LLM integration over your drawings & specs, computer vision for inspection, agentic workflows that call PLM/ERP/CAD, and the engineering that keeps models reliable in production.",
+    title: "AI that understands your data, talks to your customers & finishes the work",
+    text: "LLM integration over your documents & data, computer vision for images and video, agentic workflows that call your CRM, ERP and other tools, and the engineering that keeps models reliable in production.",
   },
   {
     pills: ["Model Automation", "Drawing Automation", "All CAD Applications"],

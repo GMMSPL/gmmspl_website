@@ -10,34 +10,35 @@ import {
 import { Link } from "react-router-dom";
 import {
   Flag,
-  Rocket,
   Users,
-  Award,
-  Globe,
-  Cpu,
   Building2,
   GraduationCap,
-  Target,
   Sparkles,
-  TrendingUp,
   Layers,
   Box,
-  Activity,
-  Landmark,
-  Glasses,
   Code2,
   Briefcase,
   ArrowUpRight,
-  CheckCircle2,
-  Clock3,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 /* -------------------------------------------------------------------------- */
-/*  THEMES (full class strings so Tailwind can detect them)                   */
+/*  THEMES, one per phase (full class strings so Tailwind can detect them)    */
 /* -------------------------------------------------------------------------- */
 const THEMES = {
-  ptc: {
+  p1: {
+    card: "border-white/10 bg-[#111827]/75 hover:border-[#00D2FF]/70 hover:bg-[#111827] hover:shadow-[0_16px_45px_rgba(0,210,255,0.18)]",
+    topBar: "bg-gradient-to-r from-[#00D2FF] via-cyan-300 to-[#0088CE]",
+    tag: "text-[#00D2FF]",
+    iconBox:
+      "text-[#00D2FF] group-hover:border-[#00D2FF]/50 group-hover:bg-[#00D2FF]/15",
+    title: "group-hover:text-[#00D2FF]",
+    pill: "border-[#00D2FF]/30 bg-[#00D2FF]/10 text-cyan-100",
+    node: "border-[#00D2FF] shadow-[0_0_18px_rgba(0,210,255,0.7)]",
+    year: "from-[#00D2FF] to-cyan-200",
+    glow: "bg-[#00D2FF]/20",
+  },
+  p2: {
     card: "border-emerald-500/30 bg-gradient-to-br from-[#0E1B1A] via-[#111827] to-[#0B1218] hover:border-emerald-400/80 hover:shadow-[0_18px_48px_rgba(16,185,129,0.22)]",
     topBar: "bg-gradient-to-r from-emerald-400 via-green-400 to-teal-300",
     tag: "text-emerald-400",
@@ -49,241 +50,156 @@ const THEMES = {
     year: "from-emerald-300 to-teal-200",
     glow: "bg-emerald-500/20",
   },
-  cimatron: {
-    card: "border-[#E31E24]/30 bg-gradient-to-br from-[#1C0D10] via-[#111827] to-[#0B0E17] hover:border-[#E31E24]/80 hover:shadow-[0_18px_48px_rgba(227,30,36,0.22)]",
-    topBar: "bg-gradient-to-r from-[#E31E24] via-[#FF4D52] to-[#FF6B00]",
-    tag: "text-[#FF4D52]",
+  p3: {
+    card: "border-[#FF6B00]/30 bg-gradient-to-br from-[#1C120B] via-[#111827] to-[#0B0E17] hover:border-[#FF6B00]/80 hover:shadow-[0_18px_48px_rgba(255,107,0,0.22)]",
+    topBar: "bg-gradient-to-r from-[#FF6B00] via-[#FF9A4D] to-[#FFC48A]",
+    tag: "text-[#FF8A3D]",
     iconBox:
-      "text-[#FF4D52] group-hover:border-[#E31E24]/60 group-hover:bg-[#E31E24]/15",
-    title: "group-hover:text-[#FF4D52]",
-    pill: "border-[#E31E24]/30 bg-[#E31E24]/10 text-red-200",
-    node: "border-[#FF4D52] shadow-[0_0_18px_rgba(227,30,36,0.7)]",
-    year: "from-[#FF4D52] to-[#FF6B00]",
-    glow: "bg-[#E31E24]/20",
-  },
-  altair: {
-    card: "border-[#0088CE]/30 bg-gradient-to-br from-[#0B1724] via-[#111827] to-[#090F1A] hover:border-[#0088CE]/80 hover:shadow-[0_18px_48px_rgba(0,136,206,0.22)]",
-    topBar: "bg-gradient-to-r from-[#0088CE] via-[#38BDF8] to-[#00D2FF]",
-    tag: "text-[#38BDF8]",
-    iconBox:
-      "text-[#38BDF8] group-hover:border-[#0088CE]/60 group-hover:bg-[#0088CE]/15",
-    title: "group-hover:text-[#38BDF8]",
-    pill: "border-[#0088CE]/30 bg-[#0088CE]/10 text-sky-200",
-    node: "border-[#38BDF8] shadow-[0_0_18px_rgba(56,189,248,0.7)]",
-    year: "from-[#38BDF8] to-[#00D2FF]",
-    glow: "bg-[#0088CE]/20",
-  },
-  cyan: {
-    card: "border-white/10 bg-[#111827]/75 hover:border-[#00D2FF]/70 hover:bg-[#111827] hover:shadow-[0_16px_45px_rgba(0,210,255,0.18)]",
-    topBar: "bg-gradient-to-r from-[#00D2FF] via-cyan-300 to-[#FF6B00]",
-    tag: "text-[#00D2FF]",
-    iconBox:
-      "text-[#00D2FF] group-hover:border-[#00D2FF]/50 group-hover:bg-[#00D2FF]/15",
-    title: "group-hover:text-[#00D2FF]",
-    pill: "border-white/10 bg-[#090D16]/80 text-slate-300",
-    node: "border-[#00D2FF] shadow-[0_0_18px_rgba(0,210,255,0.7)]",
-    year: "from-[#00D2FF] to-[#FF6B00]",
-    glow: "bg-[#00D2FF]/20",
+      "text-[#FF8A3D] group-hover:border-[#FF6B00]/60 group-hover:bg-[#FF6B00]/15",
+    title: "group-hover:text-[#FF8A3D]",
+    pill: "border-[#FF6B00]/30 bg-[#FF6B00]/10 text-orange-200",
+    node: "border-[#FF8A3D] shadow-[0_0_18px_rgba(255,107,0,0.7)]",
+    year: "from-[#FF8A3D] to-[#FFC48A]",
+    glow: "bg-[#FF6B00]/20",
   },
 };
 
+const FLAG_FILL = {
+  p1: "#00D2FF",
+  p2: "#10B981",
+  p3: "#FF6B00",
+};
+
 /* -------------------------------------------------------------------------- */
-/*  DUMMY DATA  (2016 → 2027)                                                 */
-/*  Facts such as PTC, Cimatron, Altair, Bricsys, MESYS, Graebert, talent     */
-/*  services, CAD customization, AR and Government verticals are taken from   */
-/*  gmmspl.com. Numbers and dates are placeholders – replace with real ones.  */
+/*  DATA                                                                      */
 /* -------------------------------------------------------------------------- */
-const CURRENT_YEAR = 2026;
+const PHASES = {
+  p1: { name: "Phase 1 · Building Capabilities", range: "2016–2019" },
+  p2: { name: "Phase 2 · Expanding Expertise", range: "2021–2022" },
+  p3: { name: "Phase 3 · Diversifying into New Businesses", range: "2024–2026" },
+};
 
 const CATEGORIES = [
   { id: "all", label: "All" },
-  { id: "partnership", label: "Partnerships" },
-  { id: "product", label: "Products" },
-  { id: "service", label: "Services" },
-  { id: "growth", label: "Growth" },
+  { id: "p1", label: "Building Capabilities" },
+  { id: "p2", label: "Expanding Expertise" },
+  { id: "p3", label: "Diversifying" },
 ];
 
 const MILESTONES = [
   {
-    year: 2016,
-    category: "growth",
-    theme: "cyan",
+    id: "2016",
+    year: "2016",
+    flag: "16",
+    phase: "p1",
     icon: Flag,
-    title: "GMMSPL Founded in Nashik",
+    title: "The Beginning",
     description:
-      "GM Manufacturing Services Pvt. Ltd. starts operations with a small engineering-support team and a clear mission: be the extended arm of our customers' engineering teams.",
-    stat: { value: "10", label: "Founding Team" },
-    tags: ["Foundation", "Nashik HQ"],
+      "GMMSPL was established in Pune with a clear focus on CAD and PLM engineering services. We began by helping businesses improve their product design and engineering processes.",
+    tags: ["CAD / PLM Services"],
   },
   {
-    year: 2017,
-    category: "partnership",
-    theme: "ptc",
-    icon: Box,
-    title: "PTC Creo Channel Partnership",
-    description:
-      "Became an authorised PTC reseller, bringing consultative top-down design with Creo to manufacturers across Maharashtra.",
-    stat: { value: "40+", label: "First Creo Customers" },
-    tags: ["PTC Creo", "CAD"],
-  },
-  {
-    year: 2018,
-    category: "partnership",
-    theme: "cimatron",
+    id: "2017-18",
+    year: "2017–18",
+    flag: "17",
+    phase: "p1",
     icon: Layers,
-    title: "Cimatron Tooling Portfolio Added",
+    title: "Building Our Foundation",
     description:
-      "Launched Cimatron Mold Design, Press Tools, Electrodes and CAM to serve toolmakers and die-makers.",
-    stat: { value: "4", label: "Cimatron Modules" },
-    tags: ["Mold", "Press Tool", "CAM"],
+      "We strengthened our CAD/PLM expertise, built deeper technical capabilities and expanded our customer base across industries.",
+    tags: ["CAD / PLM Services"],
   },
   {
-    year: 2019,
-    category: "product",
-    theme: "ptc",
-    icon: Cpu,
-    title: "Windchill PLM & Mathcad Rollouts",
-    description:
-      "First enterprise PLM implementations went live, together with Mathcad for engineering calculations.",
-    stat: { value: "12", label: "PLM Go-Lives" },
-    tags: ["Windchill", "Mathcad"],
-  },
-  {
-    year: 2020,
-    category: "service",
-    theme: "cyan",
-    icon: Users,
-    title: "100% Remote Support During Lockdown",
-    description:
-      "Moved technical support, training and onboarding online, keeping customers productive through the pandemic.",
-    stat: { value: "24/7", label: "Online Support" },
-    tags: ["Remote", "Training"],
-  },
-  {
-    year: 2021,
-    category: "service",
-    theme: "cyan",
+    id: "2019",
+    year: "2019",
+    flag: "19",
+    phase: "p1",
     icon: Briefcase,
-    title: "Talent Acquisition Services Launched",
+    title: "Expanding into Recruitment",
     description:
-      "Introduced recruitment, contract staffing, training & placement and corporate training programs.",
-    stat: { value: "300+", label: "Engineers Placed" },
-    tags: ["Recruitment", "Staffing"],
+      "We extended our services into recruitment, helping engineering and technology companies find the right talent for their business needs.",
+    tags: ["Recruitment Services"],
   },
   {
-    year: 2022,
-    category: "service",
-    theme: "cyan",
+    id: "2021",
+    year: "2021",
+    flag: "21",
+    phase: "p2",
     icon: Code2,
-    title: "CAD Customization & Automation Lab",
+    title: "Embracing CAD Automation",
     description:
-      "Built a dedicated lab for parameter drivers, macros and BOM/model automation across PTC and Cimatron.",
-    stat: { value: "60+", label: "Automations Delivered" },
-    tags: ["APIs", "Automation"],
+      "We entered CAD automation, developing customised solutions that automate repetitive engineering tasks, improve productivity and streamline design workflows.",
+    tags: ["CAD Automation"],
   },
   {
-    year: 2023,
-    category: "product",
-    theme: "ptc",
-    icon: Glasses,
-    title: "Vuforia AR & Arbortext Offerings",
+    id: "2022",
+    year: "2022",
+    flag: "22",
+    phase: "p2",
+    icon: GraduationCap,
+    title: "Training & Placement",
     description:
-      "Expanded the digital thread with industrial augmented reality and technical publication solutions.",
-    stat: { value: "15", label: "AR Pilots" },
-    tags: ["Vuforia", "Arbortext", "AR"],
+      "We started training and placement services to bridge the gap between industry needs and available technical skills, helping aspiring professionals build careers in engineering and technology.",
+    tags: ["Training & Placement"],
   },
   {
-    year: 2024,
-    category: "partnership",
-    theme: "altair",
-    icon: Activity,
-    title: "Altair, Bricsys, MESYS & Graebert Onboarded",
+    id: "2024",
+    year: "2024",
+    flag: "24",
+    phase: "p3",
+    icon: Building2,
+    title: "Entering Manufacturing – Aumworx",
     description:
-      "Added multiphysics simulation, DWG-based CAD and machine element calculation to the partner suite.",
-    stat: { value: "4", label: "New Partners" },
-    tags: ["Altair", "BricsCAD", "MESYS", "ARES"],
+      "A major milestone in our journey. We ventured into manufacturing with Aumworx, establishing a hot forging facility in Chakan, Pune, serving the automotive and defence sectors.",
+    tags: ["Hot Forging Manufacturing"],
   },
   {
-    year: 2025,
-    category: "growth",
-    theme: "cyan",
-    icon: Award,
-    title: "650+ Satisfied Customers",
+    id: "2025",
+    year: "2025",
+    flag: "25",
+    phase: "p3",
+    icon: Box,
+    title: "Expanding into CAD Customisation",
     description:
-      "Crossed 650 customers and a 40+ strong engineering and growth team, with repeat business above 80%.",
-    stat: { value: "650+", label: "Customers" },
-    tags: ["Customer Success", "Scale"],
+      "We started CAD customisation services, tailoring CAD software to each customer's products, standards and design processes, so their engineering teams work faster with tools built around them.",
+    tags: ["CAD Customisation"],
   },
   {
-    year: 2026,
-    category: "service",
-    theme: "altair",
-    icon: Landmark,
-    title: "E-Governance & Smart Cities Practice",
+    id: "2026",
+    year: "2026",
+    flag: "26",
+    phase: "p3",
+    icon: Sparkles,
+    title: "Launching Trendworx – Agentic AI",
     description:
-      "Opened the government vertical with digital governance and smart-city engineering programs.",
-    stat: { value: "3", label: "Pilot Cities" },
-    tags: ["E-Governance", "Smart Cities"],
-  },
-  {
-    year: 2027,
-    category: "growth",
-    theme: "ptc",
-    icon: Rocket,
-    title: "Pan-India Engineering Hub",
-    description:
-      "Planned multi-city delivery centres and an AI-assisted support desk for faster resolution.",
-    stat: { value: "3", label: "New Hubs" },
-    tags: ["Expansion", "AI Support"],
+      "We launched Trendworx as a dedicated arm for technology services, with a focus on Agentic AI: building AI agents that take on real business workflows and help organisations work smarter.",
+    tags: ["Agentic AI Services"],
   },
 ];
 
-const GOALS = [
-  {
-    year: 2030,
-    theme: "altair",
-    icon: Target,
-    title: "Vision 2030: National Engineering Leader",
-    description:
-      "Become the most trusted CAD, PLM and simulation partner for Indian manufacturers.",
-    progress: 48,
-    targets: [
-      { label: "Customers", value: 1500, suffix: "+" },
-      { label: "Team Size", value: 120, suffix: "+" },
-      { label: "Cities Served", value: 25, suffix: "" },
-    ],
-    bullets: [
-      "Launch a full-stack PLM + AR + simulation bundle",
-      "Open 3 regional delivery centres",
-      "Train 5,000 engineers through our academy",
-    ],
-  },
-  {
-    year: 2035,
-    theme: "ptc",
-    icon: Sparkles,
-    title: "Vision 2035: Global Digital-Thread Partner",
-    description:
-      "Deliver end-to-end digital engineering and smart-governance solutions across Asia and beyond.",
-    progress: 18,
-    targets: [
-      { label: "Customers", value: 5000, suffix: "+" },
-      { label: "Team Size", value: 400, suffix: "+" },
-      { label: "Countries", value: 10, suffix: "" },
-    ],
-    bullets: [
-      "Own AI-driven design automation IP",
-      "Operate smart-city programs at scale",
-      "Become a top-tier global channel partner",
-    ],
-  },
+const HIGHLIGHTS = [
+  { phase: "p1", count: 650, suffix: "+", value: "650+", label: "Customers who trust our engineering services" },
+  { phase: "p1", value: "Pan-India", label: "Nationwide reach across industries" },
+  { phase: "p2", value: "ISO", label: "Certified quality and process maturity" },
+  { phase: "p3", value: "USD 1M+", label: "Invested in our hot forging facility" },
+  { phase: "p3", value: "Aug 2024", label: "Aumworx forging operations began in Chakan" },
+];
+
+const BUSINESS_AREAS = [
+  "CAD / PLM Engineering",
+  "Recruitment",
+  "CAD Automation",
+  "CAD Customisation",
+  "Training & Placement",
+  "Hot Forging Manufacturing",
+  "Agentic AI Services",
 ];
 
 const SUMMARY_METRICS = [
-  { label: "Years of Operation", value: 9, suffix: "+" },
-  { label: "Satisfied Customers", value: 650, suffix: "+" },
-  { label: "Team Members", value: 40, suffix: "+" },
-  { label: "Partner Brands", value: 8, suffix: "" },
+  { label: "Milestones", value: MILESTONES.length, suffix: "" },
+  { label: "Growth Phases", value: Object.keys(PHASES).length, suffix: "" },
+  { label: "Customers", value: 650, suffix: "+" },
+  { label: "Business Areas", value: BUSINESS_AREAS.length, suffix: "" },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -311,18 +227,6 @@ function Counter({ to, suffix = "", duration = 1.6 }) {
     </span>
   );
 }
-
-function getStatus(year) {
-  if (year < CURRENT_YEAR) return "done";
-  if (year === CURRENT_YEAR) return "current";
-  return "upcoming";
-}
-
-const STATUS_UI = {
-  done: { label: "Completed", icon: CheckCircle2, cls: "text-emerald-400" },
-  current: { label: "In progress", icon: Activity, cls: "text-[#00D2FF]" },
-  upcoming: { label: "Planned", icon: Clock3, cls: "text-[#FF6B00]" },
-};
 
 /* -------------------------------------------------------------------------- */
 /*  SECTIONS                                                                  */
@@ -361,17 +265,19 @@ function Hero({ reduce }) {
           className="max-w-3xl"
         >
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#00D2FF]">
-            // ABOUT · MILESTONE JOURNEY
+            // OUR JOURNEY · 2016–2026
           </span>
           <h1 className="mt-4 font-display text-4xl font-bold tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
-            From 2016 to 2035:{" "}
+            A Decade of Growth.{" "}
             <span className="bg-gradient-to-r from-[#00D2FF] via-cyan-300 to-[#FF6B00] bg-clip-text text-transparent">
-              Our Engineering Journey
+              A Journey of Diversification.
             </span>
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-            Nine-plus years of growth, key partnerships and enterprise delivery
-            — and the goals we are building toward for 2030 and 2035.
+            From our beginnings in CAD/PLM engineering in 2016 to our presence
+            across engineering services, talent development, manufacturing and
+            AI-led IT solutions in 2026, our journey has been driven by one
+            constant belief: keep evolving, keep creating value.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -382,10 +288,10 @@ function Hero({ reduce }) {
               Explore Timeline <ArrowUpRight className="h-4 w-4" />
             </a>
             <a
-              href="#future-goals"
+              href="#highlights"
               className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.03] px-5 py-2.5 text-sm font-semibold text-slate-200 transition-all hover:border-[#FF6B00]/70 hover:text-[#FF6B00] hover:shadow-[0_0_24px_rgba(255,107,0,0.25)]"
             >
-              Future Goals <Target className="h-4 w-4" />
+              Highlights <Sparkles className="h-4 w-4" />
             </a>
           </div>
         </motion.div>
@@ -447,21 +353,13 @@ function FilterBar({ active, onChange }) {
 /* -------------------------------------------------------------------------- */
 /*  FLAG MARKER  (pole + waving pennant + year chip)                          */
 /* -------------------------------------------------------------------------- */
-const FLAG_FILL = {
-  ptc: "#10B981",
-  cimatron: "#E31E24",
-  altair: "#0088CE",
-  cyan: "#00D2FF",
-};
-
 function FlagMarker({ item, reduce, labelSide = "right" }) {
-  const theme = THEMES[item.theme];
-  const status = getStatus(item.year);
-  const fill = FLAG_FILL[item.theme];
+  const theme = THEMES[item.phase];
+  const fill = FLAG_FILL[item.phase];
 
   return (
     <motion.a
-      href={`#milestone-${item.year}`}
+      href={`#milestone-${item.id}`}
       initial={{ opacity: 0, y: -24, scale: 0.6 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.6 }}
@@ -473,11 +371,7 @@ function FlagMarker({ item, reduce, labelSide = "right" }) {
       {/* base on the path */}
       <span
         className={`relative z-10 block h-4 w-4 shrink-0 rounded-full border-2 bg-[#0B101D] ${theme.node}`}
-      >
-        {status === "current" && !reduce && (
-          <span className="absolute inset-0 animate-ping rounded-full bg-[#00D2FF]/60" />
-        )}
-      </span>
+      />
 
       {/* pole + pennant */}
       <svg
@@ -503,7 +397,7 @@ function FlagMarker({ item, reduce, labelSide = "right" }) {
           fontWeight="700"
           fontFamily="ui-monospace, monospace"
         >
-          {String(item.year).slice(2)}
+          {item.flag}
         </text>
       </svg>
 
@@ -520,17 +414,15 @@ function FlagMarker({ item, reduce, labelSide = "right" }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  MILESTONE CARD (content only)                                             */
+/*  MILESTONE CARD                                                            */
 /* -------------------------------------------------------------------------- */
 function MilestoneCard({ item, fromLeft, reduce, className = "" }) {
-  const theme = THEMES[item.theme];
+  const theme = THEMES[item.phase];
   const Icon = item.icon;
-  const status = STATUS_UI[getStatus(item.year)];
-  const StatusIcon = status.icon;
 
   return (
     <motion.article
-      id={`milestone-${item.year}`}
+      id={`milestone-${item.id}`}
       initial={{ opacity: 0, x: reduce ? 0 : fromLeft ? -70 : 70, y: 20 }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
@@ -552,13 +444,12 @@ function MilestoneCard({ item, fromLeft, reduce, className = "" }) {
           >
             {item.year}
           </div>
-          <div className={`mt-1 inline-flex items-center gap-1.5 font-mono text-[11px] ${status.cls}`}>
-            <StatusIcon className="h-3.5 w-3.5" />
-            {status.label}
+          <div className={`mt-1 font-mono text-[11px] ${theme.tag}`}>
+            {PHASES[item.phase].name}
           </div>
         </div>
         <div
-          className={`flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#090D16] transition-all duration-300 group-hover:rotate-3 group-hover:scale-110 ${theme.iconBox}`}
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#090D16] transition-all duration-300 group-hover:rotate-3 group-hover:scale-110 ${theme.iconBox}`}
         >
           <Icon className="h-5 w-5" />
         </div>
@@ -571,24 +462,16 @@ function MilestoneCard({ item, fromLeft, reduce, className = "" }) {
         {item.description}
       </p>
 
-      <div className="relative mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-white/[0.08] pt-4">
-        <div className="flex flex-wrap gap-1.5">
-          {item.tags.map((t) => (
-            <Badge
-              key={t}
-              variant="outline"
-              className={`font-mono text-[11px] transition-transform duration-200 group-hover:-translate-y-0.5 ${theme.pill}`}
-            >
-              {t}
-            </Badge>
-          ))}
-        </div>
-        <div className="text-right">
-          <div className={`font-display text-xl font-bold ${theme.tag}`}>{item.stat.value}</div>
-          <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-            {item.stat.label}
-          </div>
-        </div>
+      <div className="relative mt-5 flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-4">
+        {item.tags.map((t) => (
+          <Badge
+            key={t}
+            variant="outline"
+            className={`font-mono text-[11px] transition-transform duration-200 group-hover:-translate-y-0.5 ${theme.pill}`}
+          >
+            {t}
+          </Badge>
+        ))}
       </div>
     </motion.article>
   );
@@ -676,7 +559,7 @@ function SnakeTimeline({ items, reduce }) {
       {items.map((item, i) => {
         const flagRight = i % 2 === 0; // flag on right → card on left
         return (
-          <React.Fragment key={item.year}>
+          <React.Fragment key={item.id}>
             {/* Flag on the path */}
             <div
               className="absolute z-10"
@@ -708,7 +591,7 @@ function SnakeTimeline({ items, reduce }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  MOBILE: wavy rail with flags                                              */
+/*  MOBILE: rail with flags                                                   */
 /* -------------------------------------------------------------------------- */
 function MobileTimeline({ items, reduce }) {
   const ref = useRef(null);
@@ -724,7 +607,7 @@ function MobileTimeline({ items, reduce }) {
       />
       <div className="space-y-10">
         {items.map((item, i) => (
-          <div key={item.year} className="relative pl-12 pt-8">
+          <div key={item.id} className="relative pl-12 pt-8">
             <div className="absolute left-[8px] top-12 z-10">
               <FlagMarker item={item} reduce={reduce} />
             </div>
@@ -739,7 +622,7 @@ function MobileTimeline({ items, reduce }) {
 function Timeline({ reduce }) {
   const [filter, setFilter] = useState("all");
   const items = useMemo(
-    () => MILESTONES.filter((m) => filter === "all" || m.category === filter),
+    () => MILESTONES.filter((m) => filter === "all" || m.phase === filter),
     [filter]
   );
 
@@ -758,14 +641,31 @@ function Timeline({ reduce }) {
         >
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#00D2FF]">
-              // 2016 → 2027
+              // 2016 → 2026
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl">
-              Key Milestones Over the Years
+              Eight milestones, three phases
             </h2>
           </div>
           <FilterBar active={filter} onChange={setFilter} />
         </motion.div>
+
+        {/* Phase legend */}
+        <div className="mt-8 grid gap-3 sm:grid-cols-3">
+          {Object.entries(PHASES).map(([key, p]) => (
+            <div
+              key={key}
+              className="rounded-xl border border-white/10 bg-[#090D16]/70 px-4 py-3"
+            >
+              <div className={`font-mono text-[11px] uppercase tracking-wider ${THEMES[key].tag}`}>
+                {p.range}
+              </div>
+              <div className="mt-1 text-sm font-semibold text-white">
+                {p.name.split(" · ")[1]}
+              </div>
+            </div>
+          ))}
+        </div>
 
         <div className="mt-14">
           {/* key forces a clean re-mount (and re-animation) when the filter changes */}
@@ -777,121 +677,10 @@ function Timeline({ reduce }) {
   );
 }
 
-function GoalCard({ goal, index, reduce }) {
-  const theme = THEMES[goal.theme];
-  const Icon = goal.icon;
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x: reduce ? 0 : index === 0 ? -50 : 50, y: 20 }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.55, delay: index * 0.1, ease: "easeOut" }}
-      whileHover={reduce ? undefined : { y: -6 }}
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border p-7 transition-all duration-300 sm:p-8 ${theme.card}`}
-    >
-      <span
-        className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${theme.topBar}`}
-      />
-      <span
-        className={`pointer-events-none absolute -left-10 -bottom-10 h-48 w-48 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100 ${theme.glow}`}
-      />
-      {/* Shimmer */}
-      {!reduce && (
-        <motion.div
-          animate={{ x: ["-100%", "250%"] }}
-          transition={{
-            duration: 6.5,
-            repeat: Infinity,
-            repeatDelay: 3,
-            ease: "easeInOut",
-          }}
-          className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.03] to-transparent"
-        />
-      )}
-
-      <div className="relative flex items-start justify-between gap-3">
-        <div>
-          <span
-            className={`font-mono text-[11px] uppercase tracking-widest ${theme.tag}`}
-          >
-            // FUTURE GOAL
-          </span>
-          <div
-            className={`mt-2 bg-gradient-to-r bg-clip-text font-display text-6xl font-bold text-transparent sm:text-7xl ${theme.year}`}
-          >
-            {goal.year}
-          </div>
-        </div>
-        <div
-          className={`flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#090D16] transition-all duration-300 group-hover:rotate-3 group-hover:scale-110 ${theme.iconBox}`}
-        >
-          <Icon className="h-6 w-6" />
-        </div>
-      </div>
-
-      <h3
-        className={`relative mt-4 font-display text-xl font-bold text-white transition-colors sm:text-2xl ${theme.title}`}
-      >
-        {goal.title}
-      </h3>
-      <p className="relative mt-2.5 text-sm leading-relaxed text-slate-400 group-hover:text-slate-300">
-        {goal.description}
-      </p>
-
-      {/* Targets */}
-      <div className="relative mt-6 grid grid-cols-3 gap-3">
-        {goal.targets.map((t) => (
-          <div
-            key={t.label}
-            className="rounded-xl border border-white/10 bg-[#090D16]/70 p-3 text-center transition-colors group-hover:border-white/20"
-          >
-            <div className={`font-display text-xl font-bold sm:text-2xl ${theme.tag}`}>
-              <Counter to={t.value} suffix={t.suffix} />
-            </div>
-            <div className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-500">
-              {t.label}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Progress */}
-      <div className="relative mt-6">
-        <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] text-slate-400">
-          <span>Progress toward goal</span>
-          <span className={theme.tag}>{goal.progress}%</span>
-        </div>
-        <div className="h-2 overflow-hidden rounded-full bg-white/10">
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: inView ? `${goal.progress}%` : 0 }}
-            transition={{ duration: 1.4, ease: "easeOut", delay: 0.2 }}
-            className={`h-full rounded-full ${theme.topBar} shadow-[0_0_14px_rgba(0,210,255,0.5)]`}
-          />
-        </div>
-      </div>
-
-      {/* Bullets */}
-      <ul className="relative mt-6 space-y-2 border-t border-white/[0.08] pt-5">
-        {goal.bullets.map((b) => (
-          <li key={b} className="flex items-start gap-2 text-sm text-slate-300">
-            <TrendingUp className={`mt-0.5 h-4 w-4 shrink-0 ${theme.tag}`} />
-            {b}
-          </li>
-        ))}
-      </ul>
-    </motion.div>
-  );
-}
-
-function FutureGoals({ reduce }) {
+function Highlights({ reduce }) {
   return (
     <section
-      id="future-goals"
+      id="highlights"
       className="relative overflow-hidden border-b border-white/10 bg-[#090D16] py-20 md:py-28"
     >
       <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-[#FF6B00]/10 blur-3xl" />
@@ -904,22 +693,84 @@ function FutureGoals({ reduce }) {
           className="max-w-3xl"
         >
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF6B00]">
-            // WHAT'S NEXT
+            // HIGHLIGHTS ALONG THE WAY
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl">
-            Future Goals We Are Working Toward
+            Built on trust, reach and quality
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Our roadmap for 2030 and 2035 builds on the partnerships and
-            services we have grown since 2016.
-          </p>
         </motion.div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          {GOALS.map((g, i) => (
-            <GoalCard key={g.year} goal={g} index={i} reduce={reduce} />
-          ))}
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {HIGHLIGHTS.map((h, i) => {
+            const theme = THEMES[h.phase];
+            return (
+              <motion.div
+                key={h.value}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.45, delay: i * 0.07 }}
+                whileHover={reduce ? undefined : { y: -6 }}
+                className={`group relative flex flex-col gap-2 overflow-hidden rounded-2xl border p-6 transition-all duration-300 ${theme.card}`}
+              >
+                <span
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] ${theme.topBar}`}
+                />
+                <div className={`font-display text-3xl font-bold tracking-tight sm:text-4xl ${theme.tag}`}>
+                  {h.count ? <Counter to={h.count} suffix={h.suffix} /> : h.value}
+                </div>
+                <div className="text-sm leading-snug text-slate-400 transition-colors group-hover:text-slate-300">
+                  {h.label}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function BiggerPicture() {
+  return (
+    <section className="relative overflow-hidden border-b border-white/10 bg-[#0B101D] py-20 md:py-28">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0B1724] via-[#111827] to-[#160E0A] p-8 sm:p-12 lg:p-16"
+        >
+          <span className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#00D2FF] via-emerald-400 to-[#FF6B00]" />
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF6B00]">
+            // THE BIGGER PICTURE
+          </span>
+          <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl">
+            From Engineering Services to a Diversified Business Group
+          </h2>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            What began in 2016 as a specialised CAD/PLM services company has
+            steadily grown into a diversified organisation. Each new venture
+            has been a natural next step, building on the capabilities we
+            already had, entering new markets and creating opportunities for
+            the future.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-2.5">
+            {BUSINESS_AREAS.map((a, i) => (
+              <motion.span
+                key={a}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: i * 0.06 }}
+                className="rounded-full border border-white/20 px-4 py-2 text-sm text-slate-200 transition-colors hover:border-[#00D2FF]/60 hover:text-[#00D2FF]"
+              >
+                {a}
+              </motion.span>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -927,7 +778,7 @@ function FutureGoals({ reduce }) {
 
 function Cta() {
   return (
-    <section className="relative overflow-hidden bg-[#0B101D] py-20">
+    <section className="relative overflow-hidden bg-[#090D16] py-20">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -941,8 +792,8 @@ function Cta() {
             Be part of our next milestone
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-slate-400 sm:text-base">
-            Talk to our engineering team about CAD, PLM, simulation or talent
-            for your next project.
+            Talk to our team about engineering services, talent, manufacturing
+            or AI solutions for your next project.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
@@ -982,7 +833,8 @@ export default function MilestonesPage() {
       />
       <Hero reduce={reduce} />
       <Timeline reduce={reduce} />
-      <FutureGoals reduce={reduce} />
+      <Highlights reduce={reduce} />
+      <BiggerPicture />
       <Cta />
     </div>
   );

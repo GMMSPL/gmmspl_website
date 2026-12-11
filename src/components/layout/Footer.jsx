@@ -56,6 +56,7 @@ const FOOTER_COLUMNS = [
     heading: "Company & Sectors",
     links: [
       { label: "Home", to: "/" },
+      { label: "GMMSPL AI", to: "/service/AIEngineering" },
       { label: "Management", to: "/about/management" },
       { label: "Milestone Journey", to: "/about/milestones" },
       { label: "Gallery", to: "/about/gallery" },
