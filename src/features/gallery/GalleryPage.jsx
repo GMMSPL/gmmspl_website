@@ -154,7 +154,7 @@ const CATEGORY_DATA = [
       { src: team07, title: "Team · 07" },
       { src: team08, title: "Team · 08" },
       { src: team09, title: "Team · 09" },
-      { src: team10, title: "Team · 10" },
+      // { src: team10, title: "Team · 10" },
       // { src: team12, title: "Team · 12" },
       { src: team13, title: "Team · 13" },
       { src: team14, title: "Team · 14" },
