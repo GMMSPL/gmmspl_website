@@ -12,17 +12,13 @@ import {
   useTransform,
 } from "framer-motion";
 import {
-  Cog,
-  PencilRuler,
-  Ruler,
-  Briefcase,
-  TrendingUp,
   Search,
   X,
   MapPin,
   Clock,
   Phone,
   Mail,
+  MessageCircle,
   Upload,
   CheckCircle2,
   ChevronDown,
@@ -43,21 +39,19 @@ import {
   Plus,
   Minus,
 } from "lucide-react";
- 
+import { JOBS, DEPARTMENTS, DEFAULT_HR_LINKS as DEFAULT_HR, getHr } from "./careersData";
+
 /* ========================================================================== */
-/*  SETTINGS – change these                                                   */
+/*  SETTINGS                                                                  */
+/*  (HR names, phones, emails and all jobs are now in careersData.js)         */
 /* ========================================================================== */
-const HR_PHONE = "7058054831";
-const HR_PHONE_HREF = "tel:+917058054831";
-const CAREERS_EMAIL = "hr@gmmspl.com"; // ← put your real HR email here
-const HR_NAME = "Yojana Sambre";
- 
+
 /* If you build a backend that accepts the form (multipart/form-data: name,
-   email, phone, experience, linkedin, message, role, cv), put its URL here.
-   While this is empty, "Apply" opens the candidate's email app addressed to
-   CAREERS_EMAIL with all details filled in (CV is attached by the candidate). */
+   email, phone, experience, linkedin, message, role, hrEmail, cv), put its URL
+   here. While this is empty, "Apply" opens the candidate's email app addressed
+   to the job's HR email with all details filled in (CV attached by candidate). */
 const APPLY_ENDPOINT = "";
- 
+
 /* ========================================================================== */
 /*  ACCENTS (static class names so Tailwind can see them)                     */
 /* ========================================================================== */
@@ -93,249 +87,49 @@ const ACCENT = {
     dot: "bg-emerald-400",
   },
 };
- 
-const DEPARTMENTS = {
-  "Application Engineering": "orange",
-  "Design & Development": "emerald",
-  "Digital Manufacturing Solutions": "cyan",
-};
- 
-/* ========================================================================== */
-/*  JOBS – edit / add roles here (HR can send a new item and it just appears) */
-/* ========================================================================== */
-const JOBS = [
-  {
-    id: "application-engineer-cam",
-    title: "Application Engineer – CAM",
-    dept: "Application Engineering",
-    icon: Cog,
-    exp: "Relevant experience preferred",
-    qual: "Diploma / BE / B.Tech in Mechanical Engineering or related field",
-    location: "Pune, Maharashtra",
-    summary:
-      "We are looking for an experienced and motivated Application Engineer – CAM with strong knowledge of CNC programming, CAM applications and manufacturing processes. You will handle CNC program development, post-processor support, NC program verification and process improvement.",
-    responsibilities: [
-      {
-        items: [
-          "Develop CNC programs using fundamental CNC programming knowledge, including geometry creation, toolpath generation and toolpath post-processing.",
-          "Work on CNC programming for turning (VTL & HTL), wirecut, 2-, 3- and 5-axis milling, mill-turn machines and CNC / VMC / HMC machines.",
-          "Develop and customise 3-axis and 5-axis post processors according to machine and controller requirements.",
-          "Verify NC programs against engineering drawings, specifications, manufacturing requirements and quality standards.",
-          "Provide CNC process information such as programming hours, part cycle time, toolpath information and process data.",
-          "Support process improvement activities to reduce manufacturing cost, improve productivity and enhance part quality.",
-          "Assist in the creation, testing, debugging and modification of post processors for different machine and controller configurations.",
-          "Support and train new users on CNC fundamentals and manufacturing processes.",
-          "Work closely with manufacturing and engineering teams to resolve programming and process-related issues.",
-          "Contribute actively to a team-oriented and collaborative work environment.",
-        ],
-      },
-    ],
-    skills: [
-      "Strong knowledge of CNC programming and CAM",
-      "3-axis and 5-axis machining",
-      "Toolpath generation and post-processing",
-      "CNC machine operations and controllers",
-      "VMC / HMC / turning / mill-turn machines",
-      "Engineering drawings and manufacturing processes",
-      "Post processor development and debugging",
-      "Problem-solving, analytical, communication and teamwork skills",
-    ],
-    tags: ["CNC", "CAM", "Post Processors", "5-Axis"],
-  },
-  {
-    id: "design-engineer-draughtsman",
-    title: "Design Engineer / Draughtsman",
-    dept: "Design & Development",
-    icon: PencilRuler,
-    exp: "0–2 years (freshers can apply)",
-    qual: "ITI / Diploma in Mechanical / Plastic / Tool Engineering",
-    salary: "₹3–4 LPA",
-    reportsTo: "Senior Engineer – Design & Development",
-    fresher: true,
-    summary:
-      "Support the Design & Development team in designing and developing new products, molds and tools. You will handle drafting, 3D modelling, BOMs, drawing updates and assist in prototype measurement and validation under the guidance of senior engineers.",
-    responsibilities: [
-      {
-        title: "Product & tool design",
-        items: [
-          "Provide drafting support and update engineering drawings.",
-          "Prepare and maintain the Bill of Materials (BOM).",
-          "Assist in 2D drafting and 3D modelling activities.",
-          "Ensure proper documentation and drawing accuracy.",
-        ],
-      },
-      {
-        title: "New product development & validation",
-        items: [
-          "Assist in prototype measurement, inspection and validation.",
-          "Support New Product Development (NPD) activities under senior engineers.",
-          "Assist during product trials and validation processes.",
-        ],
-      },
-      {
-        title: "General",
-        items: [
-          "Support day-to-day activities of the Design & Development department.",
-          "Maintain accurate records and documentation.",
-          "Follow workplace safety, 5S and quality standards.",
-          "Coordinate with production and other departments as required.",
-        ],
-      },
-    ],
-    skills: [
-      "Basic to working knowledge of CAD and 3D modelling",
-      "Engineering drawings and GD&T",
-      "BOM preparation and documentation",
-      "Basic understanding of mold / tool design",
-      "Familiarity with prototyping and validation",
-      "DFM/DFA and Moldflow/CAE awareness (added advantage)",
-      "Engineering change management (preferred)",
-    ],
-    kpis: [
-      "Accuracy in BOM preparation",
-      "Timely completion of drawings and documentation",
-      "Adherence to assigned design and development activities",
-    ],
-    environment:
-      "Primarily office / design-studio based, with occasional visits to the shop floor and customer or vendor locations for tool trials and product launches. Shift-based working may be required as per the plant schedule.",
-    tags: ["CAD", "3D Modelling", "BOM", "GD&T"],
-  },
-  {
-    id: "senior-design-engineer",
-    title: "Senior Design Engineer",
-    dept: "Design & Development",
-    icon: Ruler,
-    exp: "3–5 years",
-    qual: "Diploma / B.E. / B.Tech in Mechanical / Plastic / Tool Engineering",
-    summary:
-      "A senior position in our Design & Development department for an engineer with 3–5 years of experience in mechanical, plastic or tool design.",
-    note: "The detailed responsibilities for this role are shared by our HR team during the screening call.",
-    responsibilities: [],
-    skills: [],
-    tags: ["Design", "Tooling", "Plastic"],
-  },
-  {
-    id: "business-manager-ptc-creo",
-    title: "Business Manager – PTC Creo",
-    dept: "Digital Manufacturing Solutions",
-    icon: TrendingUp,
-    exp: "3–5 years",
-    qual: "Bachelor's degree in Mechanical Engineering, Business Administration or related field",
-    type: "Full-time",
-    mode: "Office + field visits",
-    positions: 1,
-    summary:
-      "Drive business growth for our PTC Creo software solutions. You will develop new business opportunities, acquire customers, manage client relationships and own the complete PTC Creo business vertical. The role needs strong field sales experience, technical understanding of CAD/CAM/PLM solutions and the ability to manage sales independently and achieve targets.",
-    responsibilities: [
-      {
-        items: [
-          "Identify potential customers and generate new business through field visits, cold calling, networking and market research.",
-          "Develop and execute business development strategies to expand the PTC Creo customer base.",
-          "Conduct face-to-face client meetings to understand requirements and recommend suitable solutions.",
-          "Promote and demonstrate PTC Creo software to prospective customers.",
-          "Manage the complete sales cycle: lead generation, follow-ups, negotiation and deal closure.",
-          "Prepare and deliver sales presentations, proposals and commercial quotations.",
-          "Build and maintain long-term relationships with clients and key accounts.",
-          "Own the PTC Creo business vertical, including sales planning, pipeline management and revenue targets.",
-          "Identify new market opportunities across manufacturing, automotive, product design and engineering industries.",
-          "Coordinate with application engineering and technical teams for demonstrations, implementation and customer support.",
-          "Monitor market trends, competitor activity and customer feedback to find growth opportunities.",
-          "Travel extensively for client meetings, presentations and business development.",
-        ],
-      },
-    ],
-    skills: [
-      "3–5 years in field sales, business development or technical sales",
-      "CAD/CAM/CAE/PLM or engineering software sales (preferred)",
-      "Good understanding of PTC Creo and mechanical design / manufacturing workflows",
-      "Strong communication, presentation, negotiation and client-handling skills",
-      "Ability to manage a sales pipeline independently and close deals",
-      "Target-oriented, self-motivated and willing to travel extensively",
-    ],
-    preferred:
-      "Candidates who have sold engineering software, CAD solutions or technical products to manufacturing, automotive and engineering companies.",
-    tags: ["PTC Creo", "Field Sales", "CAD", "B2B"],
-  },
-  {
-    id: "business-manager-cimatron",
-    title: "Business Manager – Cimatron",
-    dept: "Digital Manufacturing Solutions",
-    icon: Briefcase,
-    exp: "3–5 years",
-    qual: "Diploma or Bachelor's degree in Mechanical, Production, Tool & Die or related field",
-    type: "Full-time",
-    mode: "Office + field visits",
-    positions: 1,
-    summary:
-      "Drive sales and business development for our Cimatron CAD/CAM software solutions. You will identify new opportunities, acquire customers, manage client relationships and own the Cimatron business vertical. Experience in field or technical sales, ideally in CAD/CAM or manufacturing, with an understanding of mould and die design and CNC machining, is expected.",
-    responsibilities: [
-      {
-        items: [
-          "Identify potential customers and generate new business through field visits, cold calling, networking and market research.",
-          "Develop and execute business development strategies to expand the Cimatron customer base.",
-          "Conduct client meetings to understand requirements in mould design, die design, tool rooms and CNC machining.",
-          "Promote and demonstrate Cimatron CAD/CAM software to prospective customers.",
-          "Manage the complete sales cycle: lead generation, follow-ups, negotiation and deal closure.",
-          "Prepare and deliver sales presentations, proposals and commercial quotations.",
-          "Build long-term relationships with manufacturing clients and key accounts.",
-          "Own the Cimatron business vertical, including sales planning, pipeline management and revenue targets.",
-          "Find new opportunities in tool rooms, mould and die manufacturing and precision engineering.",
-          "Coordinate with application engineering and technical teams for demonstrations, implementation and support.",
-          "Monitor market trends, competitor activity and customer feedback.",
-          "Travel extensively for client visits, presentations and business development.",
-        ],
-      },
-    ],
-    skills: [
-      "3–5 years in field sales, business development or technical sales",
-      "CAD/CAM software or manufacturing solutions sales (preferred)",
-      "Understanding of Cimatron, CAD/CAM workflows, mould and die design or CNC machining",
-      "Strong communication, presentation, negotiation and client-handling skills",
-      "Ability to manage a sales pipeline independently and close deals",
-      "Target-oriented, self-motivated and willing to travel extensively",
-    ],
-    preferred:
-      "Candidates with experience in CAD/CAM software sales, tool rooms, mould and die manufacturing, CNC machining or precision engineering.",
-    tags: ["Cimatron", "CAD/CAM", "Mould & Die", "Field Sales"],
-  },
-];
- 
+
 const WHY = [
   { icon: Layers, title: "Work with industry-leading software", text: "Hands-on exposure to CAD, CAM and PLM tools used by leading manufacturers.", accent: "cyan" },
   { icon: Wrench, title: "Shop floor to customer site", text: "Our roles mix design-studio work with shop-floor trials and customer visits.", accent: "orange" },
   { icon: Users, title: "Mentored by senior engineers", text: "New joiners work under experienced engineers and help train new users.", accent: "emerald" },
-  { icon: GraduationCap, title: "Freshers are welcome", text: "Our entry-level design role is open to ITI and Diploma candidates with 0–2 years.", accent: "cyan" },
+  { icon: GraduationCap, title: "Freshers are welcome", text: "Several roles are open to freshers and candidates with 0–3 years of experience.", accent: "cyan" },
   { icon: Lightbulb, title: "Solve real manufacturing problems", text: "Cut cycle times, improve part quality and reduce manufacturing cost for real customers.", accent: "orange" },
   { icon: Rocket, title: "Own a product line", text: "Business Manager roles take full ownership of a software vertical and its revenue.", accent: "emerald" },
 ];
- 
+
 const PROCESS = [
   { title: "Apply", text: "Pick a role and send your details and CV." },
   { title: "HR screening", text: "A short call with our HR team to understand your profile." },
   { title: "Technical / business round", text: "A discussion with the team lead on skills and experience." },
   { title: "Offer & onboarding", text: "We confirm the offer and plan your first weeks." },
 ];
- 
+
 const FAQS = [
-  { q: "Can freshers apply?", a: "Yes. The Design Engineer / Draughtsman role accepts freshers with an ITI or Diploma in Mechanical, Plastic or Tool Engineering and CAD knowledge." },
+  {
+    q: "Can freshers apply?",
+    a: "Yes. Look for the “Freshers welcome” tag. Roles such as Design Engineer / Draughtsman, NPD Design Engineer, Mold Design Engineer, PTC Creo Design Engineer, Quality Engineer (PDI) and Project Engineer accept freshers.",
+  },
   { q: "My profile does not match any role. What should I do?", a: "Use “Send us your CV”. We keep general applications and contact you when a suitable position opens." },
-  { q: "How will I hear back?", a: `Our HR team (${HR_NAME}) contacts shortlisted candidates by phone or email. You can also call ${HR_PHONE} for any query.` },
+  {
+    q: "How will I hear back?",
+    a: `The HR contact shown on each role (by default ${DEFAULT_HR.name}) contacts shortlisted candidates by phone or email. Where a role says “Please do not call”, use email or WhatsApp only.`,
+  },
 ];
- 
+
 const STATS = [
   { label: "Open positions", value: JOBS.length, suffix: "" },
-  { label: "Teams hiring", value: 3, suffix: "" },
+  { label: "Teams hiring", value: Object.keys(DEPARTMENTS).filter((d) => JOBS.some((j) => j.dept === d)).length, suffix: "" },
   { label: "Years in business", value: 9, suffix: "+" },
   { label: "Customers served", value: 650, suffix: "+" },
 ];
- 
+
 const GENERAL_JOB = {
   id: "general",
   title: "General application",
   dept: "Any team",
   general: true,
 };
- 
+
 /* ========================================================================== */
 /*  HELPERS                                                                   */
 /* ========================================================================== */
@@ -363,7 +157,7 @@ function Counter({ to, suffix = "" }) {
     </span>
   );
 }
- 
+
 function useSpotlight(color) {
   const mx = useMotionValue(-300);
   const my = useMotionValue(-300);
@@ -375,9 +169,9 @@ function useSpotlight(color) {
   };
   return { background, onMove };
 }
- 
+
 const accentOf = (job) => ACCENT[DEPARTMENTS[job.dept] || "cyan"];
- 
+
 /* ========================================================================== */
 /*  JOB CARD                                                                  */
 /* ========================================================================== */
@@ -385,7 +179,7 @@ function JobCard({ job, onOpen, index }) {
   const a = accentOf(job);
   const Icon = job.icon;
   const { background, onMove } = useSpotlight(a.glow);
- 
+
   return (
     <motion.article
       layout
@@ -404,7 +198,7 @@ function JobCard({ job, onOpen, index }) {
       <span
         className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r ${a.bar} transition-transform duration-500 group-hover:scale-x-100`}
       />
- 
+
       <button
         type="button"
         onClick={() => onOpen(job)}
@@ -412,17 +206,17 @@ function JobCard({ job, onOpen, index }) {
       >
         <div className="flex items-start justify-between gap-3">
           <span
-            className={`flex h-12 w-12 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${a.iconBox}`}
+            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${a.iconBox}`}
           >
             <Icon className="h-6 w-6" />
           </span>
-          <span className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${a.chip}`}>{job.dept}</span>
+          <span className={`rounded-full border px-2.5 py-1 text-right text-[11px] font-medium ${a.chip}`}>{job.dept}</span>
         </div>
- 
+
         <h3 className="mt-5 font-display text-lg font-bold leading-snug text-white transition-colors group-hover:text-[#00D2FF]">
           {job.title}
         </h3>
- 
+
         <ul className="mt-3 space-y-1.5 text-sm text-slate-400">
           <li className="flex items-center gap-2">
             <Clock className={`h-4 w-4 shrink-0 ${a.text}`} />
@@ -447,7 +241,7 @@ function JobCard({ job, onOpen, index }) {
             </li>
           )}
         </ul>
- 
+
         <div className="mt-4 flex flex-wrap gap-1.5">
           {job.tags.map((t) => (
             <span
@@ -463,7 +257,7 @@ function JobCard({ job, onOpen, index }) {
             </span>
           )}
         </div>
- 
+
         <span className={`mt-6 inline-flex items-center gap-1.5 text-sm font-semibold ${a.text}`}>
           View details
           <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1" />
@@ -472,12 +266,12 @@ function JobCard({ job, onOpen, index }) {
     </motion.article>
   );
 }
- 
+
 /* ========================================================================== */
 /*  MODAL – details → apply → done                                            */
 /* ========================================================================== */
 const EMPTY_FORM = { name: "", email: "", phone: "", experience: "", linkedin: "", message: "", consent: false };
- 
+
 function Section({ title, children }) {
   return (
     <div className="mt-7">
@@ -486,7 +280,7 @@ function Section({ title, children }) {
     </div>
   );
 }
- 
+
 function Bullets({ items, accent }) {
   return (
     <ul className="space-y-2">
@@ -499,7 +293,7 @@ function Bullets({ items, accent }) {
     </ul>
   );
 }
- 
+
 function Field({ label, error, required, children }) {
   return (
     <label className="block">
@@ -516,14 +310,15 @@ function Field({ label, error, required, children }) {
     </label>
   );
 }
- 
+
 const inputCls =
   "w-full rounded-xl border border-white/10 bg-[#090D16] px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 transition-colors focus:border-[#00D2FF]/60 focus:outline-none focus:ring-2 focus:ring-[#00D2FF]/20";
- 
+
 function JobModal({ job, startView, onClose }) {
   const reduce = useReducedMotion();
   const a = job.general ? ACCENT.cyan : accentOf(job);
   const Icon = job.icon || Sparkles;
+  const hr = getHr(job); // job's own HR, or the default HR (Yojana Sambre)
   const [view, setView] = useState(startView);
   const [form, setForm] = useState(EMPTY_FORM);
   const [file, setFile] = useState(null);
@@ -531,7 +326,7 @@ function JobModal({ job, startView, onClose }) {
   const [submitting, setSubmitting] = useState(false);
   const closeRef = useRef(null);
   const scrollRef = useRef(null);
- 
+
   // lock page scroll + Escape + focus
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -544,13 +339,13 @@ function JobModal({ job, startView, onClose }) {
       window.removeEventListener("keydown", onKey);
     };
   }, [onClose]);
- 
+
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0 });
   }, [view]);
- 
+
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
- 
+
   const validate = () => {
     const er = {};
     if (form.name.trim().length < 2) er.name = "Please enter your full name.";
@@ -562,7 +357,7 @@ function JobModal({ job, startView, onClose }) {
     setErrors(er);
     return Object.keys(er).length === 0;
   };
- 
+
   const onFile = (e) => {
     const f = e.target.files?.[0];
     if (!f) return;
@@ -572,16 +367,16 @@ function JobModal({ job, startView, onClose }) {
     setErrors((er) => ({ ...er, cv: undefined }));
     setFile(f);
   };
- 
+
   const submit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
     setSubmitting(true);
- 
+
     if (APPLY_ENDPOINT) {
       try {
         const fd = new FormData();
-        Object.entries({ ...form, role: job.title }).forEach(([k, v]) => fd.append(k, String(v)));
+        Object.entries({ ...form, role: job.title, hrEmail: hr.email }).forEach(([k, v]) => fd.append(k, String(v)));
         fd.append("cv", file);
         const res = await fetch(APPLY_ENDPOINT, { method: "POST", body: fd });
         if (!res.ok) throw new Error("Request failed");
@@ -593,8 +388,8 @@ function JobModal({ job, startView, onClose }) {
       }
       return;
     }
- 
-    // No backend yet: open the candidate's email app with everything filled in
+
+    // No backend yet: open the candidate's email app addressed to this job's HR
     const subject = `Application: ${job.title} – ${form.name.trim()}`;
     const body = [
       `Role: ${job.title}`,
@@ -608,11 +403,11 @@ function JobModal({ job, startView, onClose }) {
     ]
       .filter(Boolean)
       .join("\r\n");
-    window.location.href = `mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${hr.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSubmitting(false);
     setView("done");
   };
- 
+
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={job.title}>
       <motion.div
@@ -622,7 +417,7 @@ function JobModal({ job, startView, onClose }) {
         onClick={onClose}
         className="absolute inset-0 bg-black/75 backdrop-blur-sm"
       />
- 
+
       <motion.div
         initial={{ opacity: 0, y: reduce ? 0 : 40, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -631,7 +426,7 @@ function JobModal({ job, startView, onClose }) {
         className="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-[#0B101D] shadow-[0_30px_80px_rgba(0,0,0,0.7)] sm:rounded-3xl"
       >
         <span className={`h-[3px] w-full bg-gradient-to-r ${a.bar}`} />
- 
+
         {/* header */}
         <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-7">
           <div className="flex min-w-0 items-center gap-3.5">
@@ -655,7 +450,7 @@ function JobModal({ job, startView, onClose }) {
             <X className="h-4 w-4" />
           </button>
         </div>
- 
+
         {/* body */}
         <div ref={scrollRef} className="flex-1 overflow-y-auto px-5 py-6 sm:px-7">
           <AnimatePresence mode="wait" initial={false}>
@@ -666,6 +461,7 @@ function JobModal({ job, startView, onClose }) {
                     ["Experience", job.exp],
                     ["Qualification", job.qual],
                     job.location && ["Location", job.location],
+                    job.industry && ["Industry", job.industry],
                     job.type && ["Job type", job.type],
                     job.mode && ["Work mode", job.mode],
                     job.positions && ["Openings", String(job.positions)],
@@ -680,14 +476,14 @@ function JobModal({ job, startView, onClose }) {
                       </div>
                     ))}
                 </div>
- 
+
                 <Section title="About the role">
                   <p className="text-sm leading-relaxed text-slate-300">{job.summary}</p>
                   {job.note && (
                     <p className="mt-3 rounded-xl border border-[#FF6B00]/30 bg-[#FF6B00]/[0.07] p-3 text-sm text-orange-100">{job.note}</p>
                   )}
                 </Section>
- 
+
                 {job.responsibilities.length > 0 && (
                   <Section title="Key responsibilities">
                     <div className="space-y-5">
@@ -700,33 +496,57 @@ function JobModal({ job, startView, onClose }) {
                     </div>
                   </Section>
                 )}
- 
+
                 {job.skills.length > 0 && (
                   <Section title="Skills & requirements">
                     <Bullets items={job.skills} accent={a} />
                   </Section>
                 )}
- 
+
                 {job.preferred && (
                   <Section title="Preferred background">
                     <p className="text-sm leading-relaxed text-slate-300">{job.preferred}</p>
                   </Section>
                 )}
- 
+
                 {job.kpis && (
                   <Section title="How your work is measured">
                     <Bullets items={job.kpis} accent={a} />
                   </Section>
                 )}
- 
+
                 {job.environment && (
                   <Section title="Work environment">
                     <p className="text-sm leading-relaxed text-slate-300">{job.environment}</p>
                   </Section>
                 )}
+
+                <Section title="HR contact for this role">
+                  <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 text-sm text-slate-300">
+                    <div className="font-semibold text-white">{hr.name}</div>
+                    <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5">
+                      {!job.noCall && (
+                        <a href={hr.phoneHref} className="inline-flex items-center gap-1.5 transition-colors hover:text-[#00D2FF]">
+                          <Phone className="h-4 w-4" /> {hr.phone}
+                        </a>
+                      )}
+                      {hr.whatsappHref && (
+                        <a href={hr.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-emerald-400">
+                          <MessageCircle className="h-4 w-4" /> WhatsApp {hr.whatsapp}
+                        </a>
+                      )}
+                      <a href={`mailto:${hr.email}`} className="inline-flex items-center gap-1.5 transition-colors hover:text-[#00D2FF]">
+                        <Mail className="h-4 w-4" /> {hr.email}
+                      </a>
+                    </div>
+                    {job.noCall && (
+                      <p className="mt-2 text-xs text-slate-500">Please do not call. Share your updated CV by email{hr.whatsappHref ? " or WhatsApp" : ""}. Shortlisted candidates will be contacted.</p>
+                    )}
+                  </div>
+                </Section>
               </motion.div>
             )}
- 
+
             {view === "apply" && (
               <motion.form
                 key="apply"
@@ -743,7 +563,7 @@ function JobModal({ job, startView, onClose }) {
                     ? "Tell us about yourself and we’ll contact you when a suitable position opens."
                     : "Fill in your details. Fields marked * are required."}
                 </p>
- 
+
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Full name" required error={errors.name}>
                     <input className={inputCls} value={form.name} onChange={set("name")} placeholder="Your full name" autoComplete="name" />
@@ -758,11 +578,11 @@ function JobModal({ job, startView, onClose }) {
                     <input className={inputCls} value={form.experience} onChange={set("experience")} placeholder="e.g. Fresher, 2 years" />
                   </Field>
                 </div>
- 
+
                 <Field label="LinkedIn / portfolio (optional)">
                   <input className={inputCls} value={form.linkedin} onChange={set("linkedin")} placeholder="https://" />
                 </Field>
- 
+
                 {APPLY_ENDPOINT ? (
                   <Field label="Upload CV (PDF or Word, max 5 MB)" required error={errors.cv}>
                     <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-white/20 bg-[#090D16] px-4 py-3.5 text-sm text-slate-300 transition-colors hover:border-[#00D2FF]/60 hover:bg-[#00D2FF]/[0.05]">
@@ -774,14 +594,14 @@ function JobModal({ job, startView, onClose }) {
                 ) : (
                   <div className="flex items-start gap-2.5 rounded-xl border border-[#00D2FF]/25 bg-[#00D2FF]/[0.06] p-3.5 text-sm text-cyan-100">
                     <FileText className="mt-0.5 h-4 w-4 shrink-0 text-[#00D2FF]" />
-                    When you press Send, your email app opens with these details filled in. Attach your CV there and send it.
+                    When you press Send, your email app opens with these details filled in, addressed to {hr.email}. Attach your CV there and send it.
                   </div>
                 )}
- 
+
                 <Field label="Message (optional)">
                   <textarea className={`${inputCls} min-h-[96px] resize-y`} value={form.message} onChange={set("message")} placeholder="Anything you’d like us to know" />
                 </Field>
- 
+
                 <div>
                   <label className="flex cursor-pointer items-start gap-2.5 text-sm text-slate-300">
                     <input
@@ -799,14 +619,14 @@ function JobModal({ job, startView, onClose }) {
                     </span>
                   )}
                 </div>
- 
+
                 {errors.form && (
                   <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-200">
                     <AlertCircle className="h-4 w-4 shrink-0" />
                     {errors.form}
                   </div>
                 )}
- 
+
                 <button
                   type="submit"
                   disabled={submitting}
@@ -818,7 +638,7 @@ function JobModal({ job, startView, onClose }) {
                 </button>
               </motion.form>
             )}
- 
+
             {view === "done" && (
               <motion.div key="done" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="py-10 text-center">
                 <motion.span
@@ -835,7 +655,7 @@ function JobModal({ job, startView, onClose }) {
                 <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-400">
                   {APPLY_ENDPOINT
                     ? `Thank you, ${form.name.split(" ")[0] || "there"}. Our HR team will review your profile and contact you if it matches.`
-                    : `Your email app should be open. Attach your CV and press send to ${CAREERS_EMAIL}. If it did not open, email us directly.`}
+                    : `Your email app should be open. Attach your CV and press send to ${hr.email}. If it did not open, email us directly.`}
                 </p>
                 <button
                   type="button"
@@ -848,13 +668,21 @@ function JobModal({ job, startView, onClose }) {
             )}
           </AnimatePresence>
         </div>
- 
+
         {/* footer (details view only) */}
         {view === "details" && (
           <div className="flex flex-col gap-3 border-t border-white/10 bg-black/20 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-            <a href={HR_PHONE_HREF} className="inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-[#00D2FF]">
-              <Phone className="h-4 w-4" /> Questions? Call HR · {HR_PHONE}
-            </a>
+            <div className="text-sm text-slate-400">
+              {job.noCall ? (
+                <a href={`mailto:${hr.email}`} className="inline-flex items-center gap-2 transition-colors hover:text-[#00D2FF]">
+                  <Mail className="h-4 w-4" /> Email HR · {hr.email}
+                </a>
+              ) : (
+                <a href={hr.phoneHref} className="inline-flex items-center gap-2 transition-colors hover:text-[#00D2FF]">
+                  <Phone className="h-4 w-4" /> Questions? Call {hr.name} · {hr.phone}
+                </a>
+              )}
+            </div>
             <button
               type="button"
               onClick={() => setView("apply")}
@@ -877,7 +705,7 @@ function JobModal({ job, startView, onClose }) {
     </div>
   );
 }
- 
+
 /* ========================================================================== */
 /*  PAGE                                                                      */
 /* ========================================================================== */
@@ -888,14 +716,14 @@ export default function CareersPage() {
   const [dept, setDept] = useState("All");
   const [modal, setModal] = useState(null); // { job, view }
   const [openFaq, setOpenFaq] = useState(0);
- 
+
   const { scrollYProgress } = useScroll();
   const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
- 
+
   const heroRef = useRef(null);
   const { scrollYProgress: heroP } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const orbY = useTransform(heroP, [0, 1], [0, 120]);
- 
+
   // /careers#open-positions  or  /careers#role-<job id>
   useEffect(() => {
     if (!location.hash) {
@@ -913,36 +741,36 @@ export default function CareersPage() {
     }, 120);
     return () => clearTimeout(t);
   }, [location.hash, reduce]);
- 
+
   const departments = useMemo(() => {
     const names = Object.keys(DEPARTMENTS).filter((d) => JOBS.some((j) => j.dept === d));
     return ["All", ...names];
   }, []);
- 
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return JOBS.filter((j) => {
       const inDept = dept === "All" || j.dept === dept;
-      const hay = `${j.title} ${j.dept} ${j.tags.join(" ")} ${j.location || ""}`.toLowerCase();
+      const hay = `${j.title} ${j.dept} ${j.tags.join(" ")} ${j.location || ""} ${j.industry || ""}`.toLowerCase();
       return inDept && (!q || hay.includes(q));
     });
   }, [query, dept]);
- 
+
   const scrollTo = (id) => (e) => {
     e.preventDefault();
     document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   };
- 
+
   const openJob = (job) => setModal({ job, view: "details" });
   const closeModal = () => setModal(null);
- 
+
   return (
     <main className="relative overflow-x-clip bg-[#090D16] text-slate-100">
       <motion.div
         style={{ scaleX: reduce ? 0 : bar }}
         className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-[#00D2FF] via-emerald-400 to-[#FF6B00]"
       />
- 
+
       {/* ------------------------------ HERO ------------------------------ */}
       <section ref={heroRef} className="relative overflow-hidden border-b border-white/10 pb-16 pt-14 md:pb-24 md:pt-20">
         <div
@@ -963,7 +791,7 @@ export default function CareersPage() {
           />
         </motion.div>
         <div className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#FF6B00]/12 blur-3xl" />
- 
+
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -974,7 +802,7 @@ export default function CareersPage() {
                 </span>
                 We’re hiring · {JOBS.length} open positions
               </motion.div>
- 
+
               <h1 className="mt-5 flex flex-wrap gap-x-[0.28em] font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl xl:text-6xl">
                 {["Build", "the", "future", "of", "Manufacturing", "Engineering", "with", "GMMSPL"].map((w, i) => (
                   <span key={i} className="inline-block overflow-hidden pb-1">
@@ -989,12 +817,12 @@ export default function CareersPage() {
                   </span>
                 ))}
               </h1>
- 
+
               <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }} className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
                 Join the team that helps manufacturers design, program and make better parts with CAD, CAM and PLM
                 software from PTC, Cimatron, Altair and more.
               </motion.p>
- 
+
               <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }} className="mt-7 flex flex-wrap gap-3">
                 <a
                   href="#open-positions"
@@ -1014,7 +842,7 @@ export default function CareersPage() {
                 </button>
               </motion.div>
             </div>
- 
+
             {/* floating role cards */}
             <div className="relative hidden h-[400px] lg:col-span-5 lg:block">
               {JOBS.slice(0, 3).map((j, i) => {
@@ -1053,7 +881,7 @@ export default function CareersPage() {
               })}
             </div>
           </div>
- 
+
           {/* stats */}
           <div className="mt-14 grid grid-cols-2 overflow-hidden rounded-2xl border border-white/10 bg-[#090D16]/90 sm:grid-cols-4">
             {STATS.map((s, i) => (
@@ -1068,7 +896,7 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
- 
+
       {/* ------------------------------ WHY JOIN ------------------------------ */}
       <section className="relative border-b border-white/10 py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1078,7 +906,7 @@ export default function CareersPage() {
               Practical engineering work, good software and people who help each other learn.
             </p>
           </motion.div>
- 
+
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {WHY.map((w, i) => {
               const a = ACCENT[w.accent];
@@ -1104,7 +932,7 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
- 
+
       {/* --------------------------- OPEN POSITIONS --------------------------- */}
       <section id="open-positions" className="relative scroll-mt-28 border-b border-white/10 py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1115,7 +943,7 @@ export default function CareersPage() {
                 Pick a role to read the full description and apply.
               </p>
             </div>
- 
+
             <div className="relative w-full lg:w-80">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
               <input
@@ -1127,7 +955,7 @@ export default function CareersPage() {
               />
             </div>
           </div>
- 
+
           {/* filters */}
           <div className="mt-7 flex flex-wrap gap-2">
             {departments.map((d) => {
@@ -1156,7 +984,7 @@ export default function CareersPage() {
               );
             })}
           </div>
- 
+
           {/* grid */}
           <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             <AnimatePresence mode="popLayout">
@@ -1165,7 +993,7 @@ export default function CareersPage() {
               ))}
             </AnimatePresence>
           </motion.div>
- 
+
           {filtered.length === 0 && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-10 rounded-2xl border border-dashed border-white/15 p-10 text-center">
               <p className="font-display text-lg font-semibold text-white">No roles match your search</p>
@@ -1184,13 +1012,13 @@ export default function CareersPage() {
           )}
         </div>
       </section>
- 
+
       {/* ------------------------------ PROCESS ------------------------------ */}
       <section className="relative border-b border-white/10 py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">How hiring works</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">Four simple steps from application to offer.</p>
- 
+
           <div className="relative mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <div className="absolute left-[12%] right-[12%] top-7 hidden h-[2px] bg-white/10 lg:block" />
             <motion.div
@@ -1219,7 +1047,7 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
- 
+
       {/* -------------------------------- FAQ -------------------------------- */}
       <section className="relative border-b border-white/10 py-16 md:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -1253,7 +1081,7 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
- 
+
       {/* ------------------------------- CTA ------------------------------- */}
       <section className="relative py-16 md:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -1281,22 +1109,22 @@ export default function CareersPage() {
                 <span className="relative">Send us your CV</span>
               </button>
               <a
-                href={HR_PHONE_HREF}
+                href={DEFAULT_HR.phoneHref}
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-slate-200 transition-all hover:border-[#00D2FF]/60 hover:text-[#00D2FF]"
               >
-                <Phone className="h-4 w-4" /> {HR_NAME} · {HR_PHONE}
+                <Phone className="h-4 w-4" /> {DEFAULT_HR.name} · {DEFAULT_HR.phone}
               </a>
               <a
-                href={`mailto:${CAREERS_EMAIL}`}
+                href={`mailto:${DEFAULT_HR.email}`}
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-slate-200 transition-all hover:border-[#00D2FF]/60 hover:text-[#00D2FF]"
               >
-                <Mail className="h-4 w-4" /> {CAREERS_EMAIL}
+                <Mail className="h-4 w-4" /> {DEFAULT_HR.email}
               </a>
             </div>
           </motion.div>
         </div>
       </section>
- 
+
       {/* ------------------------------ MODAL ------------------------------ */}
       <AnimatePresence>
         {modal && <JobModal key={modal.job.id} job={modal.job} startView={modal.view} onClose={closeModal} />}
@@ -1304,4 +1132,3 @@ export default function CareersPage() {
     </main>
   );
 }
- 

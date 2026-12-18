@@ -8,6 +8,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import {
+  Bell,
   Home,
   Info,
   Package,
@@ -39,7 +40,10 @@ import {
   Globe,
   Building2,
   Bot,  
+  Calculator,
+  Eye,
 } from "lucide-react";
+import { JOBS } from "@/pages/careers/careersData";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -56,7 +60,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-
+import { MoldIcon, PressIcon, CamIcon, ElectrodeIcon } from "@/components/icons/CimatronIcons";
 import ptcLogo from "@/assets/logo/ptc/ptc.png";
 import altairLogo from "@/assets/logo/common/Altair.png";
 import aresIcon from "@/assets/logo/common/ares icon.png";
@@ -65,6 +69,8 @@ import ptcIcon from "@/assets/logo/common/ptc icon.png";
 import cimatronIcon from "@/assets/logo/common/cimatron icon without name.png";
 import cimatronFullLogo from "@/assets/logo/common/Cimatron_Logo.png";
 import graebertLogo from "@/assets/logo/common/Graebert_logo .png";
+import gmmsplMark from "@/assets/common/Gemini_Generated_Image (4).png";
+
 
 /* -------------------------------------------------------------------------- */
 /*  OPTIONAL: use your real GMMSPL logo image instead of the "GM" badge.      */
@@ -95,22 +101,39 @@ const THEME_STYLES = {
   },
 
   //before colour #E31E24
+  // cimatron: {
+  //   text: "text-[#FF4D52]",
+  //   hoverText: "group-hover:text-[#FF4D52]",
+  //   linkText: "text-[#FF4D52] hover:text-red-300",
+  //   activeTab:
+  //     "border-[#ED8B00]/75 bg-gradient-to-r from-[#ED8B00]/20 to-transparent text-white shadow-[0_0_22px_rgba(227,30,36,0.18)]",
+  //   logoBoxActive: "border-[#ED8B00]/60 bg-[#180A0C]",
+  //   logoBoxIdle: "border-white/10 bg-[#090D16] group-hover:border-[#ED8B00]/45",
+  //   iconBoxActive: "border-[#ED8B00]/60 bg-[#ED8B00]/20 text-[#FF4D52]",
+  //   iconBoxSub: "text-[#FF4D52] group-hover:border-[#ED8B00]/55",
+  //   badge: "border-[#ED8B00]/50 bg-[#ED8B00]/15 text-red-300",
+  //   subCard:
+  //     "border-[#ED8B00]/25 bg-[#170C0E]/80 hover:border-[#ED8B00]/70 hover:bg-[#ED8B00]/[0.08] hover:shadow-[0_0_24px_rgba(227,30,36,0.16)]",
+  //   mobileBox: "border-[#ED8B00]/35 bg-red-950/20",
+  //   bar: "bg-[#FF4D52]",
+  // },
+
   cimatron: {
-    text: "text-[#FF4D52]",
-    hoverText: "group-hover:text-[#FF4D52]",
-    linkText: "text-[#FF4D52] hover:text-red-300",
-    activeTab:
-      "border-[#ED8B00]/75 bg-gradient-to-r from-[#ED8B00]/20 to-transparent text-white shadow-[0_0_22px_rgba(227,30,36,0.18)]",
-    logoBoxActive: "border-[#ED8B00]/60 bg-[#180A0C]",
-    logoBoxIdle: "border-white/10 bg-[#090D16] group-hover:border-[#ED8B00]/45",
-    iconBoxActive: "border-[#ED8B00]/60 bg-[#ED8B00]/20 text-[#FF4D52]",
-    iconBoxSub: "text-[#FF4D52] group-hover:border-[#ED8B00]/55",
-    badge: "border-[#ED8B00]/50 bg-[#ED8B00]/15 text-red-300",
-    subCard:
-      "border-[#ED8B00]/25 bg-[#170C0E]/80 hover:border-[#ED8B00]/70 hover:bg-[#ED8B00]/[0.08] hover:shadow-[0_0_24px_rgba(227,30,36,0.16)]",
-    mobileBox: "border-[#ED8B00]/35 bg-red-950/20",
-    bar: "bg-[#FF4D52]",
-  },
+  text: "text-[#FFB84D]",
+  hoverText: "group-hover:text-[#FFB84D]",
+  linkText: "text-[#FFB84D] hover:text-amber-200",
+  activeTab:
+    "border-[#ED8B00]/75 bg-gradient-to-r from-[#ED8B00]/20 to-transparent text-white shadow-[0_0_22px_rgba(237,139,0,0.2)]",
+  logoBoxActive: "border-[#ED8B00]/60 bg-[#181005]",
+  logoBoxIdle: "border-white/10 bg-[#090D16] group-hover:border-[#ED8B00]/45",
+  iconBoxActive: "border-[#ED8B00]/60 bg-[#ED8B00]/20 text-[#ED8B00]",
+  iconBoxSub: "text-[#ED8B00] group-hover:border-[#ED8B00]/55",
+  badge: "border-[#ED8B00]/50 bg-[#ED8B00]/15 text-amber-300",
+  subCard:
+    "border-[#ED8B00]/25 bg-[#1C1305]/80 hover:border-[#ED8B00]/70 hover:bg-[#ED8B00]/[0.08] hover:shadow-[0_0_24px_rgba(237,139,0,0.18)]",
+  mobileBox: "border-[#ED8B00]/35 bg-[#1C1305]/60",
+  bar: "bg-[#ED8B00]",
+},
   altair: {
     text: "text-[#38BDF8]",
     hoverText: "group-hover:text-[#38BDF8]",
@@ -199,61 +222,80 @@ const PRODUCTS_MENU = [
       { title: "PTC Arbortext", description: "Dynamic technical publications and service documentation.", href: "/products/ptc#ptc-arbortext", iconOnly: ptcIcon },
 { title: "PTC Codebeamer", description: "ALM for requirements, risk, and test management.", href: "/products/ptc#ptc-codebeamer", iconOnly: ptcIcon },    ],
   },
- {
+  {
   id: "cimatron",
   title: "Cimatron",
   tagline: "Integrated Tooling, Mold, Die & CAM Solutions",
   href: "/products/cimatron",
   theme: "cimatron",
   icon: Layers,
-  iconOnly: cimatronIcon,
-  headerLogo: cimatronFullLogo,
+  logo: cimatronFullLogo,
   badge: "Tooling",
   subItems: [
-    {
-      title: "CAD",
-      description: "Hybrid solid and surface modeling with associative drawings and BOMs.",
-      href: "/products/cimatron#cimatron-cad",
-      iconOnly: cimatronIcon,
-    },
-    {
-      title: "Mold Design",
-      description: "Automated parting lines, cooling channels, and mold bases.",
-      href: "/products/cimatron#cimatron-mold",
-      iconOnly: cimatronIcon,
-    },
-    {
-      title: "Press Tool",
-      description: "Progressive and transfer die design with strip layout.",
-      href: "/products/cimatron#cimatron-press-tool",
-      iconOnly: cimatronIcon,
-    },
-    {
-      title: "CAM",
-      description: "2.5-axis to 5-axis high-speed milling and machining.",
-      href: "/products/cimatron#cimatron-cam",
-      iconOnly: cimatronIcon,
-    },
-    {
-      title: "Electrode",
-      description: "Automated EDM electrode extraction, design, and machining.",
-      href: "/products/cimatron#cimatron-electrode",
-      iconOnly: cimatronIcon,
-    },
-    {
-      title: "DieQuote",
-      description: "Cloud-based stamping die cost estimation in as little as ten minutes.",
-      href: "/products/cimatron#cimatron-diequote",
-      iconOnly: cimatronIcon,
-    },
-    {
-      title: "Viewer",
-      description: "Review molds, dies, tool builds and CNC processes from native Cimatron data.",
-      href: "/products/cimatron#cimatron-viewer",
-      iconOnly: cimatronIcon,
-    },
+    { title: "CAD", description: "Hybrid solid and surface modeling with associative drawings and BOMs.", href: "/products/cimatron#cimatron-cad", icon: Box },
+    { title: "Mold Design", description: "Automated parting lines, cooling channels, and mold bases.", href: "/products/cimatron#cimatron-mold", icon: MoldIcon },
+    { title: "Press Tool", description: "Progressive and transfer die design with strip layout.", href: "/products/cimatron#cimatron-press-tool", icon: PressIcon },
+    { title: "CAM", description: "2.5-axis to 5-axis high-speed milling and machining.", href: "/products/cimatron#cimatron-cam", icon: CamIcon },
+    { title: "Electrode", description: "Automated EDM electrode extraction, design, and machining.", href: "/products/cimatron#cimatron-electrode", icon: ElectrodeIcon },
+    { title: "DieQuote", description: "Cloud-based stamping die cost estimation in as little as ten minutes.", href: "/products/cimatron#cimatron-diequote", icon: Calculator },
+    { title: "Viewer", description: "Review molds, dies, tool builds and CNC processes from native Cimatron data.", href: "/products/cimatron#cimatron-viewer", icon: Eye },
   ],
 },
+//  {
+//   id: "cimatron",
+//   title: "Cimatron",
+//   tagline: "Integrated Tooling, Mold, Die & CAM Solutions",
+//   href: "/products/cimatron",
+//   theme: "cimatron",
+//   icon: Layers,
+//   iconOnly: cimatronIcon,
+//   headerLogo: cimatronFullLogo,
+//   badge: "Tooling",
+//   subItems: [
+//     {
+//       title: "CAD",
+//       description: "Hybrid solid and surface modeling with associative drawings and BOMs.",
+//       href: "/products/cimatron#cimatron-cad",
+//       iconOnly: cimatronIcon,
+//     },
+//     {
+//       title: "Mold Design",
+//       description: "Automated parting lines, cooling channels, and mold bases.",
+//       href: "/products/cimatron#cimatron-mold",
+//       iconOnly: cimatronIcon,
+//     },
+//     {
+//       title: "Press Tool",
+//       description: "Progressive and transfer die design with strip layout.",
+//       href: "/products/cimatron#cimatron-press-tool",
+//       iconOnly: cimatronIcon,
+//     },
+//     {
+//       title: "CAM",
+//       description: "2.5-axis to 5-axis high-speed milling and machining.",
+//       href: "/products/cimatron#cimatron-cam",
+//       iconOnly: cimatronIcon,
+//     },
+//     {
+//       title: "Electrode",
+//       description: "Automated EDM electrode extraction, design, and machining.",
+//       href: "/products/cimatron#cimatron-electrode",
+//       iconOnly: cimatronIcon,
+//     },
+//     {
+//       title: "DieQuote",
+//       description: "Cloud-based stamping die cost estimation in as little as ten minutes.",
+//       href: "/products/cimatron#cimatron-diequote",
+//       iconOnly: cimatronIcon,
+//     },
+//     {
+//       title: "Viewer",
+//       description: "Review molds, dies, tool builds and CNC processes from native Cimatron data.",
+//       href: "/products/cimatron#cimatron-viewer",
+//       iconOnly: cimatronIcon,
+//     },
+//   ],
+// },
   {
     id: "altair", title: "Altair", tagline: "Simulation, HPC & AI-Driven Engineering", href: "/products/altair",
     theme: "altair", icon: Activity, logo: altairLogo,
@@ -385,20 +427,41 @@ function SubItemVisual({ item, fallbackColorClass = "", imgClass = "h-5 w-5" }) 
     typeof item.icon === "function" || (typeof item.icon === "object" && item.icon !== null) ? item.icon : Box;
   return <IconComponent className={`${imgClass} ${fallbackColorClass}`} />;
 }
-/* Set show:false to hide the notification everywhere */
-const CAREERS_NOTIFY = { show: true, label: "Hiring" };
+/* Set show:false to hide the bell everywhere. Count comes from careersData.js */
+const CAREERS_NOTIFY = { show: true };
+const OPENINGS = JOBS.length;
 
-function NotifyBadge({ label = "Hiring", className = "" }) {
+function NotifyBadge({ count = 0, reduce = false, className = "" }) {
+  if (!count) return null;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border border-[#48c680]/60 bg-[#48c680]/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FF8A3D] ${className}`}
+      className={`relative inline-flex items-center ${className}`}
+      aria-label={`${count} open positions`}
+      title={`${count} open positions`}
     >
-      <span className="relative flex h-2 w-2">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#48c680] opacity-75 motion-reduce:animate-none" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#48c680]" />
+      {/* ringing bell */}
+      <motion.span
+        animate={reduce ? undefined : { rotate: [0, -18, 16, -12, 10, -6, 0] }}
+        transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 1.6, ease: "easeInOut" }}
+        style={{ transformOrigin: "50% 0%" }}
+        className="inline-flex"
+      >
+        <Bell className="h-5 w-5 text-[#FF8A3D] drop-shadow-[0_0_6px_rgba(255,107,0,0.6)]" />
+      </motion.span>
+
+      {/* blinking count */}
+      <span className="absolute -right-2.5 -top-2 flex h-4 min-w-[16px] items-center justify-center">
+        {!reduce && (
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF6B00] opacity-75" />
+        )}
+        <motion.span
+          animate={reduce ? undefined : { opacity: [1, 0.35, 1] }}
+          transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+          className="relative inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#FF6B00] px-1 font-mono text-[10px] font-bold leading-none text-white shadow-[0_0_10px_rgba(255,107,0,0.7)]"
+        >
+          {count}
+        </motion.span>
       </span>
-      {/* on narrower laptops only the dot shows, so the bar does not overflow */}
-      <span className="hidden xl:inline">{label}</span>
     </span>
   );
 }
@@ -414,39 +477,40 @@ function BrandMark({ scrolled, reduce }) {
         />
       ) : (
         <>
-          <div
-            className={`relative shrink-0 transition-all duration-300 ${scrolled ? "h-12 w-12" : "h-14 w-14"}`}
-          >
-            {/* rotating conic glow */}
-            {!reduce && (
-              <motion.span
-                aria-hidden="true"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-                className="absolute -inset-[2px] rounded-2xl opacity-70 transition-opacity duration-300 group-hover:opacity-100"
-                style={{
-                  backgroundImage:
-                    "conic-gradient(from 0deg, transparent 0deg, #00D2FF 90deg, transparent 180deg, #FF6B00 270deg, transparent 360deg)",
-                }}
-              />
-            )}
-            <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-[#00D2FF]/40 bg-gradient-to-br from-[#0E2233] to-[#0A0F1B] shadow-[0_0_24px_rgba(0,210,255,0.22)] transition-shadow duration-300 group-hover:shadow-[0_0_34px_rgba(0,210,255,0.5)]">
-              <span
-                className={`font-display font-extrabold tracking-tighter text-[#00D2FF] transition-all duration-300 ${scrolled ? "text-xl" : "text-2xl"
-                  }`}
-              >
-                GMM
-              </span>
-              {!reduce && (
-                <motion.span
-                  aria-hidden="true"
-                  animate={{ x: ["-130%", "330%"] }}
-                  transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 3.5, ease: "easeInOut" }}
-                  className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-                />
-              )}
-            </div>
-          </div>
+<div
+  className={`relative shrink-0 transition-all duration-300 ${scrolled ? "h-12 w-12" : "h-14 w-14"}`}
+>
+  {/* rotating conic glow */}
+  {!reduce && (
+    <motion.span
+      aria-hidden="true"
+      animate={{ rotate: 360 }}
+      transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+      className="absolute -inset-[2px] rounded-full opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+      style={{
+        backgroundImage:
+          "conic-gradient(from 0deg, transparent 0deg, #00D2FF 90deg, transparent 180deg, #FF6B00 270deg, transparent 360deg)",
+      }}
+    />
+  )}
+
+  {/* circular dark badge – logo fills it */}
+  <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#0E2233] to-[#0A0F1B] shadow-[0_0_24px_rgba(0,210,255,0.22)] transition-shadow duration-300 group-hover:shadow-[0_0_34px_rgba(0,210,255,0.5)]">
+    <img
+      src={gmmsplMark}
+      alt="GMMSPL"
+      className="h-full w-full scale-[1.12] object-contain transition-transform duration-300 group-hover:scale-[1.18]"
+    />
+    {!reduce && (
+      <motion.span
+        aria-hidden="true"
+        animate={{ x: ["-130%", "330%"] }}
+        transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 3.5, ease: "easeInOut" }}
+        className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+      />
+    )}
+  </div>
+</div>
 
           <div className="flex flex-col leading-none">
             <span
@@ -457,7 +521,7 @@ function BrandMark({ scrolled, reduce }) {
               <span className="text-[#FF6B00] transition-colors group-hover:text-orange-400">SPL</span>
             </span>
             <span className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400 transition-colors group-hover:text-slate-200">
-              Engineering Systems
+              Your Extended Arm
             </span>
           </div>
         </>
@@ -655,9 +719,9 @@ const content = (
     <span className={`relative ${hovered || isRoute ? "text-white" : ""}`}>{item.label}</span>
 
     {/* ✅ NEW: notification badge (only on items with notify: true) */}
-    {item.notify && CAREERS_NOTIFY.show && (
-      <NotifyBadge label={CAREERS_NOTIFY.label} className="relative" />
-    )}
+   {item.notify && CAREERS_NOTIFY.show && (
+  <NotifyBadge count={OPENINGS} reduce={reduce} className="relative mr-1" />
+)}
 
     {item.dropdown && (
       <ChevronDown
@@ -948,7 +1012,7 @@ const content = (
                 </motion.div>
 
                 <motion.div variants={itemVariants}>
-                 <a
+ <a
   href="/careers"
   onClick={(e) => handleNavAction(e, "/careers", true)}
   className="flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm font-semibold text-white hover:border-[#00D2FF]/40"
@@ -956,15 +1020,15 @@ const content = (
   <Briefcase className="h-4 w-4 text-[#00D2FF]" />
   Careers
   {CAREERS_NOTIFY.show && (
-    <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[#FF6B00]/60 bg-[#FF6B00]/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#FF8A3D]">
-      <span className="relative flex h-2 w-2">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF6B00] opacity-75" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF6B00]" />
+    <span className="ml-auto flex items-center gap-2 pr-2">
+      <span className="font-mono text-[11px] uppercase text-[#FF8A3D]">
+        {OPENINGS} openings
       </span>
-      {CAREERS_NOTIFY.label}
+      <NotifyBadge count={OPENINGS} reduce={reduce} />
     </span>
   )}
 </a>
+
                 </motion.div>
 
                 <motion.div variants={itemVariants}>

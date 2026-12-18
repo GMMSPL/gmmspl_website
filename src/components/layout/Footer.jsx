@@ -16,7 +16,7 @@ import {
   PlayCircle,
   Globe,
 } from "lucide-react";
-
+import gmmsplMark from "@/assets/common/GMMSPL_Fevicon.png";
 /* -------------------------------------------------------------------------- */
 /*  CUSTOM ICONS                                                              */
 /* -------------------------------------------------------------------------- */
@@ -272,42 +272,50 @@ export default function Footer() {
             viewport={{ once: true, amount: 0.2 }}
             className="lg:col-span-5"
           >
-            <Link to="/" className="group inline-flex items-center gap-3.5">
-              <div className="relative h-14 w-14 shrink-0">
-                {!reduce && (
-                  <motion.span
-                    aria-hidden="true"
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-                    className="absolute -inset-[2px] rounded-2xl opacity-70 transition-opacity duration-300 group-hover:opacity-100"
-                    style={{
-                      backgroundImage:
-                        "conic-gradient(from 0deg, transparent 0deg, #00D2FF 90deg, transparent 180deg, #FF6B00 270deg, transparent 360deg)",
-                    }}
-                  />
-                )}
-                <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-[#00D2FF]/40 bg-gradient-to-br from-[#0E2233] to-[#0A0F1B] font-display text-2xl font-extrabold tracking-tighter text-[#00D2FF] shadow-[0_0_24px_rgba(0,210,255,0.2)] transition-shadow duration-300 group-hover:shadow-[0_0_34px_rgba(0,210,255,0.5)]">
-                  GMM
-                  {!reduce && (
-                    <motion.span
-                      aria-hidden="true"
-                      animate={{ x: ["-130%", "330%"] }}
-                      transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 3.5, ease: "easeInOut" }}
-                      className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-                    />
-                  )}
-                </div>
-              </div>
-              <div className="leading-none">
-                <div className="font-display text-[28px] font-extrabold tracking-tight">
-                  <span className="text-[#00D2FF] transition-colors group-hover:text-cyan-300">GMM</span>
-                  <span className="text-[#FF6B00] transition-colors group-hover:text-orange-400">SPL</span>
-                </div>
-                <div className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500 transition-colors group-hover:text-slate-300">
-                  Your Innovations, Our Solutions
-                </div>
-              </div>
-            </Link>
+            <Link to="/" aria-label="GMMSPL home" className="group inline-flex items-center gap-3.5">
+  <div className="relative h-14 w-14 shrink-0">
+    {/* rotating conic glow */}
+    {!reduce && (
+      <motion.span
+        aria-hidden="true"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+        className="absolute -inset-[2px] rounded-full opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          backgroundImage:
+            "conic-gradient(from 0deg, transparent 0deg, #00D2FF 90deg, transparent 180deg, #FF6B00 270deg, transparent 360deg)",
+        }}
+      />
+    )}
+
+    {/* circular dark badge – logo fills it */}
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#0E2233] to-[#0A0F1B] shadow-[0_0_24px_rgba(0,210,255,0.2)] transition-shadow duration-300 group-hover:shadow-[0_0_34px_rgba(0,210,255,0.5)]">
+      <img
+        src={gmmsplMark}
+        alt=""
+        className="h-full w-full scale-[1.12] object-contain transition-transform duration-300 group-hover:scale-[1.18]"
+      />
+      {!reduce && (
+        <motion.span
+          aria-hidden="true"
+          animate={{ x: ["-130%", "330%"] }}
+          transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 3.5, ease: "easeInOut" }}
+          className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+        />
+      )}
+    </div>
+  </div>
+
+  <div className="leading-none">
+    <div className="font-display text-[28px] font-extrabold tracking-tight">
+      <span className="text-[#00D2FF] transition-colors group-hover:text-cyan-300">GMM</span>
+      <span className="text-[#FF6B00] transition-colors group-hover:text-orange-400">SPL</span>
+    </div>
+    <div className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500 transition-colors group-hover:text-slate-300">
+      Your Extended Arm
+    </div>
+  </div>
+</Link>
 
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
               Partnering with OEMs, Tier 1/2 suppliers, and SMEs across CAD/CAM platforms, PLM &amp; digital thread
@@ -390,9 +398,7 @@ export default function Footer() {
               © Copyright {currentYear}{" "}
               <span className="text-[15px] font-semibold text-slate-300">GMMSPL</span>. All rights reserved.
             </div>
-            <div className="font-mono text-[15px] text-slate-500">
-              Design &amp; Developed in-house at GMMSPL
-            </div>
+            
           </div>
 
           {/* Social icons – bigger (h-12 w-12 buttons, h-6 w-6 icons) */}

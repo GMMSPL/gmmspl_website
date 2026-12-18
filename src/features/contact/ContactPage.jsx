@@ -24,7 +24,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import gmmsplBanner from "@/assets/common/GMMSPL Futuristic Engineering Banner.png";
+import gmmsplBanner from "@/assets/common/GMMSPL_Baner.png";
+// import gmmsplBanner from "@/assets/common/GMMSPL Futuristic Engineering Banner.png";
 
 /* -------------------------------------------------------------------------- */
 /*  CONFIG                                                                    */
