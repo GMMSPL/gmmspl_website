@@ -294,6 +294,7 @@ const ALL_JOBS = [
     title: "Design Engineer – Valves",
     dept: "Design & Development",
     icon: Gauge,
+    hr: "mrunal",
     exp: "2–3 years",
     qual: "Bachelor's Degree in Mechanical Engineering or a related discipline",
     location: "Bhosari, Pune, Maharashtra",
@@ -367,6 +368,7 @@ const ALL_JOBS = [
   },
   {
     id: "plant-maintenance-manager",
+     hr: "reva",
     title: "Plant Maintenance Manager",
     dept: "Maintenance & Automation",
     icon: Wrench,
@@ -488,6 +490,7 @@ const ALL_JOBS = [
     dept: "Maintenance & Automation",
     icon: Cpu,
     exp: "3+ years",
+    hr: "mrunal", 
     qual: "BE / Diploma in Electrical, Electronics, E&TC or Instrumentation Engineering",
     type: "Full-time",
     industry: "Project-Based Industrial Automation",
@@ -528,6 +531,7 @@ const ALL_JOBS = [
     dept: "Projects, Accounts & HR",
     icon: ClipboardList,
     exp: "Fresher",
+    hr: "mrunal",
     qual: "B.E. / B.Tech in Mechanical, Civil or Electrical Engineering",
     location: "Vile Parle, Mumbai",
     reportsTo: "Project Manager",
@@ -565,6 +569,7 @@ const ALL_JOBS = [
   },
   {
     id: "ptc-creo-design-engineer-hvac",
+    hr: "mrunal",
     title: "PTC Creo Design Engineer – Product Design",
     dept: "Design & Development",
     icon: PencilRuler,
@@ -1115,6 +1120,7 @@ const ALL_JOBS = [
   {
     id: "mechanical-design-engineer-spm",
     title: "Mechanical Design Engineer – SPM Machines",
+    hr: "mrunal",
     dept: "Design & Development",
     icon: Bot,
     exp: "3+ years",

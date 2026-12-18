@@ -978,6 +978,16 @@ const METRICS = [
 /* Each tile + the data shown when it is hovered. `color` drives the accent. */
 const SUITE = [
   {
+    pills: ["LLM Integration", "Computer Vision", "Agentic AI", "AI Engineering"],
+    name: "GMMSPL AI Engineering",
+    sub: "LLM · Vision · Agents",
+    Icon: Bot,
+    color: "#00D2FF",
+    href: "/service/AIEngineering", // ← change this path to match your real route
+    title: "AI that understands your data, talks to your customers & finishes the work",
+    text: "LLM integration over your documents & data, computer vision for images and video, agentic workflows that call your CRM, ERP and other tools, and the engineering that keeps models reliable in production.",
+  },
+  {
     pills: ["PTC Creo", "Windchill PLM", "Mathcad", "Codebeamer ALM"],
     name: "PTC",
     sub: "CAD & Digital Thread",
@@ -1029,16 +1039,7 @@ const SUITE = [
     title: "MESYS",
     text: "Machine element calculations for engineering design.",
   },
-  {
-    pills: ["LLM Integration", "Computer Vision", "Agentic AI", "AI Engineering"],
-    name: "GMMSPL AI Engineering",
-    sub: "LLM · Vision · Agents",
-    Icon: Bot,
-    color: "#00D2FF",
-    href: "/service/AIEngineering", // ← change this path to match your real route
-    title: "AI that understands your data, talks to your customers & finishes the work",
-    text: "LLM integration over your documents & data, computer vision for images and video, agentic workflows that call your CRM, ERP and other tools, and the engineering that keeps models reliable in production.",
-  },
+  
   {
     pills: ["Model Automation", "Drawing Automation", "All CAD Applications"],
     name: "Automation",
